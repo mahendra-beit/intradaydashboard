@@ -682,18 +682,22 @@ def render_dashboard_html(payload: dict[str, Any]) -> str:
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
     background: var(--bg);
     color: var(--text);
-    padding: 20px;
+    padding: 16px;
     line-height: 1.45;
+    overflow-x: hidden;
   }}
-  .container {{ max-width: 1480px; margin: 0 auto; }}
+  .container {{ max-width: 1480px; width: 100%; margin: 0 auto; }}
   header {{
-    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
-    gap: 14px; background: var(--panel); border: 1px solid var(--border);
-    border-radius: 14px; padding: 18px 22px; margin-bottom: 16px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start;
+    gap: 12px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 14px; padding: 16px 18px; margin-bottom: 14px;
   }}
-  h1 {{ font-size: 1.35rem; font-weight: 700; letter-spacing: 0.2px; }}
-  .subtitle {{ font-size: 0.84rem; color: var(--muted); margin-top: 3px; }}
-  .header-right {{ display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }}
+  h1 {{ font-size: 1.3rem; font-weight: 700; letter-spacing: 0.2px; }}
+  .subtitle {{ font-size: 0.82rem; color: var(--muted); margin-top: 3px; }}
+  .header-right {{ display: flex; flex-direction: column; align-items: flex-start; gap: 7px; max-width: 100%; }}
+  @media (min-width: 1120px) {{
+    .header-right {{ align-items: flex-end; }}
+  }}
   .status-pill {{
     background: rgba(56, 189, 248, 0.14); color: var(--blue); border: 1px solid rgba(56, 189, 248, 0.35);
     border-radius: 999px; padding: 4px 12px; font-size: 0.78rem; font-weight: 600;
@@ -717,24 +721,25 @@ def render_dashboard_html(payload: dict[str, Any]) -> str:
   .muted {{ color: var(--muted); font-size: 0.8rem; }}
 
   .dual-grid {{
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr));
-    gap: 18px; margin-bottom: 24px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+    gap: 16px; margin-bottom: 22px;
   }}
   .col-panel {{
     background: var(--panel); border: 1px solid var(--border);
-    border-radius: 14px; padding: 16px;
+    border-radius: 14px; padding: 14px; min-width: 0; overflow: hidden;
   }}
   .col-head {{
-    display: flex; justify-content: space-between; align-items: center;
-    padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 6px; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
   }}
-  .col-head h2 {{ font-size: 1.05rem; font-weight: 700; }}
+  .col-head h2 {{ font-size: 1.02rem; font-weight: 700; }}
   .col-head.buy h2 {{ color: var(--green); }}
   .col-head.sell h2 {{ color: var(--red); }}
 
   .setup-card {{
     background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-    padding: 13px 14px; margin-bottom: 12px; transition: border-color 0.15s;
+    padding: 12px 13px; margin-bottom: 12px; min-width: 0; overflow: hidden;
+    transition: border-color 0.15s;
   }}
   .setup-card.buy {{ border-left: 4px solid var(--green); }}
   .setup-card.sell {{ border-left: 4px solid var(--red); }}
@@ -761,9 +766,10 @@ def render_dashboard_html(payload: dict[str, Any]) -> str:
   .side-pill {{ font-size: 0.7rem; font-weight: 800; letter-spacing: 0.6px; margin-top: 2px; }}
 
   .mid-row {{
-    display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    margin: 10px 0 9px;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px;
+    margin: 9px 0 9px;
   }}
+  .spark {{ flex-shrink: 0; max-width: 100%; }}
   .tags {{ display: flex; flex-wrap: wrap; gap: 5px; }}
   .tag {{
     font-size: 0.7rem; font-weight: 600; padding: 2px 7px; border-radius: 5px;
@@ -772,7 +778,7 @@ def render_dashboard_html(payload: dict[str, Any]) -> str:
   .tag.muted {{ color: var(--muted); background: rgba(255,255,255,0.05); border-color: transparent; }}
 
   .levels-grid {{
-    display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(92px, 1fr)); gap: 8px;
     background: rgba(11,16,32,0.55); border-radius: 8px; padding: 8px 10px;
   }}
   .levels-grid label {{ display: block; font-size: 0.68rem; color: var(--muted); margin-bottom: 1px; }}

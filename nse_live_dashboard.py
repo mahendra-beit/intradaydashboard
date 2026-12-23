@@ -139,7 +139,7 @@ def _inject_live_controls(page_html: str) -> str:
         )
 
     controls = f"""
-    <div id="live-bar" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;">
+    <div id="live-bar" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
       {fyers_btn}
       <button id="refreshBtn" onclick="triggerRefresh()" style="
         background:#0284c7;color:#fff;border:none;border-radius:8px;padding:6px 13px;
