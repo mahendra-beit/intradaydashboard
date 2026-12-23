@@ -1,0 +1,2776 @@
+{
+  "generated_at": "23-Dec-2026 17:22 IST",
+  "nifty": {
+    "price": 25526.0,
+    "ret20": 0.7
+  },
+  "analyzed": 104,
+  "skipped": [
+    "ICICIPRULI",
+    "LTIM"
+  ],
+  "high_prob_up": [
+    {
+      "symbol": "EICHERMOT",
+      "sector": "Auto",
+      "price": 8404.0,
+      "chg1d": 0.5,
+      "rs20": 0.12,
+      "rsi14": 64.8,
+      "up_dn_vol": 1.98,
+      "ema20": 8231.92,
+      "ema50": 7950.29,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 10,
+        "patterns": [
+          "1D Near 60D BO",
+          "1D Bull Engulfing",
+          "1D Inside Bar Coil",
+          "1H Bull Engulfing",
+          "1H Morning Star"
+        ],
+        "pattern_count": 5,
+        "reason": "1D 1.5% below 60D high \u20b98,530.0 | 1D strong green candle engulfed prior red (Latest) | 1D tight inside-bar coil near upper range | Accum Vol 1.98\u00d7",
+        "entry": 8404.0,
+        "sl": 7870.79,
+        "tp1": 9203.82,
+        "tp2": 9737.03,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Watchlist",
+        "entry": 8404.0,
+        "sl": 8614.1,
+        "tp1": 8088.85,
+        "tp2": 6442.0,
+        "rr": 9.34
+      }
+    },
+    {
+      "symbol": "IOC",
+      "sector": "Energy",
+      "price": 146.14,
+      "chg1d": 0.72,
+      "rs20": -1.81,
+      "rsi14": 55.0,
+      "up_dn_vol": 1.58,
+      "ema20": 144.62,
+      "ema50": 142.12,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 10,
+        "patterns": [
+          "1D DB Bottom (Near BO)",
+          "1D Near 60D BO",
+          "1D Bull Engulfing",
+          "1H DB Bottom (Near BO)"
+        ],
+        "pattern_count": 4,
+        "reason": "1D Double Bottom coiling 2.4% below neckline \u20b9149.7 | 1D 3.8% below 60D high \u20b9151.8 | 1D strong green candle engulfed prior red (Prev bar) | Accum Vol 1.58\u00d7",
+        "entry": 146.14,
+        "sl": 140.51,
+        "tp1": 154.59,
+        "tp2": 188.96,
+        "rr": 7.61
+      },
+      "down": {
+        "score": 3,
+        "patterns": [
+          "1D DB Top (Forming)"
+        ],
+        "pattern_count": 1,
+        "reason": "1D Double Top rejecting \u20b9149.7 (neck \u20b9140.5)",
+        "entry": 146.14,
+        "sl": 149.79,
+        "tp1": 140.66,
+        "tp2": 124.92,
+        "rr": 5.81
+      }
+    },
+    {
+      "symbol": "ITC",
+      "sector": "FMCG",
+      "price": 303.9,
+      "chg1d": 0.66,
+      "rs20": -2.43,
+      "rsi14": 57.6,
+      "up_dn_vol": 1.36,
+      "ema20": 300.47,
+      "ema50": 291.43,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 10,
+        "patterns": [
+          "1D DB Bottom (Near BO)",
+          "1D Near 60D BO",
+          "1D Bull Engulfing",
+          "1D Morning Star"
+        ],
+        "pattern_count": 4,
+        "reason": "1D Double Bottom coiling 0.9% below neckline \u20b9306.6 | 1D 2.9% below 60D high \u20b9313.0 | 1D strong green candle engulfed prior red (Latest) | Accum Vol 1.36\u00d7",
+        "entry": 303.9,
+        "sl": 288.52,
+        "tp1": 326.97,
+        "tp2": 409.5,
+        "rr": 6.87
+      },
+      "down": {
+        "score": 4,
+        "patterns": [
+          "1H DB Top (Near BD)"
+        ],
+        "pattern_count": 1,
+        "reason": "1H Double Top testing 1.3% above neckline \u20b9298.7 | RS20 -2.4%",
+        "entry": 303.9,
+        "sl": 311.5,
+        "tp1": 292.5,
+        "tp2": 252.8,
+        "rr": 6.73
+      }
+    },
+    {
+      "symbol": "BEL",
+      "sector": "Defence",
+      "price": 423.95,
+      "chg1d": -0.48,
+      "rs20": 4.16,
+      "rsi14": 59.8,
+      "up_dn_vol": 1.0,
+      "ema20": 417.67,
+      "ema50": 407.19,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 10,
+        "patterns": [
+          "1D DB Bottom (Near BO)",
+          "1D Near 60D BO",
+          "1H DB Bottom (Near BO)",
+          "1H Bull Engulfing"
+        ],
+        "pattern_count": 4,
+        "reason": "1D Double Bottom coiling 1.1% below neckline \u20b9428.8 | 1D 1.6% below 60D high \u20b9430.9 | 1H Double Bottom coiling 1.1% below neckline \u20b9426.7 | RS20 +4.2%",
+        "entry": 423.95,
+        "sl": 402.2,
+        "tp1": 456.58,
+        "tp2": 478.33,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 2,
+        "patterns": [
+          "1D DB Top (Forming)"
+        ],
+        "pattern_count": 1,
+        "reason": "1D Double Top rejecting \u20b9429.6 (neck \u20b9402.2)",
+        "entry": 423.95,
+        "sl": 434.55,
+        "tp1": 408.05,
+        "tp2": 354.55,
+        "rr": 6.55
+      }
+    },
+    {
+      "symbol": "ETERNAL",
+      "sector": "Internet",
+      "price": 410.5,
+      "chg1d": 3.15,
+      "rs20": 9.74,
+      "rsi14": 65.8,
+      "up_dn_vol": 0.99,
+      "ema20": 393.38,
+      "ema50": 370.57,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 10,
+        "patterns": [
+          "1D Flag-Pole Bull (Near BO)",
+          "1D Near 60D BO",
+          "1D Bull Engulfing",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 4,
+        "reason": "1D +8.5% pole + tight flag (trig \u20b9414.0) | 1D 0.8% below 60D high \u20b9414.0 | 1D strong green candle engulfed prior red (Latest) | RS20 +9.7%",
+        "entry": 410.5,
+        "sl": 381.76,
+        "tp1": 453.6,
+        "tp2": 482.34,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Watchlist",
+        "entry": 410.5,
+        "sl": 420.76,
+        "tp1": 395.11,
+        "tp2": 212.6,
+        "rr": 19.28
+      }
+    },
+    {
+      "symbol": "TORNTPHARM",
+      "sector": "Pharma",
+      "price": 5142.5,
+      "chg1d": 0.73,
+      "rs20": 4.35,
+      "rsi14": 59.1,
+      "up_dn_vol": 0.83,
+      "ema20": 5047.73,
+      "ema50": 4923.83,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 10,
+        "patterns": [
+          "1D Near 60D BO",
+          "1D Bull Engulfing",
+          "1H DB Bottom (Near BO)",
+          "1H Bull Engulfing"
+        ],
+        "pattern_count": 4,
+        "reason": "1D 3.3% below 60D high \u20b95,319.5 | 1D strong green candle engulfed prior red (Latest) | 1H Double Bottom coiling 0.1% below neckline \u20b95,120.0 | RS20 +4.3%",
+        "entry": 5142.5,
+        "sl": 4874.59,
+        "tp1": 5544.36,
+        "tp2": 5812.27,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Watchlist",
+        "entry": 5142.5,
+        "sl": 5319.5,
+        "tp1": 4877.0,
+        "tp2": 3695.0,
+        "rr": 8.18
+      }
+    },
+    {
+      "symbol": "COFORGE",
+      "sector": "IT",
+      "price": 2288.0,
+      "chg1d": -0.94,
+      "rs20": 10.37,
+      "rsi14": 62.9,
+      "up_dn_vol": 1.71,
+      "ema20": 2222.37,
+      "ema50": 2103.12,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 10,
+        "patterns": [
+          "1D Flag-Pole Bull (Near BO)",
+          "1D Near 60D BO",
+          "1H DB Bottom (Near BO)"
+        ],
+        "pattern_count": 3,
+        "reason": "1D +9.8% pole + tight flag (trig \u20b92,353.0) | 1D 2.2% below 60D high \u20b92,339.9 | 1H Double Bottom coiling 2.9% below neckline \u20b92,352.0 | Accum Vol 1.71\u00d7 | RS20 +10.4%",
+        "entry": 2288.0,
+        "sl": 2127.84,
+        "tp1": 2528.24,
+        "tp2": 2688.4,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1D Bear Engulfing",
+          "1H DB Top (Near BD)",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 3,
+        "reason": "1D strong red candle engulfed prior green (Latest) | 1H Double Top testing 0.0% above neckline \u20b92,283.0 | 1H tight inside-bar coil near lower range",
+        "entry": 2288.0,
+        "sl": 2353.0,
+        "tp1": 2190.5,
+        "tp2": 1008.1,
+        "rr": 19.69
+      }
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "sector": "FMCG",
+      "price": 2189.0,
+      "chg1d": 1.7,
+      "rs20": 1.51,
+      "rsi14": 59.8,
+      "up_dn_vol": 1.25,
+      "ema20": 2156.91,
+      "ema50": 2084.27,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 10,
+        "patterns": [
+          "1D DB Bottom (Near BO)",
+          "1D Near 60D BO",
+          "1D Bull Engulfing"
+        ],
+        "pattern_count": 3,
+        "reason": "1D Double Bottom coiling 3.7% below neckline \u20b92,272.0 | 1D 3.7% below 60D high \u20b92,272.0 | 1D strong green candle engulfed prior red (Latest) | Accum Vol 1.25\u00d7",
+        "entry": 2189.0,
+        "sl": 2063.43,
+        "tp1": 2377.36,
+        "tp2": 2502.93,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Watchlist",
+        "entry": 2189.0,
+        "sl": 2272.0,
+        "tp1": 2064.5,
+        "tp2": 1758.2,
+        "rr": 5.19
+      }
+    },
+    {
+      "symbol": "M&M",
+      "sector": "Auto",
+      "price": 3504.6,
+      "chg1d": 0.76,
+      "rs20": -0.84,
+      "rsi14": 60.9,
+      "up_dn_vol": 3.31,
+      "ema20": 3440.45,
+      "ema50": 3321.29,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 9,
+        "patterns": [
+          "1D DB Bottom (Near BO)",
+          "1D Near 60D BO",
+          "1D Inside Bar Coil",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 4,
+        "reason": "1D Double Bottom coiling 1.1% below neckline \u20b93,542.0 | 1D 1.8% below 60D high \u20b93,570.0 | 1D tight inside-bar coil near upper range | Accum Vol 3.31\u00d7",
+        "entry": 3504.6,
+        "sl": 3288.07,
+        "tp1": 3829.39,
+        "tp2": 4045.92,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 5,
+        "patterns": [
+          "1D DB Top (Forming)",
+          "1H DB Top (Near BD)"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Top rejecting \u20b93,542.0 (neck \u20b93,337.3) | 1H Double Top testing 1.7% above neckline \u20b93,430.2",
+        "entry": 3504.6,
+        "sl": 3592.22,
+        "tp1": 3373.18,
+        "tp2": 2744.3,
+        "rr": 8.68
+      }
+    },
+    {
+      "symbol": "TATACONSUM",
+      "sector": "FMCG",
+      "price": 1159.7,
+      "chg1d": 2.26,
+      "rs20": -2.9,
+      "rsi14": 57.9,
+      "up_dn_vol": 0.94,
+      "ema20": 1138.67,
+      "ema50": 1102.94,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 9,
+        "patterns": [
+          "1D DB Bottom (Near BO)",
+          "1D Near 60D BO",
+          "1D Bull Engulfing",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 4,
+        "reason": "1D Double Bottom coiling 0.5% below neckline \u20b91,165.3 | 1D 2.2% below 60D high \u20b91,185.8 | 1D strong green candle engulfed prior red (Latest)",
+        "entry": 1159.7,
+        "sl": 1091.91,
+        "tp1": 1261.39,
+        "tp2": 1329.18,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1H DB Top (Near BD)",
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1H Double Top testing 2.9% above neckline \u20b91,120.0 | 1H strong red candle engulfed prior green (Latest) | RS20 -2.9%",
+        "entry": 1159.7,
+        "sl": 1188.69,
+        "tp1": 1116.21,
+        "tp2": 916.0,
+        "rr": 8.41
+      }
+    }
+  ],
+  "high_prob_down": [
+    {
+      "symbol": "INDHOTEL",
+      "sector": "Hotels",
+      "price": 885.0,
+      "chg1d": -0.46,
+      "rs20": -2.78,
+      "rsi14": 48.0,
+      "up_dn_vol": 0.9,
+      "ema20": 896.74,
+      "ema50": 861.67,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Watchlist",
+        "entry": 885.0,
+        "sl": 853.05,
+        "tp1": 932.92,
+        "tp2": 964.87,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 10,
+        "patterns": [
+          "1D DB Top (Near BD)",
+          "1D Inside Bar Coil",
+          "1H DB Top (Near BD)",
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 4,
+        "reason": "1D Double Top testing 0.8% above neckline \u20b9877.9 | 1D tight inside-bar coil near lower range | 1H Double Top testing 0.8% above neckline \u20b9878.2 | RS20 -2.8%",
+        "entry": 885.0,
+        "sl": 934.1,
+        "tp1": 811.35,
+        "tp2": 565.0,
+        "rr": 6.52
+      }
+    },
+    {
+      "symbol": "BAJAJ-AUTO",
+      "sector": "Auto",
+      "price": 10350.0,
+      "chg1d": -0.09,
+      "rs20": -5.46,
+      "rsi14": 46.7,
+      "up_dn_vol": 1.53,
+      "ema20": 10425.08,
+      "ema50": 10539.16,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 6,
+        "patterns": [
+          "1H DB Bottom (Near BO)",
+          "1H Bull Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1H Double Bottom coiling 0.8% below neckline \u20b910,394.0 | 1H strong green candle engulfed prior red (Latest) | Accum Vol 1.53\u00d7",
+        "entry": 10350.0,
+        "sl": 9967.0,
+        "tp1": 10924.5,
+        "tp2": 12470.0,
+        "rr": 5.54
+      },
+      "down": {
+        "score": 10,
+        "patterns": [
+          "1D DB Top (Forming)",
+          "1D Inside Bar Coil",
+          "1H DB Top (Near BD)",
+          "1H Top Hammer"
+        ],
+        "pattern_count": 4,
+        "reason": "1D Double Top rejecting \u20b910,911.0 (neck \u20b99,967.0) | 1D tight inside-bar coil near lower range | 1H Double Top testing 1.2% above neckline \u20b910,192.0 | RS20 -5.5%",
+        "entry": 10350.0,
+        "sl": 10911.0,
+        "tp1": 9508.5,
+        "tp2": 8624.0,
+        "rr": 3.08
+      }
+    },
+    {
+      "symbol": "ADANIPORTS",
+      "sector": "Infra",
+      "price": 1823.9,
+      "chg1d": 0.33,
+      "rs20": -6.01,
+      "rsi14": 39.5,
+      "up_dn_vol": 0.21,
+      "ema20": 1857.55,
+      "ema50": 1847.85,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 4,
+        "patterns": [
+          "1H Inside Bar Coil",
+          "1H Morning Star"
+        ],
+        "pattern_count": 2,
+        "reason": "1H tight inside-bar coil near upper range | 1H 3-bar bullish reversal closed above bar-1 midpoint",
+        "entry": 1823.9,
+        "sl": 1778.3,
+        "tp1": 1892.3,
+        "tp2": 1937.89,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 10,
+        "patterns": [
+          "1D DB Top BD",
+          "1D Inside Bar Coil",
+          "1H DB Top (Near BD)"
+        ],
+        "pattern_count": 3,
+        "reason": "1D Double Top neckline \u20b91,845.6 broken (-1.2%) | 1D tight inside-bar coil near lower range | 1H Double Top testing 1.2% above neckline \u20b91,796.7 | Distrib Vol 0.21\u00d7 | RS20 -6.0%",
+        "entry": 1823.9,
+        "sl": 1945.3,
+        "tp1": 1641.8,
+        "tp2": 1292.0,
+        "rr": 4.38
+      }
+    },
+    {
+      "symbol": "GODREJCP",
+      "sector": "FMCG",
+      "price": 870.0,
+      "chg1d": -0.39,
+      "rs20": -10.35,
+      "rsi14": 39.8,
+      "up_dn_vol": 0.39,
+      "ema20": 894.85,
+      "ema50": 894.67,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 4,
+        "patterns": [
+          "1D Bottom Hammer",
+          "1H DB Bottom (Near BO)"
+        ],
+        "pattern_count": 2,
+        "reason": "1D lower-wick rejection near base (Prev bar) | 1H Double Bottom coiling 1.1% below neckline \u20b9878.8",
+        "entry": 870.0,
+        "sl": 848.25,
+        "tp1": 902.62,
+        "tp2": 1273.9,
+        "rr": 18.57
+      },
+      "down": {
+        "score": 10,
+        "patterns": [
+          "1D DB Top BD",
+          "1D Inside Bar Coil",
+          "1H DB Top (Near BD)"
+        ],
+        "pattern_count": 3,
+        "reason": "1D Double Top neckline \u20b9907.2 broken (-4.1%) | 1D tight inside-bar coil near lower range | 1H Double Top testing 1.2% above neckline \u20b9859.2 | Distrib Vol 0.39\u00d7 | RS20 -10.4%",
+        "entry": 870.0,
+        "sl": 930.9,
+        "tp1": 778.65,
+        "tp2": 717.75,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "AXISBANK",
+      "sector": "Banks",
+      "price": 1401.1,
+      "chg1d": 0.44,
+      "rs20": -1.89,
+      "rsi14": 50.9,
+      "up_dn_vol": 0.84,
+      "ema20": 1408.92,
+      "ema50": 1362.36,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 5,
+        "patterns": [
+          "1D DB Bottom (Forming)",
+          "1D Morning Star"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Bottom bouncing off base \u20b91,380.0 (neck \u20b91,462.7) | 1D 3-bar bullish reversal closed above bar-1 midpoint",
+        "entry": 1401.1,
+        "sl": 1348.73,
+        "tp1": 1479.65,
+        "tp2": 1532.02,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 9,
+        "patterns": [
+          "1D DB Top (Near BD)",
+          "1H DB Top (Near BD)",
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 3,
+        "reason": "1D Double Top testing 0.1% above neckline \u20b91,400.0 | 1H Double Top testing 1.8% above neckline \u20b91,375.6 | 1H strong red candle engulfed prior green (Prev bar)",
+        "entry": 1401.1,
+        "sl": 1481.0,
+        "tp1": 1281.25,
+        "tp2": 1150.3,
+        "rr": 3.14
+      }
+    },
+    {
+      "symbol": "COALINDIA",
+      "sector": "Metals",
+      "price": 382.4,
+      "chg1d": -1.53,
+      "rs20": -1.37,
+      "rsi14": 40.4,
+      "up_dn_vol": 0.63,
+      "ema20": 388.49,
+      "ema50": 395.4,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 4,
+        "patterns": [
+          "1D Bull Engulfing",
+          "1H DB Bottom (Near BO)"
+        ],
+        "pattern_count": 2,
+        "reason": "1D strong green candle engulfed prior red (Prev bar) | 1H Double Bottom coiling 1.9% below neckline \u20b9388.0",
+        "entry": 382.4,
+        "sl": 372.84,
+        "tp1": 396.74,
+        "tp2": 491.25,
+        "rr": 11.39
+      },
+      "down": {
+        "score": 8,
+        "patterns": [
+          "1D Near 60D BD",
+          "1H DB Top BD",
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 3,
+        "reason": "1D 0.5% above 60D low \u20b9380.4 | 1H Double Top neckline \u20b9384.0 broken (-0.8%) | 1H strong red candle engulfed prior green (Prev bar) | Distrib Vol 0.63\u00d7",
+        "entry": 382.4,
+        "sl": 399.35,
+        "tp1": 356.97,
+        "tp2": 340.02,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "DMART",
+      "sector": "Retail",
+      "price": 3466.0,
+      "chg1d": 0.2,
+      "rs20": -4.2,
+      "rsi14": 45.9,
+      "up_dn_vol": 0.71,
+      "ema20": 3510.76,
+      "ema50": 3522.51,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Watchlist",
+        "entry": 3466.0,
+        "sl": 3379.35,
+        "tp1": 3595.97,
+        "tp2": 4644.0,
+        "rr": 13.59
+      },
+      "down": {
+        "score": 8,
+        "patterns": [
+          "1D DB Top (Near BD)",
+          "1H Inside Bar Coil",
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 3,
+        "reason": "1D Double Top testing 0.3% above neckline \u20b93,457.0 | 1H tight inside-bar coil near lower range | 1H strong red candle engulfed prior green (Prev bar) | Distrib Vol 0.71\u00d7 | RS20 -4.2%",
+        "entry": 3466.0,
+        "sl": 3649.9,
+        "tp1": 3190.15,
+        "tp2": 3006.25,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "TRENT",
+      "sector": "Retail",
+      "price": 3203.5,
+      "chg1d": -0.67,
+      "rs20": -4.19,
+      "rsi14": 49.3,
+      "up_dn_vol": 0.2,
+      "ema20": 3226.12,
+      "ema50": 3143.95,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 3,
+        "patterns": [
+          "1H DB Bottom (Near BO)"
+        ],
+        "pattern_count": 1,
+        "reason": "1H Double Bottom coiling 2.7% below neckline \u20b93,273.5",
+        "entry": 3203.5,
+        "sl": 3104.5,
+        "tp1": 3352.0,
+        "tp2": 4338.4,
+        "rr": 11.46
+      },
+      "down": {
+        "score": 8,
+        "patterns": [
+          "1H DB Top BD",
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1H Double Top neckline \u20b93,206.0 broken (-0.6%) | 1H strong red candle engulfed prior green (Latest) | Distrib Vol 0.20\u00d7 | RS20 -4.2%",
+        "entry": 3203.5,
+        "sl": 3427.74,
+        "tp1": 2867.13,
+        "tp2": 2183.67,
+        "rr": 4.55
+      }
+    },
+    {
+      "symbol": "RECLTD",
+      "sector": "NBFC",
+      "price": 282.4,
+      "chg1d": 1.45,
+      "rs20": -6.25,
+      "rsi14": 41.4,
+      "up_dn_vol": 0.28,
+      "ema20": 288.05,
+      "ema50": 295.58,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 6,
+        "patterns": [
+          "1D Bull Engulfing",
+          "1D Bottom Hammer",
+          "1D Morning Star"
+        ],
+        "pattern_count": 3,
+        "reason": "1D strong green candle engulfed prior red (Latest) | 1D lower-wick rejection near base (Prev bar) | 1D 3-bar bullish reversal closed above bar-1 midpoint",
+        "entry": 282.4,
+        "sl": 274.35,
+        "tp1": 294.47,
+        "tp2": 387.8,
+        "rr": 13.09
+      },
+      "down": {
+        "score": 8,
+        "patterns": [
+          "1D DB Top BD",
+          "1D Near 60D BD"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Top neckline \u20b9290.6 broken (-2.8%) | 1D 2.9% above 60D low \u20b9274.4 | Distrib Vol 0.28\u00d7 | RS20 -6.2%",
+        "entry": 282.4,
+        "sl": 302.17,
+        "tp1": 252.75,
+        "tp2": 232.98,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "PFC",
+      "sector": "NBFC",
+      "price": 304.95,
+      "chg1d": 0.81,
+      "rs20": -9.34,
+      "rsi14": 35.5,
+      "up_dn_vol": 0.35,
+      "ema20": 316.8,
+      "ema50": 326.29,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 3,
+        "patterns": [
+          "1H Bottom Hammer",
+          "1H Bull Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1H lower-wick rejection near base (Latest) | 1H strong green candle engulfed prior red (Prev bar)",
+        "entry": 304.95,
+        "sl": 297.33,
+        "tp1": 316.39,
+        "tp2": 486.5,
+        "rr": 23.81
+      },
+      "down": {
+        "score": 8,
+        "patterns": [
+          "1D 60D Breakdown",
+          "1H DB Top (Near BD)"
+        ],
+        "pattern_count": 2,
+        "reason": "1D fresh close below 60D low \u20b9310.3 | 1H Double Top testing 1.6% above neckline \u20b9299.1 | Distrib Vol 0.35\u00d7 | RS20 -9.3%",
+        "entry": 304.95,
+        "sl": 326.3,
+        "tp1": 272.93,
+        "tp2": 251.58,
+        "rr": 2.5
+      }
+    }
+  ],
+  "other_up": [
+    {
+      "symbol": "MOTHERSON",
+      "sector": "Auto",
+      "price": 165.6,
+      "chg1d": 0.84,
+      "rs20": -1.09,
+      "rsi14": 49.9,
+      "up_dn_vol": 0.26,
+      "ema20": 166.13,
+      "ema50": 164.1,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 9,
+        "patterns": [
+          "1D DB Bottom (Forming)",
+          "1D Bull Engulfing",
+          "1D Morning Star",
+          "1H Bull Engulfing"
+        ],
+        "pattern_count": 4,
+        "reason": "1D Double Bottom bouncing off base \u20b9161.0 (neck \u20b9172.9) | 1D strong green candle engulfed prior red (Latest) | 1D 3-bar bullish reversal closed above bar-1 midpoint",
+        "entry": 165.6,
+        "sl": 160.96,
+        "tp1": 172.56,
+        "tp2": 177.2,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 5,
+        "patterns": [
+          "1D DB Top (Near BD)"
+        ],
+        "pattern_count": 1,
+        "reason": "1D Double Top testing 2.2% above neckline \u20b9162.0 | Distrib Vol 0.26\u00d7",
+        "entry": 165.6,
+        "sl": 174.98,
+        "tp1": 151.53,
+        "tp2": 102.82,
+        "rr": 6.69
+      }
+    },
+    {
+      "symbol": "PIDILITIND",
+      "sector": "Chemicals",
+      "price": 1602.9,
+      "chg1d": 1.42,
+      "rs20": -1.56,
+      "rsi14": 53.5,
+      "up_dn_vol": 1.13,
+      "ema20": 1593.61,
+      "ema50": 1572.27,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 8,
+        "patterns": [
+          "1D DB Bottom (Near BO)",
+          "1D Near 60D BO",
+          "1D Bull Engulfing"
+        ],
+        "pattern_count": 3,
+        "reason": "1D Double Bottom coiling 0.8% below neckline \u20b91,615.7 | 1D 3.0% below 60D high \u20b91,653.0 | 1D strong green candle engulfed prior red (Latest)",
+        "entry": 1602.9,
+        "sl": 1533.0,
+        "tp1": 1707.75,
+        "tp2": 1777.65,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 3,
+        "patterns": [
+          "1D DB Top (Forming)"
+        ],
+        "pattern_count": 1,
+        "reason": "1D Double Top rejecting \u20b91,653.0 (neck \u20b91,533.0)",
+        "entry": 1602.9,
+        "sl": 1653.0,
+        "tp1": 1527.75,
+        "tp2": 1259.0,
+        "rr": 6.86
+      }
+    },
+    {
+      "symbol": "CIPLA",
+      "sector": "Pharma",
+      "price": 1564.5,
+      "chg1d": 3.38,
+      "rs20": 8.47,
+      "rsi14": 64.8,
+      "up_dn_vol": 3.72,
+      "ema20": 1497.35,
+      "ema50": 1449.61,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 8,
+        "patterns": [
+          "1D 60D Breakout",
+          "1H DB Bottom BO"
+        ],
+        "pattern_count": 2,
+        "reason": "1D fresh close above 60D high \u20b91,531.7 | 1H Double Bottom neckline \u20b91,536.7 broken (+1.4%) | Accum Vol 3.72\u00d7 | RS20 +8.5%",
+        "entry": 1564.5,
+        "sl": 1454.98,
+        "tp1": 1728.77,
+        "tp2": 1838.29,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Watchlist",
+        "entry": 1564.5,
+        "sl": 1603.61,
+        "tp1": 1505.83,
+        "tp2": 1165.7,
+        "rr": 10.2
+      }
+    },
+    {
+      "symbol": "BANKBARODA",
+      "sector": "Banks",
+      "price": 294.7,
+      "chg1d": 1.52,
+      "rs20": 5.91,
+      "rsi14": 58.3,
+      "up_dn_vol": 2.02,
+      "ema20": 287.84,
+      "ema50": 273.07,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 8,
+        "patterns": [
+          "1D DB Bottom BO",
+          "1D Near 60D BO"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Bottom neckline \u20b9290.4 broken (+1.5%) | 1D 2.8% below 60D high \u20b9303.1 | Accum Vol 2.02\u00d7 | RS20 +5.9%",
+        "entry": 294.7,
+        "sl": 274.07,
+        "tp1": 325.64,
+        "tp2": 346.27,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 1,
+        "patterns": [
+          "1H Top Hammer"
+        ],
+        "pattern_count": 1,
+        "reason": "1H upper-wick rejection near high (Prev bar)",
+        "entry": 294.7,
+        "sl": 303.1,
+        "tp1": 282.1,
+        "tp2": 223.82,
+        "rr": 8.44
+      }
+    },
+    {
+      "symbol": "HAL",
+      "sector": "Defence",
+      "price": 5727.0,
+      "chg1d": -0.4,
+      "rs20": 15.33,
+      "rsi14": 72.8,
+      "up_dn_vol": 1.64,
+      "ema20": 5444.74,
+      "ema50": 5192.05,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 8,
+        "patterns": [
+          "1D DB Bottom BO",
+          "1D 60D Breakout"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Bottom neckline \u20b95,696.0 broken (+0.5%) | 1D fresh close above 60D high \u20b95,696.0 | Accum Vol 1.64\u00d7 | RS20 +15.3%",
+        "entry": 5727.0,
+        "sl": 5326.11,
+        "tp1": 6328.34,
+        "tp2": 6729.23,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 5,
+        "patterns": [
+          "1H DB Top (Near BD)",
+          "1H Inside Bar Coil",
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 3,
+        "reason": "1H Double Top testing 0.8% above neckline \u20b95,668.5 | 1H tight inside-bar coil near lower range | 1H strong red candle engulfed prior green (Prev bar)",
+        "entry": 5727.0,
+        "sl": 5965.0,
+        "tp1": 5370.0,
+        "tp2": 3479.1,
+        "rr": 9.44
+      }
+    },
+    {
+      "symbol": "ZYDUSLIFE",
+      "sector": "Pharma",
+      "price": 1331.5,
+      "chg1d": -0.17,
+      "rs20": 7.03,
+      "rsi14": 71.0,
+      "up_dn_vol": 1.56,
+      "ema20": 1265.26,
+      "ema50": 1220.39,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 8,
+        "patterns": [
+          "1D 60D Breakout",
+          "1H DB Bottom (Near BO)"
+        ],
+        "pattern_count": 2,
+        "reason": "1D fresh close above 60D high \u20b91,274.3 | 1H Double Bottom coiling 0.8% below neckline \u20b91,338.5 | Accum Vol 1.56\u00d7 | RS20 +7.0%",
+        "entry": 1331.5,
+        "sl": 1238.3,
+        "tp1": 1471.31,
+        "tp2": 1564.51,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 4,
+        "patterns": [
+          "1H DB Top (Near BD)",
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1H Double Top testing 1.2% above neckline \u20b91,312.3 | 1H strong red candle engulfed prior green (Prev bar)",
+        "entry": 1331.5,
+        "sl": 1364.79,
+        "tp1": 1281.57,
+        "tp2": 835.5,
+        "rr": 14.9
+      }
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "sector": "NBFC",
+      "price": 1087.0,
+      "chg1d": 1.81,
+      "rs20": -4.62,
+      "rsi14": 52.6,
+      "up_dn_vol": 2.16,
+      "ema20": 1081.42,
+      "ema50": 1060.92,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 7,
+        "patterns": [
+          "1D Bull Engulfing",
+          "1H Bull Engulfing",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 3,
+        "reason": "1D strong green candle engulfed prior red (Latest) | 1H strong green candle engulfed prior red (Latest) | 1H tight inside-bar coil near upper range | Accum Vol 2.16\u00d7",
+        "entry": 1087.0,
+        "sl": 1043.6,
+        "tp1": 1152.1,
+        "tp2": 1195.5,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 4,
+        "patterns": [
+          "1H DB Top (Near BD)"
+        ],
+        "pattern_count": 1,
+        "reason": "1H Double Top testing 2.3% above neckline \u20b91,057.0 | RS20 -4.6%",
+        "entry": 1087.0,
+        "sl": 1125.35,
+        "tp1": 1029.48,
+        "tp2": 787.9,
+        "rr": 7.8
+      }
+    },
+    {
+      "symbol": "MAZDOCK",
+      "sector": "Defence",
+      "price": 1896.1,
+      "chg1d": -1.06,
+      "rs20": 4.7,
+      "rsi14": 49.2,
+      "up_dn_vol": 1.05,
+      "ema20": 1896.71,
+      "ema50": 1945.41,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 7,
+        "patterns": [
+          "1D DB Bottom (Forming)",
+          "1D Bottom Hammer",
+          "1H DB Bottom (Near BO)"
+        ],
+        "pattern_count": 3,
+        "reason": "1D Double Bottom bouncing off base \u20b91,791.1 (neck \u20b92,017.4) | 1D lower-wick rejection near base (Prev bar) | 1H Double Bottom coiling 1.5% below neckline \u20b91,921.3 | RS20 +4.7%",
+        "entry": 1896.1,
+        "sl": 1798.1,
+        "tp1": 2043.1,
+        "tp2": 2810.0,
+        "rr": 9.33
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1D Inside Bar Coil",
+          "1H DB Top (Near BD)",
+          "1H Top Hammer"
+        ],
+        "pattern_count": 3,
+        "reason": "1D tight inside-bar coil near lower range | 1H Double Top testing 1.6% above neckline \u20b91,863.3 | 1H upper-wick rejection near high (Prev bar)",
+        "entry": 1896.1,
+        "sl": 2017.4,
+        "tp1": 1714.15,
+        "tp2": 1592.85,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "NTPC",
+      "sector": "Power",
+      "price": 319.4,
+      "chg1d": 0.47,
+      "rs20": -0.26,
+      "rsi14": 49.1,
+      "up_dn_vol": 0.8,
+      "ema20": 320.08,
+      "ema50": 321.14,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 7,
+        "patterns": [
+          "1D DB Bottom (Forming)",
+          "1D Bull Engulfing",
+          "1H DB Bottom (Near BO)"
+        ],
+        "pattern_count": 3,
+        "reason": "1D Double Bottom bouncing off base \u20b9312.4 (neck \u20b9335.4) | 1D strong green candle engulfed prior red (Latest) | 1H Double Bottom coiling 1.3% below neckline \u20b9321.0",
+        "entry": 319.4,
+        "sl": 311.41,
+        "tp1": 331.38,
+        "tp2": 414.4,
+        "rr": 11.9
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1H DB Top (Near BD)",
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1H Double Top testing 1.2% above neckline \u20b9313.2 | 1H strong red candle engulfed prior green (Prev bar) | Distrib Vol 0.80\u00d7",
+        "entry": 319.4,
+        "sl": 335.35,
+        "tp1": 295.47,
+        "tp2": 279.52,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "SIEMENS",
+      "sector": "Capital",
+      "price": 3777.4,
+      "chg1d": 1.89,
+      "rs20": 4.79,
+      "rsi14": 57.2,
+      "up_dn_vol": 3.26,
+      "ema20": 3705.2,
+      "ema50": 3673.22,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 7,
+        "patterns": [
+          "1D Bull Engulfing",
+          "1H Bull Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1D strong green candle engulfed prior red (Latest) | 1H strong green candle engulfed prior red (Latest) | Accum Vol 3.26\u00d7 | RS20 +4.8%",
+        "entry": 3777.4,
+        "sl": 3567.0,
+        "tp1": 4093.0,
+        "tp2": 4303.4,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 5,
+        "patterns": [
+          "1D Inside Bar Coil",
+          "1H DB Top (Near BD)",
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 3,
+        "reason": "1D tight inside-bar coil near lower range | 1H Double Top testing 3.2% above neckline \u20b93,652.4 | 1H strong red candle engulfed prior green (Prev bar)",
+        "entry": 3777.4,
+        "sl": 4041.82,
+        "tp1": 3380.77,
+        "tp2": 2826.0,
+        "rr": 3.6
+      }
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "sector": "Banks",
+      "price": 993.35,
+      "chg1d": 0.25,
+      "rs20": 1.32,
+      "rsi14": 58.7,
+      "up_dn_vol": 1.43,
+      "ema20": 968.89,
+      "ema50": 945.7,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 6,
+        "patterns": [
+          "1D Near 60D BO",
+          "1D Inside Bar Coil",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 3,
+        "reason": "1D 2.2% below 60D high \u20b91,015.5 | 1D tight inside-bar coil near upper range | 1H tight inside-bar coil near upper range | Accum Vol 1.43\u00d7",
+        "entry": 993.35,
+        "sl": 923.82,
+        "tp1": 1097.65,
+        "tp2": 1167.19,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 5,
+        "patterns": [
+          "1D DB Top (Forming)",
+          "1H DB Top (Near BD)"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Top rejecting \u20b91,015.5 (neck \u20b9895.4) | 1H Double Top testing 2.8% above neckline \u20b9962.2",
+        "entry": 993.35,
+        "sl": 1018.18,
+        "tp1": 956.1,
+        "tp2": 750.5,
+        "rr": 9.78
+      }
+    },
+    {
+      "symbol": "GRASIM",
+      "sector": "Cement",
+      "price": 3103.0,
+      "chg1d": 1.36,
+      "rs20": -2.56,
+      "rsi14": 49.5,
+      "up_dn_vol": 1.25,
+      "ema20": 3111.77,
+      "ema50": 3100.57,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 6,
+        "patterns": [
+          "1D DB Bottom (Forming)",
+          "1H Bull Engulfing",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 3,
+        "reason": "1D Double Bottom bouncing off base \u20b93,006.2 (neck \u20b93,239.0) | 1H strong green candle engulfed prior red (Latest) | 1H tight inside-bar coil near upper range | Accum Vol 1.25\u00d7",
+        "entry": 3103.0,
+        "sl": 3006.2,
+        "tp1": 3248.2,
+        "tp2": 3411.1,
+        "rr": 3.18
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1D DB Top (Near BD)",
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Top testing 3.2% above neckline \u20b93,006.2 | 1H strong red candle engulfed prior green (Prev bar) | RS20 -2.6%",
+        "entry": 3103.0,
+        "sl": 3239.0,
+        "tp1": 2899.0,
+        "tp2": 2502.5,
+        "rr": 4.42
+      }
+    },
+    {
+      "symbol": "ICICIBANK",
+      "sector": "Banks",
+      "price": 1632.1,
+      "chg1d": 0.75,
+      "rs20": -1.18,
+      "rsi14": 53.3,
+      "up_dn_vol": 0.56,
+      "ema20": 1631.69,
+      "ema50": 1566.32,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 6,
+        "patterns": [
+          "1D Near 60D BO",
+          "1D Bull Engulfing",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 3,
+        "reason": "1D 3.1% below 60D high \u20b91,685.1 | 1D strong green candle engulfed prior red (Latest) | 1H tight inside-bar coil near upper range",
+        "entry": 1632.1,
+        "sl": 1550.66,
+        "tp1": 1754.26,
+        "tp2": 1835.71,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Distrib Vol 0.56\u00d7",
+        "entry": 1632.1,
+        "sl": 1685.1,
+        "tp1": 1552.6,
+        "tp2": 1187.6,
+        "rr": 8.39
+      }
+    },
+    {
+      "symbol": "PERSISTENT",
+      "sector": "IT",
+      "price": 6230.0,
+      "chg1d": -1.5,
+      "rs20": 1.1,
+      "rsi14": 50.0,
+      "up_dn_vol": 1.41,
+      "ema20": 6271.22,
+      "ema50": 6087.38,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 6,
+        "patterns": [
+          "1H DB Bottom (Near BO)",
+          "1H Bottom Hammer"
+        ],
+        "pattern_count": 2,
+        "reason": "1H Double Bottom coiling 2.3% below neckline \u20b96,368.5 | 1H lower-wick rejection near base (Latest) | Accum Vol 1.41\u00d7",
+        "entry": 6230.0,
+        "sl": 6026.5,
+        "tp1": 6535.25,
+        "tp2": 6738.74,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 4,
+        "patterns": [
+          "1H DB Top BD"
+        ],
+        "pattern_count": 1,
+        "reason": "1H Double Top neckline \u20b96,248.0 broken (-0.4%)",
+        "entry": 6230.0,
+        "sl": 6505.0,
+        "tp1": 5817.5,
+        "tp2": 4244.5,
+        "rr": 7.22
+      }
+    },
+    {
+      "symbol": "ABB",
+      "sector": "Capital",
+      "price": 7573.0,
+      "chg1d": 0.85,
+      "rs20": 7.05,
+      "rsi14": 64.1,
+      "up_dn_vol": 1.39,
+      "ema20": 7372.18,
+      "ema50": 7188.88,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 6,
+        "patterns": [
+          "1D 60D Breakout",
+          "1D Inside Bar Coil"
+        ],
+        "pattern_count": 2,
+        "reason": "1D fresh close above 60D high \u20b97,549.5 | 1D tight inside-bar coil near upper range | Accum Vol 1.39\u00d7 | RS20 +7.1%",
+        "entry": 7573.0,
+        "sl": 7042.89,
+        "tp1": 8368.17,
+        "tp2": 8898.27,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 3,
+        "patterns": [
+          "1H DB Top (Near BD)"
+        ],
+        "pattern_count": 1,
+        "reason": "1H Double Top testing 2.5% above neckline \u20b97,372.0",
+        "entry": 7573.0,
+        "sl": 7808.0,
+        "tp1": 7220.5,
+        "tp2": 4637.5,
+        "rr": 12.49
+      }
+    },
+    {
+      "symbol": "DRREDDY",
+      "sector": "Pharma",
+      "price": 1345.0,
+      "chg1d": 1.8,
+      "rs20": -4.49,
+      "rsi14": 45.0,
+      "up_dn_vol": 0.97,
+      "ema20": 1372.72,
+      "ema50": 1345.51,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 5,
+        "patterns": [
+          "1D DB Bottom (Forming)",
+          "1D Bull Engulfing",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 3,
+        "reason": "1D Double Bottom bouncing off base \u20b91,348.2 (neck \u20b91,408.3) | 1D strong green candle engulfed prior red (Latest) | 1H tight inside-bar coil near upper range",
+        "entry": 1345.0,
+        "sl": 1294.4,
+        "tp1": 1420.9,
+        "tp2": 1471.5,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "RS20 -4.5%",
+        "entry": 1345.0,
+        "sl": 1439.15,
+        "tp1": 1203.78,
+        "tp2": 1101.0,
+        "rr": 2.59
+      }
+    },
+    {
+      "symbol": "APOLLOHOSP",
+      "sector": "Pharma",
+      "price": 9484.5,
+      "chg1d": -1.32,
+      "rs20": 1.29,
+      "rsi14": 61.9,
+      "up_dn_vol": 2.49,
+      "ema20": 9352.76,
+      "ema50": 9005.82,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 5,
+        "patterns": [
+          "1D Near 60D BO",
+          "1H Bull Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1D 2.4% below 60D high \u20b99,720.0 | 1H strong green candle engulfed prior red (Prev bar) | Accum Vol 2.49\u00d7",
+        "entry": 9484.5,
+        "sl": 8915.76,
+        "tp1": 10337.6,
+        "tp2": 10906.34,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Watchlist",
+        "entry": 9484.5,
+        "sl": 9721.61,
+        "tp1": 9128.83,
+        "tp2": 6696.5,
+        "rr": 11.76
+      }
+    },
+    {
+      "symbol": "JSWSTEEL",
+      "sector": "Metals",
+      "price": 1307.2,
+      "chg1d": -0.61,
+      "rs20": -0.33,
+      "rsi14": 47.9,
+      "up_dn_vol": 1.3,
+      "ema20": 1315.99,
+      "ema50": 1305.0,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 5,
+        "patterns": [
+          "1D DB Bottom (Forming)",
+          "1H Bull Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Bottom bouncing off base \u20b91,293.2 (neck \u20b91,360.6) | 1H strong green candle engulfed prior red (Latest) | Accum Vol 1.30\u00d7",
+        "entry": 1307.2,
+        "sl": 1274.52,
+        "tp1": 1356.22,
+        "tp2": 1388.9,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Watchlist",
+        "entry": 1307.2,
+        "sl": 1360.6,
+        "tp1": 1227.1,
+        "tp2": 1073.2,
+        "rr": 4.38
+      }
+    },
+    {
+      "symbol": "ICICIGI",
+      "sector": "Insurance",
+      "price": 1664.5,
+      "chg1d": 0.55,
+      "rs20": -4.85,
+      "rsi14": 48.4,
+      "up_dn_vol": 1.15,
+      "ema20": 1670.88,
+      "ema50": 1660.53,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 5,
+        "patterns": [
+          "1D DB Bottom (Forming)",
+          "1H DB Bottom (Near BO)"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Bottom bouncing off base \u20b91,645.2 (neck \u20b91,774.8) | 1H Double Bottom coiling 0.8% below neckline \u20b91,671.6",
+        "entry": 1664.5,
+        "sl": 1621.0,
+        "tp1": 1729.75,
+        "tp2": 2021.5,
+        "rr": 8.21
+      },
+      "down": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "RS20 -4.8%",
+        "entry": 1664.5,
+        "sl": 1765.9,
+        "tp1": 1512.4,
+        "tp2": 1411.0,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "NAUKRI",
+      "sector": "Internet",
+      "price": 1205.1,
+      "chg1d": -1.24,
+      "rs20": -1.92,
+      "rsi14": 44.6,
+      "up_dn_vol": 0.93,
+      "ema20": 1234.82,
+      "ema50": 1225.96,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 5,
+        "patterns": [
+          "1D DB Bottom (Near BO)",
+          "1H Bottom Hammer"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Bottom coiling 2.9% below neckline \u20b91,241.6 | 1H lower-wick rejection near base (Latest)",
+        "entry": 1205.1,
+        "sl": 1168.0,
+        "tp1": 1260.75,
+        "tp2": 1391.0,
+        "rr": 5.01
+      },
+      "down": {
+        "score": 3,
+        "patterns": [
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 1,
+        "reason": "1H tight inside-bar coil near lower range",
+        "entry": 1205.1,
+        "sl": 1289.46,
+        "tp1": 1078.56,
+        "tp2": 908.3,
+        "rr": 3.52
+      }
+    },
+    {
+      "symbol": "ADANIENT",
+      "sector": "Infra",
+      "price": 2260.0,
+      "chg1d": -0.37,
+      "rs20": -16.0,
+      "rsi14": 16.8,
+      "up_dn_vol": 0.01,
+      "ema20": 2462.79,
+      "ema50": 2591.28,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 5,
+        "patterns": [
+          "1H DB Bottom (Near BO)",
+          "1H Bull Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1H Double Bottom coiling 1.1% below neckline \u20b92,283.1 | 1H strong green candle engulfed prior red (Latest)",
+        "entry": 2260.0,
+        "sl": 2170.0,
+        "tp1": 2395.0,
+        "tp2": 3245.0,
+        "rr": 10.94
+      },
+      "down": {
+        "score": 5,
+        "patterns": [
+          "1H Inside Bar Coil",
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1H tight inside-bar coil near lower range | 1H strong red candle engulfed prior green (Prev bar) | Distrib Vol 0.01\u00d7 | RS20 -16.0%",
+        "entry": 2260.0,
+        "sl": 2418.2,
+        "tp1": 2022.7,
+        "tp2": 1753.0,
+        "rr": 3.2
+      }
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "sector": "Pharma",
+      "price": 2154.0,
+      "chg1d": 0.19,
+      "rs20": 12.61,
+      "rsi14": 74.5,
+      "up_dn_vol": 3.3,
+      "ema20": 2017.15,
+      "ema50": 1933.82,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 5,
+        "patterns": [
+          "1D Near 60D BO"
+        ],
+        "pattern_count": 1,
+        "reason": "1D 1.3% below 60D high \u20b92,182.2 | Accum Vol 3.30\u00d7 | RS20 +12.6%",
+        "entry": 2154.0,
+        "sl": 2003.22,
+        "tp1": 2380.17,
+        "tp2": 2530.95,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Watchlist",
+        "entry": 2154.0,
+        "sl": 2207.85,
+        "tp1": 2073.22,
+        "tp2": 1583.7,
+        "rr": 10.59
+      }
+    },
+    {
+      "symbol": "LT",
+      "sector": "Infra",
+      "price": 4285.4,
+      "chg1d": 0.62,
+      "rs20": 2.42,
+      "rsi14": 62.8,
+      "up_dn_vol": 1.9,
+      "ema20": 4203.36,
+      "ema50": 4093.66,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 5,
+        "patterns": [
+          "1D Near 60D BO"
+        ],
+        "pattern_count": 1,
+        "reason": "1D 1.8% below 60D high \u20b94,363.7 | Accum Vol 1.90\u00d7 | RS20 +2.4%",
+        "entry": 4285.4,
+        "sl": 4052.72,
+        "tp1": 4634.41,
+        "tp2": 4867.09,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 1,
+        "patterns": [
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 1,
+        "reason": "1H strong red candle engulfed prior green (Prev bar)",
+        "entry": 4285.4,
+        "sl": 4392.53,
+        "tp1": 4124.7,
+        "tp2": 3288.1,
+        "rr": 9.31
+      }
+    },
+    {
+      "symbol": "MAXHEALTH",
+      "sector": "Healthcare",
+      "price": 1109.0,
+      "chg1d": -1.86,
+      "rs20": 2.34,
+      "rsi14": 60.1,
+      "up_dn_vol": 1.53,
+      "ema20": 1086.94,
+      "ema50": 1035.51,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 5,
+        "patterns": [
+          "1D Near 60D BO"
+        ],
+        "pattern_count": 1,
+        "reason": "1D 3.0% below 60D high \u20b91,142.9 | Accum Vol 1.53\u00d7 | RS20 +2.3%",
+        "entry": 1109.0,
+        "sl": 1031.37,
+        "tp1": 1225.44,
+        "tp2": 1303.08,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 5,
+        "patterns": [
+          "1D DB Top (Forming)",
+          "1H DB Top BD"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Top rejecting \u20b91,142.9 (neck \u20b91,051.9) | 1H Double Top neckline \u20b91,116.0 broken (-1.4%)",
+        "entry": 1109.0,
+        "sl": 1142.9,
+        "tp1": 1058.15,
+        "tp2": 797.0,
+        "rr": 9.2
+      }
+    },
+    {
+      "symbol": "HDFCBANK",
+      "sector": "Banks",
+      "price": 865.0,
+      "chg1d": 0.03,
+      "rs20": 1.53,
+      "rsi14": 59.5,
+      "up_dn_vol": 1.49,
+      "ema20": 857.91,
+      "ema50": 817.52,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 5,
+        "patterns": [
+          "1D Near 60D BO"
+        ],
+        "pattern_count": 1,
+        "reason": "1D 2.4% below 60D high \u20b9886.3 | Accum Vol 1.49\u00d7",
+        "entry": 865.0,
+        "sl": 809.34,
+        "tp1": 948.49,
+        "tp2": 1006.4,
+        "rr": 2.54
+      },
+      "down": {
+        "score": 4,
+        "patterns": [
+          "1H DB Top (Near BD)",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 2,
+        "reason": "1H Double Top testing 0.5% above neckline \u20b9858.5 | 1H tight inside-bar coil near lower range",
+        "entry": 865.0,
+        "sl": 886.62,
+        "tp1": 832.56,
+        "tp2": 669.2,
+        "rr": 9.05
+      }
+    }
+  ],
+  "other_down": [
+    {
+      "symbol": "ATGL",
+      "sector": "Energy",
+      "price": 492.5,
+      "chg1d": 0.14,
+      "rs20": -10.63,
+      "rsi14": 17.6,
+      "up_dn_vol": 0.41,
+      "ema20": 528.19,
+      "ema50": 551.74,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 2,
+        "patterns": [
+          "1H DB Bottom (Forming)"
+        ],
+        "pattern_count": 1,
+        "reason": "1H Double Bottom bouncing off base \u20b9485.0 (neck \u20b9516.0)",
+        "entry": 492.5,
+        "sl": 480.19,
+        "tp1": 510.97,
+        "tp2": 859.85,
+        "rr": 29.84
+      },
+      "down": {
+        "score": 8,
+        "patterns": [
+          "1D 60D Breakdown",
+          "1H DB Top (Near BD)"
+        ],
+        "pattern_count": 2,
+        "reason": "1D fresh close below 60D low \u20b9519.0 | 1H Double Top testing 1.6% above neckline \u20b9485.0 | Distrib Vol 0.41\u00d7 | RS20 -10.6%",
+        "entry": 492.5,
+        "sl": 526.98,
+        "tp1": 440.79,
+        "tp2": 406.31,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "IRCTC",
+      "sector": "Travel",
+      "price": 430.25,
+      "chg1d": 0.28,
+      "rs20": -3.32,
+      "rsi14": 35.8,
+      "up_dn_vol": 0.47,
+      "ema20": 440.78,
+      "ema50": 449.51,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 1,
+        "patterns": [
+          "1H Bull Engulfing"
+        ],
+        "pattern_count": 1,
+        "reason": "1H strong green candle engulfed prior red (Prev bar)",
+        "entry": 430.25,
+        "sl": 419.49,
+        "tp1": 446.38,
+        "tp2": 712.55,
+        "rr": 26.25
+      },
+      "down": {
+        "score": 8,
+        "patterns": [
+          "1D 60D Breakdown",
+          "1H DB Top (Near BD)"
+        ],
+        "pattern_count": 2,
+        "reason": "1D fresh close below 60D low \u20b9435.0 | 1H Double Top testing 0.8% above neckline \u20b9427.0 | Distrib Vol 0.47\u00d7 | RS20 -3.3%",
+        "entry": 430.25,
+        "sl": 460.37,
+        "tp1": 385.07,
+        "tp2": 354.96,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "WIPRO",
+      "sector": "IT",
+      "price": 187.06,
+      "chg1d": -1.21,
+      "rs20": -1.75,
+      "rsi14": 42.9,
+      "up_dn_vol": 1.11,
+      "ema20": 191.99,
+      "ema50": 189.2,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 5,
+        "patterns": [
+          "1H DB Bottom (Near BO)",
+          "1H Bull Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1H Double Bottom coiling 2.2% below neckline \u20b9190.4 | 1H strong green candle engulfed prior red (Latest)",
+        "entry": 187.06,
+        "sl": 182.38,
+        "tp1": 194.07,
+        "tp2": 273.1,
+        "rr": 18.4
+      },
+      "down": {
+        "score": 8,
+        "patterns": [
+          "1D DB Top (Near BD)",
+          "1H DB Top BD"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Top testing 3.8% above neckline \u20b9180.2 | 1H Double Top neckline \u20b9186.8 broken (-0.2%)",
+        "entry": 187.06,
+        "sl": 200.15,
+        "tp1": 167.42,
+        "tp2": 154.32,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "LICI",
+      "sector": "Insurance",
+      "price": 404.5,
+      "chg1d": -1.46,
+      "rs20": -1.64,
+      "rsi14": 46.8,
+      "up_dn_vol": 1.6,
+      "ema20": 408.56,
+      "ema50": 405.38,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 3,
+        "patterns": [
+          "1D Near 60D BO"
+        ],
+        "pattern_count": 1,
+        "reason": "1D 3.7% below 60D high \u20b9419.9 | Accum Vol 1.60\u00d7",
+        "entry": 404.5,
+        "sl": 394.39,
+        "tp1": 419.67,
+        "tp2": 454.0,
+        "rr": 4.89
+      },
+      "down": {
+        "score": 8,
+        "patterns": [
+          "1D DB Top (Near BD)",
+          "1H DB Top BD"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Top testing 0.9% above neckline \u20b9401.0 | 1H Double Top neckline \u20b9405.0 broken (-0.8%)",
+        "entry": 404.5,
+        "sl": 419.9,
+        "tp1": 381.4,
+        "tp2": 360.75,
+        "rr": 2.84
+      }
+    },
+    {
+      "symbol": "VBL",
+      "sector": "FMCG",
+      "price": 423.5,
+      "chg1d": -0.88,
+      "rs20": -3.81,
+      "rsi14": 47.9,
+      "up_dn_vol": 1.72,
+      "ema20": 427.1,
+      "ema50": 427.56,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Accum Vol 1.72\u00d7",
+        "entry": 423.5,
+        "sl": 408.4,
+        "tp1": 446.15,
+        "tp2": 555.8,
+        "rr": 8.76
+      },
+      "down": {
+        "score": 8,
+        "patterns": [
+          "1D DB Top (Near BD)",
+          "1H DB Top (Near BD)"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Top testing 3.7% above neckline \u20b9408.4 | 1H Double Top testing 0.7% above neckline \u20b9422.2 | RS20 -3.8%",
+        "entry": 423.5,
+        "sl": 447.4,
+        "tp1": 387.65,
+        "tp2": 363.75,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "sector": "Insurance",
+      "price": 587.3,
+      "chg1d": -0.03,
+      "rs20": -3.02,
+      "rsi14": 50.8,
+      "up_dn_vol": 1.05,
+      "ema20": 589.4,
+      "ema50": 575.68,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Watchlist",
+        "entry": 587.3,
+        "sl": 569.92,
+        "tp1": 613.36,
+        "tp2": 782.2,
+        "rr": 11.22
+      },
+      "down": {
+        "score": 7,
+        "patterns": [
+          "1D DB Top (Near BD)",
+          "1D Inside Bar Coil",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 3,
+        "reason": "1D Double Top testing 2.9% above neckline \u20b9571.0 | 1D tight inside-bar coil near lower range | 1H tight inside-bar coil near lower range | RS20 -3.0%",
+        "entry": 587.3,
+        "sl": 616.7,
+        "tp1": 543.2,
+        "tp2": 508.05,
+        "rr": 2.7
+      }
+    },
+    {
+      "symbol": "JIOFIN",
+      "sector": "NBFC",
+      "price": 204.5,
+      "chg1d": 1.35,
+      "rs20": -8.93,
+      "rsi14": 33.6,
+      "up_dn_vol": 0.35,
+      "ema20": 212.71,
+      "ema50": 217.85,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Watchlist",
+        "entry": 204.5,
+        "sl": 199.39,
+        "tp1": 212.17,
+        "tp2": 306.0,
+        "rr": 19.85
+      },
+      "down": {
+        "score": 7,
+        "patterns": [
+          "1D Near 60D BD",
+          "1H Top Hammer"
+        ],
+        "pattern_count": 2,
+        "reason": "1D 2.1% above 60D low \u20b9200.3 | 1H upper-wick rejection near high (Latest) | Distrib Vol 0.35\u00d7 | RS20 -8.9%",
+        "entry": 204.5,
+        "sl": 218.81,
+        "tp1": 183.03,
+        "tp2": 168.71,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "CANBK",
+      "sector": "Banks",
+      "price": 124.0,
+      "chg1d": 0.12,
+      "rs20": -7.78,
+      "rsi14": 41.0,
+      "up_dn_vol": 0.72,
+      "ema20": 128.89,
+      "ema50": 128.09,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 3,
+        "patterns": [
+          "1H Bull Engulfing",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 2,
+        "reason": "1H strong green candle engulfed prior red (Latest) | 1H tight inside-bar coil near upper range",
+        "entry": 124.0,
+        "sl": 119.77,
+        "tp1": 130.35,
+        "tp2": 162.89,
+        "rr": 9.19
+      },
+      "down": {
+        "score": 7,
+        "patterns": [
+          "1D DB Top BD",
+          "1D Inside Bar Coil"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Top neckline \u20b9126.3 broken (-1.8%) | 1D tight inside-bar coil near lower range | Distrib Vol 0.72\u00d7 | RS20 -7.8%",
+        "entry": 124.0,
+        "sl": 132.68,
+        "tp1": 110.98,
+        "tp2": 102.3,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "JINDALSTEL",
+      "sector": "Metals",
+      "price": 1094.0,
+      "chg1d": -0.37,
+      "rs20": -1.69,
+      "rsi14": 44.5,
+      "up_dn_vol": 0.72,
+      "ema20": 1109.24,
+      "ema50": 1110.17,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 2,
+        "patterns": [
+          "1D DB Bottom (Forming)"
+        ],
+        "pattern_count": 1,
+        "reason": "1D Double Bottom bouncing off base \u20b91,083.3 (neck \u20b91,151.9)",
+        "entry": 1094.0,
+        "sl": 1066.65,
+        "tp1": 1135.03,
+        "tp2": 1306.2,
+        "rr": 7.76
+      },
+      "down": {
+        "score": 7,
+        "patterns": [
+          "1H DB Top (Near BD)",
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1H Double Top testing 1.0% above neckline \u20b91,083.3 | 1H strong red candle engulfed prior green (Prev bar) | Distrib Vol 0.72\u00d7",
+        "entry": 1094.0,
+        "sl": 1157.0,
+        "tp1": 999.5,
+        "tp2": 936.5,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "sector": "Telecom",
+      "price": 1990.0,
+      "chg1d": 0.0,
+      "rs20": -6.72,
+      "rsi14": 41.9,
+      "up_dn_vol": 0.28,
+      "ema20": 2030.07,
+      "ema50": 2010.72,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 2,
+        "patterns": [
+          "1D DB Bottom (Forming)"
+        ],
+        "pattern_count": 1,
+        "reason": "1D Double Bottom bouncing off base \u20b91,980.7 (neck \u20b92,069.1)",
+        "entry": 1990.0,
+        "sl": 1940.25,
+        "tp1": 2064.62,
+        "tp2": 2172.9,
+        "rr": 3.68
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1D Inside Bar Coil",
+          "1D Bear Engulfing",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 3,
+        "reason": "1D tight inside-bar coil near lower range | 1D strong red candle engulfed prior green (Prev bar) | 1H tight inside-bar coil near lower range | Distrib Vol 0.28\u00d7 | RS20 -6.7%",
+        "entry": 1990.0,
+        "sl": 2129.3,
+        "tp1": 1781.05,
+        "tp2": 1641.75,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "HYUNDAI",
+      "sector": "Auto",
+      "price": 1839.4,
+      "chg1d": 0.33,
+      "rs20": -13.6,
+      "rsi14": 30.9,
+      "up_dn_vol": 0.88,
+      "ema20": 1937.17,
+      "ema50": 1990.04,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Watchlist",
+        "entry": 1839.4,
+        "sl": 1793.42,
+        "tp1": 1908.38,
+        "tp2": 2366.8,
+        "rr": 11.47
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1D Near 60D BD",
+          "1D Inside Bar Coil",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 3,
+        "reason": "1D 1.1% above 60D low \u20b91,820.0 | 1D tight inside-bar coil near lower range | 1H tight inside-bar coil near lower range | RS20 -13.6%",
+        "entry": 1839.4,
+        "sl": 1968.16,
+        "tp1": 1646.26,
+        "tp2": 1517.51,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "ADANIGREEN",
+      "sector": "Power",
+      "price": 1054.5,
+      "chg1d": 0.06,
+      "rs20": -23.41,
+      "rsi14": 21.1,
+      "up_dn_vol": 0.23,
+      "ema20": 1173.59,
+      "ema50": 1246.83,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Watchlist",
+        "entry": 1054.5,
+        "sl": 1028.14,
+        "tp1": 1094.04,
+        "tp2": 1631.5,
+        "rr": 21.89
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1D Near 60D BD",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 2,
+        "reason": "1D 0.5% above 60D low \u20b91,048.8 | 1H tight inside-bar coil near lower range | Distrib Vol 0.23\u00d7 | RS20 -23.4%",
+        "entry": 1054.5,
+        "sl": 1128.32,
+        "tp1": 943.78,
+        "tp2": 765.0,
+        "rr": 3.92
+      }
+    },
+    {
+      "symbol": "HAVELLS",
+      "sector": "Consumer",
+      "price": 1034.8,
+      "chg1d": -0.78,
+      "rs20": -14.2,
+      "rsi14": 30.7,
+      "up_dn_vol": 0.47,
+      "ema20": 1090.84,
+      "ema50": 1108.04,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 2,
+        "patterns": [
+          "1D Bottom Hammer"
+        ],
+        "pattern_count": 1,
+        "reason": "1D lower-wick rejection near base (Latest)",
+        "entry": 1034.8,
+        "sl": 1008.93,
+        "tp1": 1073.61,
+        "tp2": 1514.7,
+        "rr": 18.55
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1D Near 60D BD",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 2,
+        "reason": "1D 3.6% above 60D low \u20b9999.2 | 1H tight inside-bar coil near lower range | Distrib Vol 0.47\u00d7 | RS20 -14.2%",
+        "entry": 1034.8,
+        "sl": 1107.24,
+        "tp1": 926.15,
+        "tp2": 853.71,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "sector": "Banks",
+      "price": 510.6,
+      "chg1d": -0.71,
+      "rs20": -0.38,
+      "rsi14": 52.3,
+      "up_dn_vol": 0.56,
+      "ema20": 512.68,
+      "ema50": 489.67,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 2,
+        "patterns": [
+          "1D DB Bottom (Forming)"
+        ],
+        "pattern_count": 1,
+        "reason": "1D Double Bottom bouncing off base \u20b9499.8 (neck \u20b9537.0)",
+        "entry": 510.6,
+        "sl": 484.77,
+        "tp1": 549.34,
+        "tp2": 575.16,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1H DB Top BD",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 2,
+        "reason": "1H Double Top neckline \u20b9511.6 broken (-0.2%) | 1H tight inside-bar coil near lower range | Distrib Vol 0.56\u00d7",
+        "entry": 510.6,
+        "sl": 537.05,
+        "tp1": 470.93,
+        "tp2": 345.5,
+        "rr": 6.24
+      }
+    },
+    {
+      "symbol": "COLPAL",
+      "sector": "FMCG",
+      "price": 1615.0,
+      "chg1d": -0.55,
+      "rs20": -12.2,
+      "rsi14": 34.8,
+      "up_dn_vol": 0.6,
+      "ema20": 1704.68,
+      "ema50": 1734.98,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Watchlist",
+        "entry": 1615.0,
+        "sl": 1574.62,
+        "tp1": 1675.56,
+        "tp2": 2301.6,
+        "rr": 17.01
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1D Near 60D BD",
+          "1D Inside Bar Coil"
+        ],
+        "pattern_count": 2,
+        "reason": "1D 3.3% above 60D low \u20b91,563.9 | 1D tight inside-bar coil near lower range | Distrib Vol 0.60\u00d7 | RS20 -12.2%",
+        "entry": 1615.0,
+        "sl": 1728.05,
+        "tp1": 1445.42,
+        "tp2": 1332.38,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "LODHA",
+      "sector": "Realty",
+      "price": 1248.0,
+      "chg1d": -1.24,
+      "rs20": 3.13,
+      "rsi14": 56.3,
+      "up_dn_vol": 0.69,
+      "ema20": 1228.04,
+      "ema50": 1191.86,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "RS20 +3.1%",
+        "entry": 1248.0,
+        "sl": 1160.64,
+        "tp1": 1379.04,
+        "tp2": 1466.4,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1D Top Hammer",
+          "1H DB Top (Near BD)"
+        ],
+        "pattern_count": 2,
+        "reason": "1D upper-wick rejection near high (Latest) | 1H Double Top testing 0.7% above neckline \u20b91,231.8 | Distrib Vol 0.69\u00d7",
+        "entry": 1248.0,
+        "sl": 1328.5,
+        "tp1": 1127.25,
+        "tp2": 650.8,
+        "rr": 7.42
+      }
+    },
+    {
+      "symbol": "TATAPOWER",
+      "sector": "Power",
+      "price": 318.9,
+      "chg1d": -1.15,
+      "rs20": -1.97,
+      "rsi14": 36.1,
+      "up_dn_vol": 0.7,
+      "ema20": 327.27,
+      "ema50": 337.18,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Watchlist",
+        "entry": 318.9,
+        "sl": 310.93,
+        "tp1": 330.86,
+        "tp2": 464.9,
+        "rr": 18.31
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1D 60D Breakdown",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 2,
+        "reason": "1D fresh close below 60D low \u20b9319.1 | 1H tight inside-bar coil near lower range | Distrib Vol 0.70\u00d7",
+        "entry": 318.9,
+        "sl": 340.55,
+        "tp1": 286.42,
+        "tp2": 264.77,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "ADANIENSOL",
+      "sector": "Power",
+      "price": 1230.4,
+      "chg1d": -2.77,
+      "rs20": -13.31,
+      "rsi14": 30.4,
+      "up_dn_vol": 0.77,
+      "ema20": 1323.38,
+      "ema50": 1359.2,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 0,
+        "patterns": [],
+        "pattern_count": 0,
+        "reason": "Watchlist",
+        "entry": 1230.4,
+        "sl": 1199.64,
+        "tp1": 1276.54,
+        "tp2": 1789.0,
+        "rr": 18.16
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1D Near 60D BD",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 2,
+        "reason": "1D 2.5% above 60D low \u20b91,200.0 | 1H tight inside-bar coil near lower range | Distrib Vol 0.77\u00d7 | RS20 -13.3%",
+        "entry": 1230.4,
+        "sl": 1316.53,
+        "tp1": 1101.21,
+        "tp2": 803.1,
+        "rr": 4.96
+      }
+    },
+    {
+      "symbol": "NESTLEIND",
+      "sector": "FMCG",
+      "price": 1294.1,
+      "chg1d": -1.21,
+      "rs20": -5.44,
+      "rsi14": 48.8,
+      "up_dn_vol": 0.87,
+      "ema20": 1299.73,
+      "ema50": 1303.33,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 3,
+        "patterns": [
+          "1D DB Bottom (Near BO)"
+        ],
+        "pattern_count": 1,
+        "reason": "1D Double Bottom coiling 3.2% below neckline \u20b91,337.5",
+        "entry": 1294.1,
+        "sl": 1261.75,
+        "tp1": 1342.63,
+        "tp2": 1553.0,
+        "rr": 8.0
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1D DB Top (Near BD)",
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Top testing 1.6% above neckline \u20b91,274.1 | 1H strong red candle engulfed prior green (Prev bar) | RS20 -5.4%",
+        "entry": 1294.1,
+        "sl": 1365.0,
+        "tp1": 1187.75,
+        "tp2": 1116.85,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "HEROMOTOCO",
+      "sector": "Auto",
+      "price": 5250.0,
+      "chg1d": -0.5,
+      "rs20": -9.42,
+      "rsi14": 43.9,
+      "up_dn_vol": 0.9,
+      "ema20": 5365.22,
+      "ema50": 5362.02,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 5,
+        "patterns": [
+          "1H DB Bottom (Near BO)",
+          "1H Bull Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1H Double Bottom coiling 1.1% below neckline \u20b95,309.0 | 1H strong green candle engulfed prior red (Latest)",
+        "entry": 5250.0,
+        "sl": 5118.75,
+        "tp1": 5446.88,
+        "tp2": 6049.0,
+        "rr": 6.09
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1H DB Top (Near BD)",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 2,
+        "reason": "1H Double Top testing 0.8% above neckline \u20b95,210.0 | 1H tight inside-bar coil near lower range | RS20 -9.4%",
+        "entry": 5250.0,
+        "sl": 5617.5,
+        "tp1": 4698.75,
+        "tp2": 4331.25,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "GRASIM",
+      "sector": "Cement",
+      "price": 3103.0,
+      "chg1d": 1.36,
+      "rs20": -2.56,
+      "rsi14": 49.5,
+      "up_dn_vol": 1.25,
+      "ema20": 3111.77,
+      "ema50": 3100.57,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 6,
+        "patterns": [
+          "1D DB Bottom (Forming)",
+          "1H Bull Engulfing",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 3,
+        "reason": "1D Double Bottom bouncing off base \u20b93,006.2 (neck \u20b93,239.0) | 1H strong green candle engulfed prior red (Latest) | 1H tight inside-bar coil near upper range | Accum Vol 1.25\u00d7",
+        "entry": 3103.0,
+        "sl": 3006.2,
+        "tp1": 3248.2,
+        "tp2": 3411.1,
+        "rr": 3.18
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1D DB Top (Near BD)",
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Top testing 3.2% above neckline \u20b93,006.2 | 1H strong red candle engulfed prior green (Prev bar) | RS20 -2.6%",
+        "entry": 3103.0,
+        "sl": 3239.0,
+        "tp1": 2899.0,
+        "tp2": 2502.5,
+        "rr": 4.42
+      }
+    },
+    {
+      "symbol": "INDIGO",
+      "sector": "Aviation",
+      "price": 5412.5,
+      "chg1d": -1.11,
+      "rs20": -6.07,
+      "rsi14": 42.7,
+      "up_dn_vol": 2.23,
+      "ema20": 5581.69,
+      "ema50": 5416.35,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 4,
+        "patterns": [
+          "1D DB Bottom (Forming)",
+          "1H Bull Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Bottom bouncing off base \u20b95,409.0 (neck \u20b95,765.0) | 1H strong green candle engulfed prior red (Prev bar) | Accum Vol 2.23\u00d7",
+        "entry": 5412.5,
+        "sl": 5277.19,
+        "tp1": 5615.47,
+        "tp2": 5750.78,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1D DB Top BD",
+          "1D Bear Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Top neckline \u20b95,429.0 broken (-0.3%) | 1D strong red candle engulfed prior green (Prev bar) | RS20 -6.1%",
+        "entry": 5412.5,
+        "sl": 5791.38,
+        "tp1": 4844.19,
+        "tp2": 3895.2,
+        "rr": 4.0
+      }
+    },
+    {
+      "symbol": "BPCL",
+      "sector": "Energy",
+      "price": 293.55,
+      "chg1d": -0.84,
+      "rs20": -5.99,
+      "rsi14": 43.3,
+      "up_dn_vol": 2.49,
+      "ema20": 298.56,
+      "ema50": 300.62,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 4,
+        "patterns": [
+          "1D DB Bottom (Forming)",
+          "1D Bottom Hammer"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Bottom bouncing off base \u20b9288.0 (neck \u20b9309.1) | 1D lower-wick rejection near base (Prev bar) | Accum Vol 2.49\u00d7",
+        "entry": 293.55,
+        "sl": 286.21,
+        "tp1": 304.56,
+        "tp2": 391.65,
+        "rr": 13.37
+      },
+      "down": {
+        "score": 6,
+        "patterns": [
+          "1D DB Top (Near BD)",
+          "1H Inside Bar Coil"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Top testing 1.9% above neckline \u20b9288.0 | 1H tight inside-bar coil near lower range | RS20 -6.0%",
+        "entry": 293.55,
+        "sl": 312.5,
+        "tp1": 265.12,
+        "tp2": 246.17,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "ADANIENT",
+      "sector": "Infra",
+      "price": 2260.0,
+      "chg1d": -0.37,
+      "rs20": -16.0,
+      "rsi14": 16.8,
+      "up_dn_vol": 0.01,
+      "ema20": 2462.79,
+      "ema50": 2591.28,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 5,
+        "patterns": [
+          "1H DB Bottom (Near BO)",
+          "1H Bull Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1H Double Bottom coiling 1.1% below neckline \u20b92,283.1 | 1H strong green candle engulfed prior red (Latest)",
+        "entry": 2260.0,
+        "sl": 2170.0,
+        "tp1": 2395.0,
+        "tp2": 3245.0,
+        "rr": 10.94
+      },
+      "down": {
+        "score": 5,
+        "patterns": [
+          "1H Inside Bar Coil",
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1H tight inside-bar coil near lower range | 1H strong red candle engulfed prior green (Prev bar) | Distrib Vol 0.01\u00d7 | RS20 -16.0%",
+        "entry": 2260.0,
+        "sl": 2418.2,
+        "tp1": 2022.7,
+        "tp2": 1753.0,
+        "rr": 3.2
+      }
+    },
+    {
+      "symbol": "JSWENERGY",
+      "sector": "Power",
+      "price": 484.75,
+      "chg1d": 0.47,
+      "rs20": -0.91,
+      "rsi14": 44.0,
+      "up_dn_vol": 0.65,
+      "ema20": 491.78,
+      "ema50": 497.48,
+      "last_date": "23-Dec-2026",
+      "up": {
+        "score": 2,
+        "patterns": [
+          "1D Bull Engulfing"
+        ],
+        "pattern_count": 1,
+        "reason": "1D strong green candle engulfed prior red (Latest)",
+        "entry": 484.75,
+        "sl": 460.0,
+        "tp1": 521.88,
+        "tp2": 617.35,
+        "rr": 5.36
+      },
+      "down": {
+        "score": 5,
+        "patterns": [
+          "1D DB Top (Forming)",
+          "1H Bear Engulfing"
+        ],
+        "pattern_count": 2,
+        "reason": "1D Double Top rejecting \u20b9509.1 (neck \u20b9460.0) | 1H strong red candle engulfed prior green (Prev bar) | Distrib Vol 0.65\u00d7",
+        "entry": 484.75,
+        "sl": 509.1,
+        "tp1": 448.22,
+        "tp2": 423.87,
+        "rr": 2.5
+      }
+    }
+  ]
+}

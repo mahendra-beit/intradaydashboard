@@ -1,0 +1,2346 @@
+{
+  "generated_at": "23-Dec-2026 17:32 IST",
+  "nifty": {
+    "price": 25526.0,
+    "ret3m": 13.84
+  },
+  "analyzed": 104,
+  "skipped": [
+    "ICICIPRULI",
+    "LTIM"
+  ],
+  "high_prob_up": [
+    {
+      "symbol": "DIVISLAB",
+      "sector": "Pharma",
+      "price": 12887.0,
+      "chg_w": 1.83,
+      "ret3m": 39.33,
+      "rs3m": 25.49,
+      "rsi_w": 82.6,
+      "ema20w": 10563.66,
+      "ema50w": 8814.7,
+      "w4_rng": 13.5,
+      "w_rvol": 0.58,
+      "m_rvol": 0.92,
+      "d_w52h": -0.8,
+      "d_w52l": 128.2,
+      "d_m12h": 6.0,
+      "d_m12l": 128.2,
+      "d_ath": 6.0,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 10,
+        "tags": [
+          "ATH BO",
+          "12M BO",
+          "Near 52W BO",
+          "W-EMA20>50"
+        ],
+        "reason": "Fresh ATH breakout above \u20b912,158.5 (+6.0%) | Monthly 12M BO above \u20b912,158.5 | 0.8% below 52W high \u20b912,990.0 | RS3M +25.5%",
+        "entry": 12887.0,
+        "sl": 11340.56,
+        "tp1": 15206.66,
+        "tp2": 16753.1,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 12887.0,
+        "sl": 13402.48,
+        "tp1": 12113.78,
+        "tp2": 11598.3,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "ETERNAL",
+      "sector": "Internet",
+      "price": 410.5,
+      "chg_w": 0.06,
+      "ret3m": 30.77,
+      "rs3m": 16.93,
+      "rsi_w": 78.8,
+      "ema20w": 352.1,
+      "ema50w": 316.17,
+      "w4_rng": 14.0,
+      "w_rvol": 0.77,
+      "m_rvol": 0.52,
+      "d_w52h": 0.1,
+      "d_w52l": 93.1,
+      "d_m12h": 7.5,
+      "d_m12l": 93.1,
+      "d_ath": 7.5,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 10,
+        "tags": [
+          "ATH BO",
+          "12M BO",
+          "52W BO",
+          "W-EMA20>50"
+        ],
+        "reason": "Fresh ATH breakout above \u20b9381.8 (+7.5%) | Monthly 12M BO above \u20b9381.8 | Weekly 52W BO above \u20b9410.0 | RS3M +16.9%",
+        "entry": 410.5,
+        "sl": 361.24,
+        "tp1": 484.39,
+        "tp2": 533.65,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 410.5,
+        "sl": 426.92,
+        "tp1": 385.87,
+        "tp2": 369.45,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "COFORGE",
+      "sector": "IT",
+      "price": 2288.0,
+      "chg_w": -1.8,
+      "ret3m": 25.3,
+      "rs3m": 11.46,
+      "rsi_w": 71.3,
+      "ema20w": 1999.71,
+      "ema50w": 1791.83,
+      "w4_rng": 18.7,
+      "w_rvol": 0.43,
+      "m_rvol": 0.54,
+      "d_w52h": 0.3,
+      "d_w52l": 127.0,
+      "d_m12h": 4.7,
+      "d_m12l": 127.0,
+      "d_ath": 4.7,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 10,
+        "tags": [
+          "ATH BO",
+          "12M BO",
+          "52W BO",
+          "W-EMA20>50"
+        ],
+        "reason": "Fresh ATH breakout above \u20b92,185.6 (+4.7%) | Monthly 12M BO above \u20b92,185.6 | Weekly 52W BO above \u20b92,282.0 | RS3M +11.5%",
+        "entry": 2288.0,
+        "sl": 2013.44,
+        "tp1": 2699.84,
+        "tp2": 2974.4,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 2288.0,
+        "sl": 2379.52,
+        "tp1": 2150.72,
+        "tp2": 2059.2,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "HAL",
+      "sector": "Defence",
+      "price": 5727.0,
+      "chg_w": 2.98,
+      "ret3m": 24.47,
+      "rs3m": 10.63,
+      "rsi_w": 71.6,
+      "ema20w": 5037.48,
+      "ema50w": 4747.57,
+      "w4_rng": 17.2,
+      "w_rvol": 0.99,
+      "m_rvol": 0.79,
+      "d_w52h": 0.5,
+      "d_w52l": 64.6,
+      "d_m12h": 7.9,
+      "d_m12l": 64.6,
+      "d_ath": 0.9,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 10,
+        "tags": [
+          "ATH BO",
+          "12M BO",
+          "52W BO",
+          "W-EMA20>50"
+        ],
+        "reason": "Fresh ATH breakout above \u20b95,674.8 (+0.9%) | Monthly 12M BO above \u20b95,306.0 | Weekly 52W BO above \u20b95,696.0 | RS3M +10.6%",
+        "entry": 5727.0,
+        "sl": 5039.76,
+        "tp1": 6757.86,
+        "tp2": 7445.1,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 5727.0,
+        "sl": 5965.0,
+        "tp1": 5370.0,
+        "tp2": 5132.0,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "EICHERMOT",
+      "sector": "Auto",
+      "price": 8404.0,
+      "chg_w": -0.08,
+      "ret3m": 21.45,
+      "rs3m": 7.6,
+      "rsi_w": 65.4,
+      "ema20w": 7800.12,
+      "ema50w": 7433.51,
+      "w4_rng": 8.1,
+      "w_rvol": 0.55,
+      "m_rvol": 0.62,
+      "d_w52h": 0.0,
+      "d_w52l": 30.5,
+      "d_m12h": 0.5,
+      "d_m12l": 30.5,
+      "d_ath": 0.5,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 10,
+        "tags": [
+          "ATH BO",
+          "12M BO",
+          "52W BO",
+          "W-EMA20>50",
+          "4W Coil 8.1%"
+        ],
+        "reason": "Fresh ATH breakout above \u20b98,360.0 (+0.5%) | Monthly 12M BO above \u20b98,360.0 | Weekly 52W BO above \u20b98,400.0 | RS3M +7.6%",
+        "entry": 8404.0,
+        "sl": 7534.0,
+        "tp1": 9709.0,
+        "tp2": 10579.0,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 8.1%"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 8404.0,
+        "sl": 8740.16,
+        "tp1": 7899.76,
+        "tp2": 7563.6,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "sector": "Pharma",
+      "price": 2154.0,
+      "chg_w": -0.77,
+      "ret3m": 19.6,
+      "rs3m": 5.76,
+      "rsi_w": 71.4,
+      "ema20w": 1913.83,
+      "ema50w": 1847.57,
+      "w4_rng": 16.5,
+      "w_rvol": 1.74,
+      "m_rvol": 0.88,
+      "d_w52h": 5.2,
+      "d_w52l": 36.0,
+      "d_m12h": 5.2,
+      "d_m12l": 36.0,
+      "d_ath": 5.2,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 10,
+        "tags": [
+          "ATH BO",
+          "12M BO",
+          "52W BO",
+          "W-EMA20>50",
+          "Vol 1.74\u00d7"
+        ],
+        "reason": "Fresh ATH breakout above \u20b92,046.9 (+5.2%) | Monthly 12M BO above \u20b92,046.9 | Weekly 52W BO above \u20b92,046.9 | RS3M +5.8%",
+        "entry": 2154.0,
+        "sl": 1895.52,
+        "tp1": 2541.72,
+        "tp2": 2800.2,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "Vol 1.74\u00d7"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 2154.0,
+        "sl": 2240.16,
+        "tp1": 2024.76,
+        "tp2": 1938.6,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "APOLLOHOSP",
+      "sector": "Pharma",
+      "price": 9484.5,
+      "chg_w": -1.49,
+      "ret3m": 16.61,
+      "rs3m": 2.77,
+      "rsi_w": 64.8,
+      "ema20w": 8842.24,
+      "ema50w": 8393.46,
+      "w4_rng": 8.3,
+      "w_rvol": 0.56,
+      "m_rvol": 0.6,
+      "d_w52h": 0.6,
+      "d_w52l": 41.6,
+      "d_m12h": 0.8,
+      "d_m12l": 41.6,
+      "d_ath": 0.8,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 10,
+        "tags": [
+          "ATH BO",
+          "12M BO",
+          "52W BO",
+          "W-EMA20>50",
+          "4W Coil 8.3%"
+        ],
+        "reason": "Fresh ATH breakout above \u20b99,410.0 (+0.8%) | Monthly 12M BO above \u20b99,410.0 | Weekly 52W BO above \u20b99,432.0",
+        "entry": 9484.5,
+        "sl": 8534.5,
+        "tp1": 10909.5,
+        "tp2": 11859.5,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 8.3%"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 9484.5,
+        "sl": 9863.88,
+        "tp1": 8915.43,
+        "tp2": 8536.05,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "ICICIBANK",
+      "sector": "Banks",
+      "price": 1632.1,
+      "chg_w": -0.26,
+      "ret3m": 24.53,
+      "rs3m": 10.69,
+      "rsi_w": 67.4,
+      "ema20w": 1514.38,
+      "ema50w": 1433.71,
+      "w4_rng": 4.8,
+      "w_rvol": 0.59,
+      "m_rvol": 0.66,
+      "d_w52h": -3.1,
+      "d_w52l": 37.4,
+      "d_m12h": -3.1,
+      "d_m12l": 37.4,
+      "d_ath": -3.1,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 9,
+        "tags": [
+          "Near ATH",
+          "Near 12M BO",
+          "Near 52W BO",
+          "W-EMA20>50",
+          "4W Coil 4.8%"
+        ],
+        "reason": "3.1% below ATH \u20b91,685.1 | 3.1% below 12M high \u20b91,685.1 | 3.1% below 52W high \u20b91,685.1 | RS3M +10.7%",
+        "entry": 1632.1,
+        "sl": 1484.09,
+        "tp1": 1854.11,
+        "tp2": 2002.12,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 4.8%"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 1632.1,
+        "sl": 1697.38,
+        "tp1": 1534.17,
+        "tp2": 1468.89,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "ZYDUSLIFE",
+      "sector": "Pharma",
+      "price": 1331.5,
+      "chg_w": -0.58,
+      "ret3m": 16.22,
+      "rs3m": 2.37,
+      "rsi_w": 67.6,
+      "ema20w": 1191.09,
+      "ema50w": 1107.02,
+      "w4_rng": 17.5,
+      "w_rvol": 0.75,
+      "m_rvol": 0.87,
+      "d_w52h": 5.1,
+      "d_w52l": 59.4,
+      "d_m12h": 5.1,
+      "d_m12l": 59.4,
+      "d_ath": 0.5,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 9,
+        "tags": [
+          "ATH BO",
+          "12M BO",
+          "52W BO",
+          "W-EMA20>50"
+        ],
+        "reason": "Fresh ATH breakout above \u20b91,324.3 (+0.5%) | Monthly 12M BO above \u20b91,266.6 | Weekly 52W BO above \u20b91,266.6",
+        "entry": 1331.5,
+        "sl": 1171.72,
+        "tp1": 1571.17,
+        "tp2": 1730.95,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 1331.5,
+        "sl": 1384.76,
+        "tp1": 1251.61,
+        "tp2": 1198.35,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "LT",
+      "sector": "Infra",
+      "price": 4285.4,
+      "chg_w": -0.91,
+      "ret3m": 16.03,
+      "rs3m": 2.18,
+      "rsi_w": 61.9,
+      "ema20w": 4046.99,
+      "ema50w": 3960.35,
+      "w4_rng": 7.0,
+      "w_rvol": 0.87,
+      "m_rvol": 0.65,
+      "d_w52h": -3.5,
+      "d_w52l": 30.3,
+      "d_m12h": -3.5,
+      "d_m12l": 30.3,
+      "d_ath": -3.5,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 8,
+        "tags": [
+          "Near ATH",
+          "Near 12M BO",
+          "Near 52W BO",
+          "W-EMA20>50",
+          "4W Coil 7.0%"
+        ],
+        "reason": "3.5% below ATH \u20b94,440.0 | 3.5% below 12M high \u20b94,440.0 | 3.5% below 52W high \u20b94,440.0",
+        "entry": 4285.4,
+        "sl": 3966.05,
+        "tp1": 4764.43,
+        "tp2": 5083.78,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 7.0%"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 4285.4,
+        "sl": 4456.82,
+        "tp1": 4028.28,
+        "tp2": 3856.86,
+        "rr": 2.5
+      }
+    }
+  ],
+  "high_prob_down": [
+    {
+      "symbol": "TATAPOWER",
+      "sector": "Power",
+      "price": 318.9,
+      "chg_w": -1.25,
+      "ret3m": -8.92,
+      "rs3m": -22.77,
+      "rsi_w": 34.0,
+      "ema20w": 346.41,
+      "ema50w": 365.97,
+      "w4_rng": 5.1,
+      "w_rvol": 0.59,
+      "m_rvol": 0.68,
+      "d_w52h": -31.4,
+      "d_w52l": -0.1,
+      "d_m12h": -31.4,
+      "d_m12l": -0.1,
+      "d_ath": -35.6,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [
+          "4W Coil 5.1%"
+        ],
+        "reason": "Developing weekly/monthly base",
+        "entry": 318.9,
+        "sl": 306.14,
+        "tp1": 338.03,
+        "tp2": 350.79,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 8,
+        "tags": [
+          "12M BD",
+          "52W BD",
+          "W-EMA20<50",
+          "4W Coil 5.1%"
+        ],
+        "reason": "Monthly 12M BD below \u20b9319.1 (-0.1%) | Weekly 52W BD below \u20b9319.1 | RS3M -22.8%",
+        "entry": 318.9,
+        "sl": 353.33,
+        "tp1": 267.25,
+        "tp2": 232.82,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "IRCTC",
+      "sector": "Travel",
+      "price": 430.25,
+      "chg_w": -1.74,
+      "ret3m": -5.25,
+      "rs3m": -19.1,
+      "rsi_w": 34.9,
+      "ema20w": 461.97,
+      "ema50w": 518.52,
+      "w4_rng": 9.0,
+      "w_rvol": 0.66,
+      "m_rvol": 0.43,
+      "d_w52h": -39.6,
+      "d_w52l": -1.1,
+      "d_m12h": -39.6,
+      "d_m12l": -1.1,
+      "d_ath": -66.4,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [
+          "4W Coil 9.0%"
+        ],
+        "reason": "Developing weekly/monthly base",
+        "entry": 430.25,
+        "sl": 413.04,
+        "tp1": 456.06,
+        "tp2": 473.27,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 8,
+        "tags": [
+          "12M BD",
+          "52W BD",
+          "W-EMA20<50",
+          "4W Coil 9.0%"
+        ],
+        "reason": "Monthly 12M BD below \u20b9435.0 (-1.1%) | Weekly 52W BD below \u20b9435.0 | RS3M -19.1%",
+        "entry": 430.25,
+        "sl": 471.21,
+        "tp1": 368.81,
+        "tp2": 327.84,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "ONGC",
+      "sector": "Energy",
+      "price": 217.89,
+      "chg_w": 0.41,
+      "ret3m": -2.01,
+      "rs3m": -15.86,
+      "rsi_w": 36.8,
+      "ema20w": 228.54,
+      "ema50w": 239.85,
+      "w4_rng": 5.6,
+      "w_rvol": 0.51,
+      "m_rvol": 0.49,
+      "d_w52h": -29.1,
+      "d_w52l": -0.0,
+      "d_m12h": -29.1,
+      "d_m12l": -0.3,
+      "d_ath": -36.8,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [
+          "4W Coil 5.6%"
+        ],
+        "reason": "Developing weekly/monthly base",
+        "entry": 217.89,
+        "sl": 209.17,
+        "tp1": 230.96,
+        "tp2": 239.68,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 8,
+        "tags": [
+          "12M BD",
+          "52W BD",
+          "W-EMA20<50",
+          "4W Coil 5.6%"
+        ],
+        "reason": "Monthly 12M BD below \u20b9218.5 (-0.3%) | Weekly 52W BD below \u20b9217.9 | RS3M -15.9%",
+        "entry": 217.89,
+        "sl": 233.11,
+        "tp1": 195.07,
+        "tp2": 179.85,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "POLYCAB",
+      "sector": "Capital",
+      "price": 7145.0,
+      "chg_w": -2.62,
+      "ret3m": -10.58,
+      "rs3m": -24.42,
+      "rsi_w": 34.8,
+      "ema20w": 7882.89,
+      "ema50w": 8002.74,
+      "w4_rng": 7.7,
+      "w_rvol": 0.5,
+      "m_rvol": 0.61,
+      "d_w52h": -29.4,
+      "d_w52l": 7.2,
+      "d_m12h": -29.4,
+      "d_m12l": 7.2,
+      "d_ath": -29.4,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [
+          "4W Coil 7.7%"
+        ],
+        "reason": "Developing weekly/monthly base",
+        "entry": 7145.0,
+        "sl": 6859.2,
+        "tp1": 7573.7,
+        "tp2": 7859.5,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 7,
+        "tags": [
+          "6M BD",
+          "26W BD",
+          "W-EMA20<50",
+          "4W Coil 7.7%"
+        ],
+        "reason": "Monthly 6M BD below \u20b97,238.0 (-1.3%) | Weekly 26W BD below \u20b97,238.0 | RS3M -24.4%",
+        "entry": 7145.0,
+        "sl": 8002.4,
+        "tp1": 5858.9,
+        "tp2": 5001.5,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "TATASTEEL",
+      "sector": "Metals",
+      "price": 159.32,
+      "chg_w": -2.28,
+      "ret3m": -10.49,
+      "rs3m": -24.34,
+      "rsi_w": 36.3,
+      "ema20w": 174.82,
+      "ema50w": 180.21,
+      "w4_rng": 4.9,
+      "w_rvol": 0.51,
+      "m_rvol": 0.67,
+      "d_w52h": -29.0,
+      "d_w52l": 1.7,
+      "d_m12h": -29.0,
+      "d_m12l": 1.7,
+      "d_ath": -29.0,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [
+          "4W Coil 4.9%"
+        ],
+        "reason": "Developing weekly/monthly base",
+        "entry": 159.32,
+        "sl": 152.95,
+        "tp1": 168.88,
+        "tp2": 175.25,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 7,
+        "tags": [
+          "Near 12M BD",
+          "Near 52W BD",
+          "W-EMA20<50",
+          "4W Coil 4.9%"
+        ],
+        "reason": "1.7% above 12M low \u20b9156.7 | 1.7% above 52W low \u20b9156.7 | RS3M -24.3%",
+        "entry": 159.32,
+        "sl": 178.44,
+        "tp1": 130.64,
+        "tp2": 111.52,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "COALINDIA",
+      "sector": "Metals",
+      "price": 382.4,
+      "chg_w": -1.48,
+      "ret3m": -9.04,
+      "rs3m": -22.88,
+      "rsi_w": 37.8,
+      "ema20w": 402.31,
+      "ema50w": 412.56,
+      "w4_rng": 4.5,
+      "w_rvol": 0.58,
+      "m_rvol": 0.54,
+      "d_w52h": -22.2,
+      "d_w52l": 1.1,
+      "d_m12h": -22.2,
+      "d_m12l": 2.7,
+      "d_ath": -29.6,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [
+          "4W Coil 4.5%"
+        ],
+        "reason": "Developing weekly/monthly base",
+        "entry": 382.4,
+        "sl": 367.1,
+        "tp1": 405.34,
+        "tp2": 420.64,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 7,
+        "tags": [
+          "Near 12M BD",
+          "Near 52W BD",
+          "W-EMA20<50",
+          "4W Coil 4.5%"
+        ],
+        "reason": "2.7% above 12M low \u20b9372.2 | 1.1% above 52W low \u20b9378.4 | RS3M -22.9%",
+        "entry": 382.4,
+        "sl": 410.36,
+        "tp1": 340.47,
+        "tp2": 312.51,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "AMBUJACEM",
+      "sector": "Cement",
+      "price": 330.0,
+      "chg_w": -3.23,
+      "ret3m": -8.9,
+      "rs3m": -22.75,
+      "rsi_w": 32.4,
+      "ema20w": 379.25,
+      "ema50w": 421.85,
+      "w4_rng": 24.8,
+      "w_rvol": 1.05,
+      "m_rvol": 0.78,
+      "d_w52h": -42.4,
+      "d_w52l": -3.2,
+      "d_m12h": -42.4,
+      "d_m12l": -3.2,
+      "d_ath": -53.3,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [],
+        "reason": "Developing weekly/monthly base",
+        "entry": 330.0,
+        "sl": 315.5,
+        "tp1": 351.75,
+        "tp2": 366.25,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 7,
+        "tags": [
+          "12M BD",
+          "52W BD",
+          "W-EMA20<50"
+        ],
+        "reason": "Monthly 12M BD below \u20b9341.0 (-3.2%) | Weekly 52W BD below \u20b9341.0 | RS3M -22.7%",
+        "entry": 330.0,
+        "sl": 369.6,
+        "tp1": 270.6,
+        "tp2": 231.0,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "PFC",
+      "sector": "NBFC",
+      "price": 304.95,
+      "chg_w": -3.28,
+      "ret3m": -4.1,
+      "rs3m": -17.95,
+      "rsi_w": 30.8,
+      "ema20w": 338.82,
+      "ema50w": 368.19,
+      "w4_rng": 13.5,
+      "w_rvol": 0.67,
+      "m_rvol": 0.61,
+      "d_w52h": -37.3,
+      "d_w52l": -1.7,
+      "d_m12h": -37.3,
+      "d_m12l": -1.7,
+      "d_ath": -47.4,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [],
+        "reason": "Developing weekly/monthly base",
+        "entry": 304.95,
+        "sl": 292.75,
+        "tp1": 323.25,
+        "tp2": 335.45,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 7,
+        "tags": [
+          "12M BD",
+          "52W BD",
+          "W-EMA20<50"
+        ],
+        "reason": "Monthly 12M BD below \u20b9310.3 (-1.7%) | Weekly 52W BD below \u20b9310.3 | RS3M -17.9%",
+        "entry": 304.95,
+        "sl": 341.54,
+        "tp1": 250.06,
+        "tp2": 213.47,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "ATGL",
+      "sector": "Energy",
+      "price": 492.5,
+      "chg_w": -4.21,
+      "ret3m": -15.53,
+      "rs3m": -29.37,
+      "rsi_w": 33.1,
+      "ema20w": 570.74,
+      "ema50w": 601.03,
+      "w4_rng": 15.2,
+      "w_rvol": 0.83,
+      "m_rvol": 0.1,
+      "d_w52h": -42.7,
+      "d_w52l": 6.4,
+      "d_m12h": -42.7,
+      "d_m12l": 6.4,
+      "d_ath": -87.7,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [],
+        "reason": "Developing weekly/monthly base",
+        "entry": 492.5,
+        "sl": 472.8,
+        "tp1": 522.05,
+        "tp2": 541.75,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 6,
+        "tags": [
+          "6M BD",
+          "26W BD",
+          "W-EMA20<50"
+        ],
+        "reason": "Monthly 6M BD below \u20b9519.0 (-5.1%) | Weekly 26W BD below \u20b9519.0 | RS3M -29.4%",
+        "entry": 492.5,
+        "sl": 551.6,
+        "tp1": 403.85,
+        "tp2": 344.75,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "VEDL",
+      "sector": "Metals",
+      "price": 222.8,
+      "chg_w": -3.44,
+      "ret3m": -11.6,
+      "rs3m": -25.45,
+      "rsi_w": 34.3,
+      "ema20w": 261.74,
+      "ema50w": 339.15,
+      "w4_rng": 12.6,
+      "w_rvol": 0.74,
+      "m_rvol": 0.4,
+      "d_w52h": -72.0,
+      "d_w52l": 0.5,
+      "d_m12h": -72.0,
+      "d_m12l": 0.5,
+      "d_ath": -72.0,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [],
+        "reason": "Developing weekly/monthly base",
+        "entry": 222.8,
+        "sl": 213.89,
+        "tp1": 236.17,
+        "tp2": 245.08,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 6,
+        "tags": [
+          "Near 12M BD",
+          "Near 52W BD",
+          "W-EMA20<50"
+        ],
+        "reason": "0.5% above 12M low \u20b9221.6 | 0.5% above 52W low \u20b9221.6 | RS3M -25.4%",
+        "entry": 222.8,
+        "sl": 249.54,
+        "tp1": 182.7,
+        "tp2": 155.96,
+        "rr": 2.5
+      }
+    }
+  ],
+  "other_up": [
+    {
+      "symbol": "TORNTPHARM",
+      "sector": "Pharma",
+      "price": 5142.5,
+      "chg_w": -2.31,
+      "ret3m": 7.87,
+      "rs3m": -5.97,
+      "rsi_w": 60.8,
+      "ema20w": 4855.4,
+      "ema50w": 4562.13,
+      "w4_rng": 8.5,
+      "w_rvol": 0.72,
+      "m_rvol": 0.59,
+      "d_w52h": -2.0,
+      "d_w52l": 39.2,
+      "d_m12h": -2.0,
+      "d_m12l": 39.4,
+      "d_ath": -2.0,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 8,
+        "tags": [
+          "Near ATH",
+          "Near 12M BO",
+          "Near 52W BO",
+          "W-EMA20>50",
+          "4W Coil 8.5%"
+        ],
+        "reason": "2.0% below ATH \u20b95,250.0 | 2.0% below 12M high \u20b95,250.0 | 2.0% below 52W high \u20b95,250.0",
+        "entry": 5142.5,
+        "sl": 4592.6,
+        "tp1": 5967.35,
+        "tp2": 6517.25,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 8.5%"
+        ],
+        "reason": "RS3M -6.0%",
+        "entry": 5142.5,
+        "sl": 5348.2,
+        "tp1": 4833.95,
+        "tp2": 4628.25,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "INDHOTEL",
+      "sector": "Hotels",
+      "price": 885.0,
+      "chg_w": -2.18,
+      "ret3m": 23.26,
+      "rs3m": 9.42,
+      "rsi_w": 66.2,
+      "ema20w": 824.37,
+      "ema50w": 765.01,
+      "w4_rng": 6.7,
+      "w_rvol": 0.54,
+      "m_rvol": 0.83,
+      "d_w52h": -5.3,
+      "d_w52l": 56.6,
+      "d_m12h": -4.4,
+      "d_m12l": 56.6,
+      "d_ath": -4.4,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 7,
+        "tags": [
+          "Near ATH",
+          "Near 12M BO",
+          "W-EMA20>50",
+          "4W Coil 6.7%"
+        ],
+        "reason": "4.4% below ATH \u20b9925.8 | 4.4% below 12M high \u20b9925.8 | RS3M +9.4%",
+        "entry": 885.0,
+        "sl": 807.88,
+        "tp1": 1000.68,
+        "tp2": 1077.8,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 6.7%"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 885.0,
+        "sl": 934.1,
+        "tp1": 811.35,
+        "tp2": 762.25,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "sector": "Banks",
+      "price": 510.6,
+      "chg_w": -1.97,
+      "ret3m": 22.05,
+      "rs3m": 8.21,
+      "rsi_w": 66.3,
+      "ema20w": 468.68,
+      "ema50w": 435.38,
+      "w4_rng": 6.5,
+      "w_rvol": 0.54,
+      "m_rvol": 0.69,
+      "d_w52h": -4.9,
+      "d_w52l": 47.8,
+      "d_m12h": -2.1,
+      "d_m12l": 47.8,
+      "d_ath": -2.1,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 7,
+        "tags": [
+          "Near ATH",
+          "Near 12M BO",
+          "W-EMA20>50",
+          "4W Coil 6.5%"
+        ],
+        "reason": "2.1% below ATH \u20b9521.5 | 2.1% below 12M high \u20b9521.5 | RS3M +8.2%",
+        "entry": 510.6,
+        "sl": 459.31,
+        "tp1": 587.54,
+        "tp2": 638.84,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 6.5%"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 510.6,
+        "sl": 537.05,
+        "tp1": 470.93,
+        "tp2": 444.48,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "DLF",
+      "sector": "Realty",
+      "price": 789.6,
+      "chg_w": -0.43,
+      "ret3m": 19.93,
+      "rs3m": 6.08,
+      "rsi_w": 66.9,
+      "ema20w": 728.35,
+      "ema50w": 693.37,
+      "w4_rng": 5.9,
+      "w_rvol": 0.67,
+      "m_rvol": 0.48,
+      "d_w52h": -3.2,
+      "d_w52l": 61.3,
+      "d_m12h": -3.2,
+      "d_m12l": 61.3,
+      "d_ath": -18.4,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 7,
+        "tags": [
+          "Near 12M BO",
+          "Near 52W BO",
+          "W-EMA20>50",
+          "4W Coil 5.9%"
+        ],
+        "reason": "3.2% below 12M high \u20b9816.0 | 3.2% below 52W high \u20b9816.0 | RS3M +6.1%",
+        "entry": 789.6,
+        "sl": 713.79,
+        "tp1": 903.32,
+        "tp2": 979.14,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 5.9%"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 789.6,
+        "sl": 821.18,
+        "tp1": 742.22,
+        "tp2": 710.64,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "MOTHERSON",
+      "sector": "Auto",
+      "price": 165.6,
+      "chg_w": -0.34,
+      "ret3m": 5.46,
+      "rs3m": -8.39,
+      "rsi_w": 58.2,
+      "ema20w": 159.94,
+      "ema50w": 146.39,
+      "w4_rng": 8.0,
+      "w_rvol": 1.39,
+      "m_rvol": 1.01,
+      "d_w52h": -5.1,
+      "d_w52l": 61.1,
+      "d_m12h": -4.4,
+      "d_m12l": 61.1,
+      "d_ath": -4.4,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 7,
+        "tags": [
+          "Near ATH",
+          "Near 12M BO",
+          "W-EMA20>50",
+          "4W Coil 8.0%",
+          "Vol 1.39\u00d7"
+        ],
+        "reason": "4.4% below ATH \u20b9173.3 | 4.4% below 12M high \u20b9173.3",
+        "entry": 165.6,
+        "sl": 156.25,
+        "tp1": 179.63,
+        "tp2": 188.98,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 8.0%",
+          "Vol 1.39\u00d7"
+        ],
+        "reason": "RS3M -8.4%",
+        "entry": 165.6,
+        "sl": 174.98,
+        "tp1": 151.53,
+        "tp2": 142.15,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "TECHM",
+      "sector": "IT",
+      "price": 924.1,
+      "chg_w": -3.82,
+      "ret3m": 20.56,
+      "rs3m": 6.72,
+      "rsi_w": 62.3,
+      "ema20w": 867.06,
+      "ema50w": 813.51,
+      "w4_rng": 10.4,
+      "w_rvol": 0.62,
+      "m_rvol": 0.95,
+      "d_w52h": -5.0,
+      "d_w52l": 41.7,
+      "d_m12h": -2.8,
+      "d_m12l": 41.7,
+      "d_ath": -2.8,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 6,
+        "tags": [
+          "Near ATH",
+          "Near 12M BO",
+          "W-EMA20>50"
+        ],
+        "reason": "2.8% below ATH \u20b9950.5 | 2.8% below 12M high \u20b9950.5 | RS3M +6.7%",
+        "entry": 924.1,
+        "sl": 849.25,
+        "tp1": 1036.37,
+        "tp2": 1111.22,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 924.1,
+        "sl": 978.9,
+        "tp1": 841.9,
+        "tp2": 787.1,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "CIPLA",
+      "sector": "Pharma",
+      "price": 1564.5,
+      "chg_w": -1.57,
+      "ret3m": 16.41,
+      "rs3m": 2.56,
+      "rsi_w": 67.1,
+      "ema20w": 1437.86,
+      "ema50w": 1420.0,
+      "w4_rng": 11.6,
+      "w_rvol": 1.12,
+      "m_rvol": 1.07,
+      "d_w52h": 1.6,
+      "d_w52l": 34.2,
+      "d_m12h": 1.6,
+      "d_m12l": 34.2,
+      "d_ath": -8.1,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 6,
+        "tags": [
+          "12M BO",
+          "52W BO",
+          "W-EMA20>50"
+        ],
+        "reason": "Monthly 12M BO above \u20b91,539.7 | Weekly 52W BO above \u20b91,539.7",
+        "entry": 1564.5,
+        "sl": 1381.3,
+        "tp1": 1839.3,
+        "tp2": 2022.5,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 1564.5,
+        "sl": 1627.08,
+        "tp1": 1470.63,
+        "tp2": 1408.05,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "AXISBANK",
+      "sector": "Banks",
+      "price": 1401.1,
+      "chg_w": -0.31,
+      "ret3m": 15.12,
+      "rs3m": 1.27,
+      "rsi_w": 57.6,
+      "ema20w": 1338.07,
+      "ema50w": 1294.0,
+      "w4_rng": 7.7,
+      "w_rvol": 0.58,
+      "m_rvol": 0.71,
+      "d_w52h": -4.7,
+      "d_w52l": 21.8,
+      "d_m12h": -4.0,
+      "d_m12l": 21.8,
+      "d_ath": -4.0,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 6,
+        "tags": [
+          "Near ATH",
+          "Near 12M BO",
+          "W-EMA20>50",
+          "4W Coil 7.7%"
+        ],
+        "reason": "4.0% below ATH \u20b91,458.9 | 4.0% below 12M high \u20b91,458.9",
+        "entry": 1401.1,
+        "sl": 1311.31,
+        "tp1": 1535.78,
+        "tp2": 1625.57,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 7.7%"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 1401.1,
+        "sl": 1481.0,
+        "tp1": 1281.25,
+        "tp2": 1201.35,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "JSWSTEEL",
+      "sector": "Metals",
+      "price": 1307.2,
+      "chg_w": -1.37,
+      "ret3m": 6.02,
+      "rs3m": -7.83,
+      "rsi_w": 54.1,
+      "ema20w": 1287.84,
+      "ema50w": 1244.71,
+      "w4_rng": 5.2,
+      "w_rvol": 0.54,
+      "m_rvol": 0.62,
+      "d_w52h": -4.6,
+      "d_w52l": 21.8,
+      "d_m12h": -4.6,
+      "d_m12l": 21.8,
+      "d_ath": -4.6,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 6,
+        "tags": [
+          "Near ATH",
+          "Near 12M BO",
+          "W-EMA20>50",
+          "4W Coil 5.2%"
+        ],
+        "reason": "4.6% below ATH \u20b91,370.0 | 4.6% below 12M high \u20b91,370.0",
+        "entry": 1307.2,
+        "sl": 1254.91,
+        "tp1": 1385.63,
+        "tp2": 1437.92,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 5.2%"
+        ],
+        "reason": "RS3M -7.8%",
+        "entry": 1307.2,
+        "sl": 1360.6,
+        "tp1": 1227.1,
+        "tp2": 1173.7,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "BANKBARODA",
+      "sector": "Banks",
+      "price": 294.7,
+      "chg_w": -2.74,
+      "ret3m": 27.68,
+      "rs3m": 13.83,
+      "rsi_w": 64.1,
+      "ema20w": 267.83,
+      "ema50w": 263.12,
+      "w4_rng": 11.1,
+      "w_rvol": 0.91,
+      "m_rvol": 0.92,
+      "d_w52h": -9.5,
+      "d_w52l": 31.7,
+      "d_m12h": -9.5,
+      "d_m12l": 31.7,
+      "d_ath": -9.5,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 5,
+        "tags": [
+          "6M BO",
+          "Near 26W BO",
+          "W-EMA20>50"
+        ],
+        "reason": "Monthly 6M BO above \u20b9289.7 | 2.0% below 26W high \u20b9300.8 | RS3M +13.8%",
+        "entry": 294.7,
+        "sl": 262.48,
+        "tp1": 343.04,
+        "tp2": 375.26,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 294.7,
+        "sl": 306.49,
+        "tp1": 277.02,
+        "tp2": 265.23,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "M&M",
+      "sector": "Auto",
+      "price": 3504.6,
+      "chg_w": 1.23,
+      "ret3m": 22.54,
+      "rs3m": 8.69,
+      "rsi_w": 60.0,
+      "ema20w": 3273.7,
+      "ema50w": 3237.24,
+      "w4_rng": 6.1,
+      "w_rvol": 0.55,
+      "m_rvol": 0.54,
+      "d_w52h": -8.7,
+      "d_w52l": 27.7,
+      "d_m12h": -8.7,
+      "d_m12l": 27.7,
+      "d_ath": -8.7,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 5,
+        "tags": [
+          "Near 6M BO",
+          "Near 26W BO",
+          "W-EMA20>50",
+          "4W Coil 6.1%"
+        ],
+        "reason": "1.8% below 6M high \u20b93,570.0 | 1.8% below 26W high \u20b93,570.0 | RS3M +8.7%",
+        "entry": 3504.6,
+        "sl": 3208.22,
+        "tp1": 3949.17,
+        "tp2": 4245.54,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 6.1%"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 3504.6,
+        "sl": 3644.78,
+        "tp1": 3294.32,
+        "tp2": 3154.14,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "TATACONSUM",
+      "sector": "FMCG",
+      "price": 1159.7,
+      "chg_w": -0.56,
+      "ret3m": 21.18,
+      "rs3m": 7.34,
+      "rsi_w": 61.8,
+      "ema20w": 1090.21,
+      "ema50w": 1090.34,
+      "w4_rng": 5.7,
+      "w_rvol": 0.5,
+      "m_rvol": 0.52,
+      "d_w52h": -9.6,
+      "d_w52l": 26.6,
+      "d_m12h": -9.6,
+      "d_m12l": 26.6,
+      "d_ath": -9.6,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 4,
+        "tags": [
+          "Near 6M BO",
+          "Near 26W BO",
+          "4W Coil 5.7%"
+        ],
+        "reason": "2.2% below 6M high \u20b91,185.8 | 2.2% below 26W high \u20b91,185.8 | RS3M +7.3%",
+        "entry": 1159.7,
+        "sl": 1068.41,
+        "tp1": 1296.64,
+        "tp2": 1387.93,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 5.7%"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 1159.7,
+        "sl": 1206.09,
+        "tp1": 1090.12,
+        "tp2": 1043.73,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "HDFCBANK",
+      "sector": "Banks",
+      "price": 865.0,
+      "chg_w": -1.31,
+      "ret3m": 19.94,
+      "rs3m": 6.1,
+      "rsi_w": 64.8,
+      "ema20w": 800.19,
+      "ema50w": 809.84,
+      "w4_rng": 4.8,
+      "w_rvol": 0.54,
+      "m_rvol": 0.58,
+      "d_w52h": -14.1,
+      "d_w52l": 29.3,
+      "d_m12h": -15.0,
+      "d_m12l": 29.3,
+      "d_ath": -15.2,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 4,
+        "tags": [
+          "Near 6M BO",
+          "Near 26W BO",
+          "4W Coil 4.8%"
+        ],
+        "reason": "1.1% below 6M high \u20b9874.3 | 1.5% below 26W high \u20b9878.0 | RS3M +6.1%",
+        "entry": 865.0,
+        "sl": 784.19,
+        "tp1": 986.22,
+        "tp2": 1067.03,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 4.8%"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 865.0,
+        "sl": 899.6,
+        "tp1": 813.1,
+        "tp2": 778.5,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "sector": "FMCG",
+      "price": 2189.0,
+      "chg_w": 0.52,
+      "ret3m": 19.23,
+      "rs3m": 5.38,
+      "rsi_w": 60.2,
+      "ema20w": 2068.65,
+      "ema50w": 2131.81,
+      "w4_rng": 7.1,
+      "w_rvol": 0.46,
+      "m_rvol": 0.79,
+      "d_w52h": -11.7,
+      "d_w52l": 24.5,
+      "d_m12h": -12.0,
+      "d_m12l": 24.5,
+      "d_ath": -27.9,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 4,
+        "tags": [
+          "Near 6M BO",
+          "Near 26W BO",
+          "4W Coil 7.1%"
+        ],
+        "reason": "2.2% below 6M high \u20b92,239.3 | 3.7% below 26W high \u20b92,272.0 | RS3M +5.4%",
+        "entry": 2189.0,
+        "sl": 1978.0,
+        "tp1": 2505.5,
+        "tp2": 2716.5,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 7.1%"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 2189.0,
+        "sl": 2276.56,
+        "tp1": 2057.66,
+        "tp2": 1970.1,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "ITC",
+      "sector": "FMCG",
+      "price": 303.9,
+      "chg_w": -0.36,
+      "ret3m": 18.76,
+      "rs3m": 4.91,
+      "rsi_w": 59.8,
+      "ema20w": 288.3,
+      "ema50w": 303.95,
+      "w4_rng": 6.4,
+      "w_rvol": 0.59,
+      "m_rvol": 0.53,
+      "d_w52h": -25.8,
+      "d_w52l": 20.2,
+      "d_m12h": -25.8,
+      "d_m12l": 20.2,
+      "d_ath": -40.3,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 4,
+        "tags": [
+          "Near 6M BO",
+          "Near 26W BO",
+          "4W Coil 6.4%"
+        ],
+        "reason": "2.9% below 6M high \u20b9313.0 | 2.9% below 26W high \u20b9313.0 | RS3M +4.9%",
+        "entry": 303.9,
+        "sl": 282.53,
+        "tp1": 335.96,
+        "tp2": 357.33,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 6.4%"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 303.9,
+        "sl": 316.06,
+        "tp1": 285.67,
+        "tp2": 273.51,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "BEL",
+      "sector": "Defence",
+      "price": 423.95,
+      "chg_w": 1.13,
+      "ret3m": 10.66,
+      "rs3m": -3.18,
+      "rsi_w": 58.9,
+      "ema20w": 405.1,
+      "ema50w": 402.98,
+      "w4_rng": 7.1,
+      "w_rvol": 0.72,
+      "m_rvol": 0.67,
+      "d_w52h": -10.5,
+      "d_w52l": 19.6,
+      "d_m12h": -10.5,
+      "d_m12l": 19.6,
+      "d_ath": -10.5,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 4,
+        "tags": [
+          "Near 6M BO",
+          "Near 26W BO",
+          "W-EMA20>50",
+          "4W Coil 7.1%"
+        ],
+        "reason": "2.5% below 6M high \u20b9435.0 | 2.5% below 26W high \u20b9435.0",
+        "entry": 423.95,
+        "sl": 392.65,
+        "tp1": 470.9,
+        "tp2": 502.2,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 7.1%"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 423.95,
+        "sl": 440.91,
+        "tp1": 398.51,
+        "tp2": 381.56,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "PERSISTENT",
+      "sector": "IT",
+      "price": 6230.0,
+      "chg_w": -3.1,
+      "ret3m": 16.08,
+      "rs3m": 2.24,
+      "rsi_w": 61.0,
+      "ema20w": 5910.13,
+      "ema50w": 5645.9,
+      "w4_rng": 6.6,
+      "w_rvol": 0.44,
+      "m_rvol": 0.43,
+      "d_w52h": -5.6,
+      "d_w52l": 46.8,
+      "d_m12h": -5.6,
+      "d_m12l": 46.8,
+      "d_ath": -8.2,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 3,
+        "tags": [
+          "Near 6M BO",
+          "W-EMA20>50",
+          "4W Coil 6.6%"
+        ],
+        "reason": "3.3% below 6M high \u20b96,441.5",
+        "entry": 6230.0,
+        "sl": 5768.0,
+        "tp1": 6923.0,
+        "tp2": 7385.0,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 6.6%"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 6230.0,
+        "sl": 6505.0,
+        "tp1": 5817.5,
+        "tp2": 5542.5,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "DRREDDY",
+      "sector": "Pharma",
+      "price": 1345.0,
+      "chg_w": -2.94,
+      "ret3m": 11.51,
+      "rs3m": -2.34,
+      "rsi_w": 57.8,
+      "ema20w": 1308.73,
+      "ema50w": 1276.92,
+      "w4_rng": 12.2,
+      "w_rvol": 1.02,
+      "m_rvol": 1.13,
+      "d_w52h": -7.4,
+      "d_w52l": 22.2,
+      "d_m12h": -4.9,
+      "d_m12l": 22.2,
+      "d_ath": -5.4,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 3,
+        "tags": [
+          "Near 12M BO",
+          "W-EMA20>50"
+        ],
+        "reason": "4.9% below 12M high \u20b91,414.9",
+        "entry": 1345.0,
+        "sl": 1282.56,
+        "tp1": 1438.66,
+        "tp2": 1501.1,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 1345.0,
+        "sl": 1452.3,
+        "tp1": 1184.05,
+        "tp2": 1076.75,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "IOC",
+      "sector": "Energy",
+      "price": 146.14,
+      "chg_w": 0.79,
+      "ret3m": 11.27,
+      "rs3m": -2.58,
+      "rsi_w": 55.2,
+      "ema20w": 141.39,
+      "ema50w": 143.16,
+      "w4_rng": 6.5,
+      "w_rvol": 0.78,
+      "m_rvol": 0.64,
+      "d_w52h": -22.7,
+      "d_w52l": 17.0,
+      "d_m12h": -22.7,
+      "d_m12l": 17.0,
+      "d_ath": -25.7,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 3,
+        "tags": [
+          "Near 6M BO",
+          "Near 26W BO",
+          "4W Coil 6.5%"
+        ],
+        "reason": "3.8% below 6M high \u20b9151.8 | 3.8% below 26W high \u20b9151.8",
+        "entry": 146.14,
+        "sl": 138.56,
+        "tp1": 157.51,
+        "tp2": 165.09,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 6.5%"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 146.14,
+        "sl": 151.99,
+        "tp1": 137.37,
+        "tp2": 131.53,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "sector": "Insurance",
+      "price": 587.3,
+      "chg_w": -1.58,
+      "ret3m": 9.94,
+      "rs3m": -3.9,
+      "rsi_w": 53.3,
+      "ema20w": 572.36,
+      "ema50w": 598.85,
+      "w4_rng": 8.0,
+      "w_rvol": 0.58,
+      "m_rvol": 0.52,
+      "d_w52h": -24.9,
+      "d_w52l": 15.6,
+      "d_m12h": -24.9,
+      "d_m12l": 15.6,
+      "d_ath": -28.4,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 3,
+        "tags": [
+          "Near 6M BO",
+          "Near 26W BO",
+          "4W Coil 8.0%"
+        ],
+        "reason": "3.7% below 6M high \u20b9609.8 | 3.7% below 26W high \u20b9609.8",
+        "entry": 587.3,
+        "sl": 560.91,
+        "tp1": 626.88,
+        "tp2": 653.26,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [
+          "4W Coil 8.0%"
+        ],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 587.3,
+        "sl": 616.7,
+        "tp1": 543.2,
+        "tp2": 513.8,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "ABB",
+      "sector": "Capital",
+      "price": 7573.0,
+      "chg_w": 0.87,
+      "ret3m": 9.75,
+      "rs3m": -4.09,
+      "rsi_w": 60.0,
+      "ema20w": 7113.08,
+      "ema50w": 6796.47,
+      "w4_rng": 10.7,
+      "w_rvol": 0.79,
+      "m_rvol": 0.6,
+      "d_w52h": -4.4,
+      "d_w52l": 63.3,
+      "d_m12h": -4.4,
+      "d_m12l": 63.3,
+      "d_ath": -17.2,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 3,
+        "tags": [
+          "Near 12M BO",
+          "W-EMA20>50"
+        ],
+        "reason": "4.4% below 12M high \u20b97,924.5",
+        "entry": 7573.0,
+        "sl": 6750.0,
+        "tp1": 8807.5,
+        "tp2": 9630.5,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [],
+        "reason": "RS3M -4.1%",
+        "entry": 7573.0,
+        "sl": 7875.92,
+        "tp1": 7118.62,
+        "tp2": 6815.7,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "GAIL",
+      "sector": "Energy",
+      "price": 182.7,
+      "chg_w": -3.6,
+      "ret3m": 6.7,
+      "rs3m": -7.14,
+      "rsi_w": 53.1,
+      "ema20w": 180.59,
+      "ema50w": 175.39,
+      "w4_rng": 13.4,
+      "w_rvol": 1.06,
+      "m_rvol": 1.02,
+      "d_w52h": -10.0,
+      "d_w52l": 36.0,
+      "d_m12h": -5.0,
+      "d_m12l": 36.0,
+      "d_ath": -25.8,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 3,
+        "tags": [
+          "Near 12M BO",
+          "W-EMA20>50"
+        ],
+        "reason": "5.0% below 12M high \u20b9192.3",
+        "entry": 182.7,
+        "sl": 175.39,
+        "tp1": 193.66,
+        "tp2": 200.97,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [],
+        "reason": "RS3M -7.1%",
+        "entry": 182.7,
+        "sl": 203.0,
+        "tp1": 152.25,
+        "tp2": 131.95,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "HCLTECH",
+      "sector": "IT",
+      "price": 1425.0,
+      "chg_w": -1.46,
+      "ret3m": 14.63,
+      "rs3m": 0.79,
+      "rsi_w": 55.1,
+      "ema20w": 1374.86,
+      "ema50w": 1372.69,
+      "w4_rng": 17.2,
+      "w_rvol": 0.54,
+      "m_rvol": 0.79,
+      "d_w52h": -19.9,
+      "d_w52l": 38.3,
+      "d_m12h": -19.9,
+      "d_m12l": 38.3,
+      "d_ath": -29.2,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 2,
+        "tags": [
+          "Near 6M BO",
+          "W-EMA20>50"
+        ],
+        "reason": "3.0% below 6M high \u20b91,469.0",
+        "entry": 1425.0,
+        "sl": 1309.4,
+        "tp1": 1598.4,
+        "tp2": 1714.0,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 0,
+        "tags": [],
+        "reason": "Weak weekly/monthly structure",
+        "entry": 1425.0,
+        "sl": 1596.0,
+        "tp1": 1168.5,
+        "tp2": 997.5,
+        "rr": 2.5
+      }
+    }
+  ],
+  "other_down": [
+    {
+      "symbol": "COLPAL",
+      "sector": "FMCG",
+      "price": 1615.0,
+      "chg_w": -5.83,
+      "ret3m": -6.92,
+      "rs3m": -20.76,
+      "rsi_w": 35.4,
+      "ema20w": 1778.04,
+      "ema50w": 1933.29,
+      "w4_rng": 14.6,
+      "w_rvol": 0.59,
+      "m_rvol": 0.54,
+      "d_w52h": -29.8,
+      "d_w52l": 3.3,
+      "d_m12h": -29.8,
+      "d_m12l": 3.3,
+      "d_ath": -58.5,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [],
+        "reason": "Developing weekly/monthly base",
+        "entry": 1615.0,
+        "sl": 1550.4,
+        "tp1": 1711.9,
+        "tp2": 1776.5,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 6,
+        "tags": [
+          "Near 12M BD",
+          "Near 52W BD",
+          "W-EMA20<50"
+        ],
+        "reason": "3.3% above 12M low \u20b91,563.9 | 3.3% above 52W low \u20b91,563.9 | RS3M -20.8%",
+        "entry": 1615.0,
+        "sl": 1808.8,
+        "tp1": 1324.3,
+        "tp2": 1130.5,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "JIOFIN",
+      "sector": "NBFC",
+      "price": 204.5,
+      "chg_w": -2.67,
+      "ret3m": -3.76,
+      "rs3m": -17.61,
+      "rsi_w": 35.1,
+      "ema20w": 222.18,
+      "ema50w": 238.8,
+      "w4_rng": 13.2,
+      "w_rvol": 0.79,
+      "m_rvol": 0.57,
+      "d_w52h": -33.2,
+      "d_w52l": 1.0,
+      "d_m12h": -33.6,
+      "d_m12l": 1.0,
+      "d_ath": -48.2,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [],
+        "reason": "Developing weekly/monthly base",
+        "entry": 204.5,
+        "sl": 196.32,
+        "tp1": 216.77,
+        "tp2": 224.95,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 6,
+        "tags": [
+          "Near 12M BD",
+          "Near 52W BD",
+          "W-EMA20<50"
+        ],
+        "reason": "1.0% above 12M low \u20b9202.5 | 1.0% above 52W low \u20b9202.5 | RS3M -17.6%",
+        "entry": 204.5,
+        "sl": 229.04,
+        "tp1": 167.69,
+        "tp2": 143.15,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "RECLTD",
+      "sector": "NBFC",
+      "price": 282.4,
+      "chg_w": -1.43,
+      "ret3m": -1.86,
+      "rs3m": -15.7,
+      "rsi_w": 34.6,
+      "ema20w": 304.65,
+      "ema50w": 329.81,
+      "w4_rng": 11.2,
+      "w_rvol": 0.38,
+      "m_rvol": 0.28,
+      "d_w52h": -27.2,
+      "d_w52l": 0.2,
+      "d_m12h": -27.2,
+      "d_m12l": 0.2,
+      "d_ath": -56.8,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [],
+        "reason": "Developing weekly/monthly base",
+        "entry": 282.4,
+        "sl": 271.1,
+        "tp1": 299.34,
+        "tp2": 310.64,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 6,
+        "tags": [
+          "Near 12M BD",
+          "Near 52W BD",
+          "W-EMA20<50"
+        ],
+        "reason": "0.2% above 12M low \u20b9281.9 | 0.2% above 52W low \u20b9281.9 | RS3M -15.7%",
+        "entry": 282.4,
+        "sl": 310.75,
+        "tp1": 239.88,
+        "tp2": 211.54,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "HAVELLS",
+      "sector": "Consumer",
+      "price": 1034.8,
+      "chg_w": -3.56,
+      "ret3m": -0.5,
+      "rs3m": -14.34,
+      "rsi_w": 39.2,
+      "ema20w": 1125.77,
+      "ema50w": 1211.03,
+      "w4_rng": 14.4,
+      "w_rvol": 0.42,
+      "m_rvol": 0.47,
+      "d_w52h": -31.7,
+      "d_w52l": 3.6,
+      "d_m12h": -31.7,
+      "d_m12l": 3.6,
+      "d_ath": -50.9,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [],
+        "reason": "Developing weekly/monthly base",
+        "entry": 1034.8,
+        "sl": 993.41,
+        "tp1": 1096.89,
+        "tp2": 1138.28,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 6,
+        "tags": [
+          "Near 12M BD",
+          "Near 52W BD",
+          "W-EMA20<50"
+        ],
+        "reason": "3.6% above 12M low \u20b9999.2 | 3.6% above 52W low \u20b9999.2 | RS3M -14.3%",
+        "entry": 1034.8,
+        "sl": 1158.98,
+        "tp1": 848.54,
+        "tp2": 724.36,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "ADANIENT",
+      "sector": "Infra",
+      "price": 2260.0,
+      "chg_w": -5.27,
+      "ret3m": -19.77,
+      "rs3m": -33.61,
+      "rsi_w": 33.8,
+      "ema20w": 2648.54,
+      "ema50w": 2641.12,
+      "w4_rng": 25.6,
+      "w_rvol": 6.18,
+      "m_rvol": 2.81,
+      "d_w52h": -30.4,
+      "d_w52l": 28.9,
+      "d_m12h": -30.4,
+      "d_m12l": 28.9,
+      "d_ath": -46.1,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [
+          "Vol 6.18\u00d7"
+        ],
+        "reason": "Developing weekly/monthly base",
+        "entry": 2260.0,
+        "sl": 2169.6,
+        "tp1": 2395.6,
+        "tp2": 2486.0,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 4,
+        "tags": [
+          "6M BD",
+          "Vol 6.18\u00d7"
+        ],
+        "reason": "Monthly 6M BD below \u20b92,430.7 (-7.0%) | RS3M -33.6%",
+        "entry": 2260.0,
+        "sl": 2531.2,
+        "tp1": 1853.2,
+        "tp2": 1582.0,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "HYUNDAI",
+      "sector": "Auto",
+      "price": 1839.4,
+      "chg_w": -1.95,
+      "ret3m": -9.12,
+      "rs3m": -22.96,
+      "rsi_w": 41.1,
+      "ema20w": 2004.5,
+      "ema50w": 2038.96,
+      "w4_rng": 11.5,
+      "w_rvol": 0.67,
+      "m_rvol": 0.63,
+      "d_w52h": -22.3,
+      "d_w52l": 10.9,
+      "d_m12h": -24.0,
+      "d_m12l": 10.9,
+      "d_ath": -36.4,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [],
+        "reason": "Developing weekly/monthly base",
+        "entry": 1839.4,
+        "sl": 1765.82,
+        "tp1": 1949.76,
+        "tp2": 2023.34,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 4,
+        "tags": [
+          "Near 6M BD",
+          "Near 26W BD",
+          "W-EMA20<50"
+        ],
+        "reason": "0.7% above 6M low \u20b91,827.0 | 0.7% above 26W low \u20b91,827.0 | RS3M -23.0%",
+        "entry": 1839.4,
+        "sl": 2060.13,
+        "tp1": 1508.31,
+        "tp2": 1287.58,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "SHREECEM",
+      "sector": "Cement",
+      "price": 22280.0,
+      "chg_w": -4.83,
+      "ret3m": 1.74,
+      "rs3m": -12.11,
+      "rsi_w": 38.4,
+      "ema20w": 23919.58,
+      "ema50w": 24791.87,
+      "w4_rng": 20.0,
+      "w_rvol": 0.7,
+      "m_rvol": 0.49,
+      "d_w52h": -20.7,
+      "d_w52l": 4.3,
+      "d_m12h": -20.7,
+      "d_m12l": 4.3,
+      "d_ath": -31.4,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [],
+        "reason": "Developing weekly/monthly base",
+        "entry": 22280.0,
+        "sl": 21388.8,
+        "tp1": 23616.8,
+        "tp2": 24508.0,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 4,
+        "tags": [
+          "Near 12M BD",
+          "W-EMA20<50"
+        ],
+        "reason": "4.3% above 12M low \u20b921,355.0 | RS3M -12.1%",
+        "entry": 22280.0,
+        "sl": 24953.6,
+        "tp1": 18269.6,
+        "tp2": 15596.0,
+        "rr": 2.5
+      }
+    },
+    {
+      "symbol": "ADANIENSOL",
+      "sector": "Power",
+      "price": 1230.4,
+      "chg_w": -6.43,
+      "ret3m": -7.24,
+      "rs3m": -21.08,
+      "rsi_w": 41.8,
+      "ema20w": 1370.95,
+      "ema50w": 1309.87,
+      "w4_rng": 14.2,
+      "w_rvol": 0.74,
+      "m_rvol": 0.71,
+      "d_w52h": -31.2,
+      "d_w52l": 53.2,
+      "d_m12h": -31.2,
+      "d_m12l": 53.2,
+      "d_ath": -71.0,
+      "last_date": "21-Dec-2026",
+      "up": {
+        "score": 0,
+        "tags": [],
+        "reason": "Developing weekly/monthly base",
+        "entry": 1230.4,
+        "sl": 1181.18,
+        "tp1": 1304.22,
+        "tp2": 1353.44,
+        "rr": 2.5
+      },
+      "down": {
+        "score": 3,
+        "tags": [
+          "Near 6M BD",
+          "Near 26W BD"
+        ],
+        "reason": "2.5% above 6M low \u20b91,200.0 | 2.5% above 26W low \u20b91,200.0 | RS3M -21.1%",
+        "entry": 1230.4,
+        "sl": 1378.05,
+        "tp1": 1008.93,
+        "tp2": 861.28,
+        "rr": 2.5
+      }
+    }
+  ]
+}

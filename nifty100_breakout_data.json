@@ -1,0 +1,8280 @@
+{
+  "generated_at": "23-Dec-2026 17:05 IST",
+  "nifty": {
+    "price": 25526.0,
+    "ret20": 0.7,
+    "ret60": 8.87
+  },
+  "analyzed": 104,
+  "skipped": [
+    "ICICIPRULI",
+    "LTIM"
+  ],
+  "recent_breakout_up": [],
+  "near_breakout_up": [
+    {
+      "symbol": "ABB",
+      "sector": "Capital",
+      "price": 7573.0,
+      "chg1d": 0.85,
+      "ret20": 7.75,
+      "ret60": 6.23,
+      "rs20": 7.05,
+      "rs60": -2.64,
+      "ema20": 7372.18,
+      "ema50": 7188.88,
+      "ema200": 6839.18,
+      "rsi14": 64.1,
+      "atr_ratio": 0.91,
+      "range20_pct": 13.9,
+      "rvol5": 1.21,
+      "rvol1": 0.42,
+      "up_dn_vol": 1.39,
+      "dist_60h_pct": -3.01,
+      "dist_60l_pct": 24.88,
+      "dist_52h_pct": -4.4,
+      "dist_52l_pct": 63.3,
+      "h60_prior": 7549.5,
+      "l60_prior": 6064.0,
+      "wk52_h": 7924.5,
+      "wk52_l": 4637.5,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 8,
+        "b2t": 7,
+        "bo_dn": 2,
+        "t2b": 2
+      },
+      "long_plan": {
+        "entry": 7573.0,
+        "sl": 6967.16,
+        "tp1": 8481.76,
+        "tp2": 9087.6,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 7573.0,
+        "sl": 7886.08,
+        "tp1": 7103.38,
+        "tp2": 4637.5,
+        "rr": 9.38
+      },
+      "tags_long": [
+        "Accum Vol 1.39x",
+        "RVOL 1.21x",
+        "Higher Low",
+        "EMA20>50",
+        "RS20 +7.1%"
+      ],
+      "tags_short": [
+        "RVOL 1.21x"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "APOLLOHOSP",
+      "sector": "Pharma",
+      "price": 9484.5,
+      "chg1d": -1.32,
+      "ret20": 1.98,
+      "ret60": 6.71,
+      "rs20": 1.29,
+      "rs60": -2.16,
+      "ema20": 9352.76,
+      "ema50": 9005.82,
+      "ema200": 8491.96,
+      "rsi14": 61.9,
+      "atr_ratio": 0.94,
+      "range20_pct": 8.3,
+      "rvol5": 0.82,
+      "rvol1": 0.98,
+      "up_dn_vol": 2.49,
+      "dist_60h_pct": -2.42,
+      "dist_60l_pct": 27.05,
+      "dist_52h_pct": -2.4,
+      "dist_52l_pct": 41.6,
+      "h60_prior": 9640.0,
+      "l60_prior": 7465.0,
+      "wk52_h": 9720.0,
+      "wk52_l": 6696.5,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 6,
+        "b2t": 5,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 9484.5,
+        "sl": 8870.74,
+        "tp1": 10405.15,
+        "tp2": 11018.91,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 9484.5,
+        "sl": 9817.2,
+        "tp1": 8985.45,
+        "tp2": 6696.5,
+        "rr": 8.38
+      },
+      "tags_long": [
+        "Accum Vol 2.49x",
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "EICHERMOT",
+      "sector": "Auto",
+      "price": 8404.0,
+      "chg1d": 0.5,
+      "ret20": 0.82,
+      "ret60": 14.52,
+      "rs20": 0.12,
+      "rs60": 5.65,
+      "ema20": 8231.92,
+      "ema50": 7950.29,
+      "ema200": 7571.71,
+      "rsi14": 64.8,
+      "atr_ratio": 0.94,
+      "range20_pct": 8.1,
+      "rvol5": 0.55,
+      "rvol1": 0.45,
+      "up_dn_vol": 1.98,
+      "dist_60h_pct": -1.48,
+      "dist_60l_pct": 24.18,
+      "dist_52h_pct": -1.5,
+      "dist_52l_pct": 30.5,
+      "h60_prior": 8525.0,
+      "l60_prior": 6767.5,
+      "wk52_h": 8530.0,
+      "wk52_l": 6442.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 6,
+        "b2t": 5,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 8404.0,
+        "sl": 7831.04,
+        "tp1": 9263.44,
+        "tp2": 9836.41,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 8404.0,
+        "sl": 8656.12,
+        "tp1": 8025.82,
+        "tp2": 6442.0,
+        "rr": 7.78
+      },
+      "tags_long": [
+        "Accum Vol 1.98x",
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "LT",
+      "sector": "Infra",
+      "price": 4285.4,
+      "chg1d": 0.62,
+      "ret20": 3.11,
+      "ret60": 11.07,
+      "rs20": 2.42,
+      "rs60": 2.2,
+      "ema20": 4203.36,
+      "ema50": 4093.66,
+      "ema200": 3987.82,
+      "rsi14": 62.8,
+      "atr_ratio": 0.98,
+      "range20_pct": 7.0,
+      "rvol5": 0.88,
+      "rvol1": 0.67,
+      "up_dn_vol": 1.9,
+      "dist_60h_pct": -1.79,
+      "dist_60l_pct": 19.27,
+      "dist_52h_pct": -3.5,
+      "dist_52l_pct": 30.3,
+      "h60_prior": 4270.0,
+      "l60_prior": 3592.9,
+      "wk52_h": 4440.0,
+      "wk52_l": 3288.1,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 6,
+        "b2t": 5,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 4285.4,
+        "sl": 4032.26,
+        "tp1": 4665.12,
+        "tp2": 4918.26,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 4285.4,
+        "sl": 4413.96,
+        "tp1": 4092.56,
+        "tp2": 3288.1,
+        "rr": 7.76
+      },
+      "tags_long": [
+        "Accum Vol 1.90x",
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "M&M",
+      "sector": "Auto",
+      "price": 3504.6,
+      "chg1d": 0.76,
+      "ret20": -0.14,
+      "ret60": 17.5,
+      "rs20": -0.84,
+      "rs60": 8.63,
+      "ema20": 3440.45,
+      "ema50": 3321.29,
+      "ema200": 3260.55,
+      "rsi14": 60.9,
+      "atr_ratio": 0.96,
+      "range20_pct": 6.1,
+      "rvol5": 0.69,
+      "rvol1": 0.57,
+      "up_dn_vol": 3.31,
+      "dist_60h_pct": -1.83,
+      "dist_60l_pct": 27.7,
+      "dist_52h_pct": -8.7,
+      "dist_52l_pct": 27.7,
+      "h60_prior": 3570.0,
+      "l60_prior": 2744.3,
+      "wk52_h": 3839.9,
+      "wk52_l": 2744.3,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 5,
+        "b2t": 4,
+        "bo_dn": 2,
+        "t2b": 2
+      },
+      "long_plan": {
+        "entry": 3504.6,
+        "sl": 3271.47,
+        "tp1": 3854.3,
+        "tp2": 4087.43,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 3504.6,
+        "sl": 3609.74,
+        "tp1": 3346.89,
+        "tp2": 2744.3,
+        "rr": 7.23
+      },
+      "tags_long": [
+        "Accum Vol 3.31x",
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "IOC",
+      "sector": "Energy",
+      "price": 146.14,
+      "chg1d": 0.72,
+      "ret20": -1.12,
+      "ret60": 7.24,
+      "rs20": -1.81,
+      "rs60": -1.62,
+      "ema20": 144.62,
+      "ema50": 142.12,
+      "ema200": 142.92,
+      "rsi14": 55.0,
+      "atr_ratio": 0.96,
+      "range20_pct": 6.5,
+      "rvol5": 0.8,
+      "rvol1": 0.8,
+      "up_dn_vol": 1.58,
+      "dist_60h_pct": -3.75,
+      "dist_60l_pct": 16.99,
+      "dist_52h_pct": -22.7,
+      "dist_52l_pct": 17.0,
+      "h60_prior": 151.84,
+      "l60_prior": 124.92,
+      "wk52_h": 188.96,
+      "wk52_l": 124.92,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 5,
+        "b2t": 4,
+        "bo_dn": 2,
+        "t2b": 2
+      },
+      "long_plan": {
+        "entry": 146.14,
+        "sl": 139.99,
+        "tp1": 155.37,
+        "tp2": 188.96,
+        "rr": 6.96
+      },
+      "short_plan": {
+        "entry": 146.14,
+        "sl": 153.36,
+        "tp1": 135.31,
+        "tp2": 124.92,
+        "rr": 2.94
+      },
+      "tags_long": [
+        "Accum Vol 1.58x",
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "sector": "Banks",
+      "price": 865.0,
+      "chg1d": 0.03,
+      "ret20": 2.22,
+      "ret60": 18.67,
+      "rs20": 1.53,
+      "rs60": 9.8,
+      "ema20": 857.91,
+      "ema50": 817.52,
+      "ema200": 804.17,
+      "rsi14": 59.5,
+      "atr_ratio": 0.99,
+      "range20_pct": 6.6,
+      "rvol5": 0.67,
+      "rvol1": 0.61,
+      "up_dn_vol": 1.49,
+      "dist_60h_pct": -2.4,
+      "dist_60l_pct": 29.26,
+      "dist_52h_pct": -14.1,
+      "dist_52l_pct": 29.3,
+      "h60_prior": 886.3,
+      "l60_prior": 669.2,
+      "wk52_h": 1006.4,
+      "wk52_l": 669.2,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 5,
+        "b2t": 4,
+        "bo_dn": 0,
+        "t2b": 0
+      },
+      "long_plan": {
+        "entry": 865.0,
+        "sl": 805.25,
+        "tp1": 954.62,
+        "tp2": 1014.36,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 865.0,
+        "sl": 895.16,
+        "tp1": 819.76,
+        "tp2": 669.2,
+        "rr": 6.49
+      },
+      "tags_long": [
+        "Accum Vol 1.49x",
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "LICI",
+      "sector": "Insurance",
+      "price": 404.5,
+      "chg1d": -1.46,
+      "ret20": -0.94,
+      "ret60": -0.37,
+      "rs20": -1.64,
+      "rs60": -9.24,
+      "ema20": 408.56,
+      "ema50": 405.38,
+      "ema200": 410.61,
+      "rsi14": 46.8,
+      "atr_ratio": 0.89,
+      "range20_pct": 4.7,
+      "rvol5": 0.28,
+      "rvol1": 0.29,
+      "up_dn_vol": 1.6,
+      "dist_60h_pct": -3.67,
+      "dist_60l_pct": 7.27,
+      "dist_52h_pct": -10.9,
+      "dist_52l_pct": 12.1,
+      "h60_prior": 419.9,
+      "l60_prior": 377.1,
+      "wk52_h": 454.0,
+      "wk52_l": 360.75,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 4,
+        "b2t": 3,
+        "bo_dn": 3,
+        "t2b": 3
+      },
+      "long_plan": {
+        "entry": 404.5,
+        "sl": 391.84,
+        "tp1": 423.49,
+        "tp2": 454.0,
+        "rr": 3.91
+      },
+      "short_plan": {
+        "entry": 404.5,
+        "sl": 419.9,
+        "tp1": 381.4,
+        "tp2": 360.75,
+        "rr": 2.84
+      },
+      "tags_long": [
+        "Accum Vol 1.60x",
+        "Higher Low"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    }
+  ],
+  "bottom_to_top": [
+    {
+      "symbol": "ITC",
+      "sector": "FMCG",
+      "price": 303.9,
+      "chg1d": 0.66,
+      "ret20": -1.73,
+      "ret60": 13.4,
+      "rs20": -2.43,
+      "rs60": 4.53,
+      "ema20": 300.47,
+      "ema50": 291.43,
+      "ema200": 297.88,
+      "rsi14": 57.6,
+      "atr_ratio": 1.01,
+      "range20_pct": 7.1,
+      "rvol5": 0.9,
+      "rvol1": 0.67,
+      "up_dn_vol": 1.36,
+      "dist_60h_pct": -2.92,
+      "dist_60l_pct": 20.21,
+      "dist_52h_pct": -25.8,
+      "dist_52l_pct": 20.2,
+      "h60_prior": 313.05,
+      "l60_prior": 252.8,
+      "wk52_h": 409.5,
+      "wk52_l": 252.8,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": true,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 4,
+        "b2t": 5,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 303.9,
+        "sl": 287.06,
+        "tp1": 329.16,
+        "tp2": 409.5,
+        "rr": 6.27
+      },
+      "short_plan": {
+        "entry": 303.9,
+        "sl": 316.18,
+        "tp1": 285.48,
+        "tp2": 252.8,
+        "rr": 4.16
+      },
+      "tags_long": [
+        "Accum Vol 1.36x",
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "POWERGRID",
+      "sector": "Power",
+      "price": 268.2,
+      "chg1d": -0.09,
+      "ret20": 0.54,
+      "ret60": 0.68,
+      "rs20": -0.15,
+      "rs60": -8.19,
+      "ema20": 265.9,
+      "ema50": 264.33,
+      "ema200": 273.05,
+      "rsi14": 54.0,
+      "atr_ratio": 0.89,
+      "range20_pct": 9.3,
+      "rvol5": 0.49,
+      "rvol1": 0.59,
+      "up_dn_vol": 0.71,
+      "dist_60h_pct": -5.23,
+      "dist_60l_pct": 10.69,
+      "dist_52h_pct": -17.5,
+      "dist_52l_pct": 10.7,
+      "h60_prior": 283.0,
+      "l60_prior": 242.3,
+      "wk52_h": 324.95,
+      "wk52_l": 242.3,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": true,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 4,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 268.2,
+        "sl": 259.0,
+        "tp1": 282.0,
+        "tp2": 324.95,
+        "rr": 6.17
+      },
+      "short_plan": {
+        "entry": 268.2,
+        "sl": 285.83,
+        "tp1": 241.76,
+        "tp2": 224.13,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.71x"
+      ],
+      "last_date": "23-Dec-2026"
+    }
+  ],
+  "top_to_bottom": [
+    {
+      "symbol": "JINDALSTEL",
+      "sector": "Metals",
+      "price": 1094.0,
+      "chg1d": -0.37,
+      "ret20": -1.0,
+      "ret60": -5.51,
+      "rs20": -1.69,
+      "rs60": -14.38,
+      "ema20": 1109.24,
+      "ema50": 1110.17,
+      "ema200": 1111.18,
+      "rsi14": 44.5,
+      "atr_ratio": 0.92,
+      "range20_pct": 7.0,
+      "rvol5": 0.77,
+      "rvol1": 0.52,
+      "up_dn_vol": 0.72,
+      "dist_60h_pct": -6.93,
+      "dist_60l_pct": 9.31,
+      "dist_52h_pct": -16.2,
+      "dist_52l_pct": 11.7,
+      "h60_prior": 1187.4,
+      "l60_prior": 1000.8,
+      "wk52_h": 1306.2,
+      "wk52_l": 979.1,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": true
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 5,
+        "t2b": 7
+      },
+      "long_plan": {
+        "entry": 1094.0,
+        "sl": 1061.18,
+        "tp1": 1143.23,
+        "tp2": 1306.2,
+        "rr": 6.47
+      },
+      "short_plan": {
+        "entry": 1094.0,
+        "sl": 1157.0,
+        "tp1": 999.5,
+        "tp2": 936.5,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.72x",
+        "Lower High",
+        "EMA20<50"
+      ],
+      "last_date": "23-Dec-2026"
+    }
+  ],
+  "recent_breakdown_dn": [
+    {
+      "symbol": "POLYCAB",
+      "sector": "Capital",
+      "price": 7145.0,
+      "chg1d": -1.59,
+      "ret20": -3.17,
+      "ret60": -14.6,
+      "rs20": -3.87,
+      "rs60": -23.47,
+      "ema20": 7430.62,
+      "ema50": 7683.66,
+      "ema200": 8152.56,
+      "rsi14": 34.7,
+      "atr_ratio": 0.81,
+      "range20_pct": 6.6,
+      "rvol5": 0.59,
+      "rvol1": 0.68,
+      "up_dn_vol": 0.31,
+      "dist_60h_pct": -15.63,
+      "dist_60l_pct": -0.63,
+      "dist_52h_pct": -29.4,
+      "dist_52l_pct": 7.2,
+      "h60_prior": 8469.0,
+      "l60_prior": 7238.0,
+      "wk52_h": 10126.0,
+      "wk52_l": 6663.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": true,
+        "bo_dn_days": 1,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 9,
+        "t2b": 7
+      },
+      "long_plan": {
+        "entry": 7145.0,
+        "sl": 6930.65,
+        "tp1": 7466.52,
+        "tp2": 10126.0,
+        "rr": 13.91
+      },
+      "short_plan": {
+        "entry": 7145.0,
+        "sl": 7716.6,
+        "tp1": 6287.6,
+        "tp2": 5716.0,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "ATR Coil 0.81"
+      ],
+      "tags_short": [
+        "ATR Coil 0.81",
+        "Distrib Vol 0.31x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -3.9%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "IRCTC",
+      "sector": "Travel",
+      "price": 430.25,
+      "chg1d": 0.28,
+      "ret20": -2.63,
+      "ret60": -6.71,
+      "rs20": -3.32,
+      "rs60": -15.58,
+      "ema20": 440.78,
+      "ema50": 449.51,
+      "ema200": 503.78,
+      "rsi14": 35.8,
+      "atr_ratio": 0.83,
+      "range20_pct": 9.1,
+      "rvol5": 1.03,
+      "rvol1": 0.81,
+      "up_dn_vol": 0.47,
+      "dist_60h_pct": -11.54,
+      "dist_60l_pct": 0.76,
+      "dist_52h_pct": -39.6,
+      "dist_52l_pct": 0.8,
+      "h60_prior": 486.4,
+      "l60_prior": 435.0,
+      "wk52_h": 712.55,
+      "wk52_l": 427.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": true,
+        "bo_dn_days": 3,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 9,
+        "t2b": 7
+      },
+      "long_plan": {
+        "entry": 430.25,
+        "sl": 417.34,
+        "tp1": 449.61,
+        "tp2": 712.55,
+        "rr": 21.87
+      },
+      "short_plan": {
+        "entry": 430.25,
+        "sl": 464.67,
+        "tp1": 378.62,
+        "tp2": 344.2,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "ATR Coil 0.83"
+      ],
+      "tags_short": [
+        "ATR Coil 0.83",
+        "Distrib Vol 0.47x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -3.3%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "TATAPOWER",
+      "sector": "Power",
+      "price": 318.9,
+      "chg1d": -1.15,
+      "ret20": -1.27,
+      "ret60": -12.26,
+      "rs20": -1.97,
+      "rs60": -21.13,
+      "ema20": 327.27,
+      "ema50": 337.18,
+      "ema200": 364.86,
+      "rsi14": 36.1,
+      "atr_ratio": 0.77,
+      "range20_pct": 4.3,
+      "rvol5": 0.57,
+      "rvol1": 0.46,
+      "up_dn_vol": 0.7,
+      "dist_60h_pct": -13.86,
+      "dist_60l_pct": -0.06,
+      "dist_52h_pct": -31.4,
+      "dist_52l_pct": 0.7,
+      "h60_prior": 374.8,
+      "l60_prior": 319.1,
+      "wk52_h": 464.9,
+      "wk52_l": 316.7,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": true,
+        "bo_dn_days": 1,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 8,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 318.9,
+        "sl": 309.33,
+        "tp1": 333.25,
+        "tp2": 464.9,
+        "rr": 15.26
+      },
+      "short_plan": {
+        "entry": 318.9,
+        "sl": 342.24,
+        "tp1": 283.89,
+        "tp2": 260.56,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "ATR Coil 0.77"
+      ],
+      "tags_short": [
+        "ATR Coil 0.77",
+        "Distrib Vol 0.70x",
+        "Lower High",
+        "EMA20<50"
+      ],
+      "last_date": "23-Dec-2026"
+    }
+  ],
+  "near_breakdown_dn": [
+    {
+      "symbol": "VEDL",
+      "sector": "Metals",
+      "price": 222.8,
+      "chg1d": -0.15,
+      "ret20": -4.3,
+      "ret60": -16.71,
+      "rs20": -4.99,
+      "rs60": -25.58,
+      "ema20": 233.75,
+      "ema50": 243.14,
+      "ema200": 329.6,
+      "rsi14": 33.9,
+      "atr_ratio": 0.73,
+      "range20_pct": 12.6,
+      "rvol5": 0.83,
+      "rvol1": 0.71,
+      "up_dn_vol": 0.37,
+      "dist_60h_pct": -16.77,
+      "dist_60l_pct": 0.76,
+      "dist_52h_pct": -72.0,
+      "dist_52l_pct": 0.8,
+      "h60_prior": 271.35,
+      "l60_prior": 221.6,
+      "wk52_h": 795.0,
+      "wk52_l": 221.12,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 8,
+        "t2b": 7
+      },
+      "long_plan": {
+        "entry": 222.8,
+        "sl": 216.12,
+        "tp1": 232.83,
+        "tp2": 795.0,
+        "rr": 85.61
+      },
+      "short_plan": {
+        "entry": 222.8,
+        "sl": 240.62,
+        "tp1": 196.06,
+        "tp2": 178.24,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "ATR Coil 0.73"
+      ],
+      "tags_short": [
+        "ATR Coil 0.73",
+        "Distrib Vol 0.37x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -5.0%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "JIOFIN",
+      "sector": "NBFC",
+      "price": 204.5,
+      "chg1d": 1.35,
+      "ret20": -8.23,
+      "ret60": -9.99,
+      "rs20": -8.93,
+      "rs60": -18.86,
+      "ema20": 212.71,
+      "ema50": 217.85,
+      "ema200": 236.73,
+      "rsi14": 33.6,
+      "atr_ratio": 0.87,
+      "range20_pct": 14.8,
+      "rvol5": 1.53,
+      "rvol1": 1.37,
+      "up_dn_vol": 0.35,
+      "dist_60h_pct": -12.56,
+      "dist_60l_pct": 2.09,
+      "dist_52h_pct": -33.2,
+      "dist_52l_pct": 2.1,
+      "h60_prior": 234.0,
+      "l60_prior": 202.51,
+      "wk52_h": 306.0,
+      "wk52_l": 200.32,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 8,
+        "t2b": 7
+      },
+      "long_plan": {
+        "entry": 204.5,
+        "sl": 198.32,
+        "tp1": 213.77,
+        "tp2": 306.0,
+        "rr": 16.42
+      },
+      "short_plan": {
+        "entry": 204.5,
+        "sl": 220.86,
+        "tp1": 179.96,
+        "tp2": 163.6,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "RVOL 1.53x"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.35x",
+        "RVOL 1.53x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -8.9%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "PFC",
+      "sector": "NBFC",
+      "price": 304.95,
+      "chg1d": 0.81,
+      "ret20": -8.64,
+      "ret60": -10.14,
+      "rs20": -9.34,
+      "rs60": -19.0,
+      "ema20": 316.8,
+      "ema50": 326.29,
+      "ema200": 364.13,
+      "rsi14": 35.5,
+      "atr_ratio": 0.89,
+      "range20_pct": 13.5,
+      "rvol5": 1.29,
+      "rvol1": 1.86,
+      "up_dn_vol": 0.35,
+      "dist_60h_pct": -12.75,
+      "dist_60l_pct": 1.99,
+      "dist_52h_pct": -37.3,
+      "dist_52l_pct": 2.0,
+      "h60_prior": 349.95,
+      "l60_prior": 310.3,
+      "wk52_h": 486.5,
+      "wk52_l": 299.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 8,
+        "t2b": 7
+      },
+      "long_plan": {
+        "entry": 304.95,
+        "sl": 295.8,
+        "tp1": 318.67,
+        "tp2": 486.5,
+        "rr": 19.84
+      },
+      "short_plan": {
+        "entry": 304.95,
+        "sl": 329.35,
+        "tp1": 268.36,
+        "tp2": 243.96,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "RVOL 1.86x"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.35x",
+        "RVOL 1.86x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -9.3%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "RECLTD",
+      "sector": "NBFC",
+      "price": 282.4,
+      "chg1d": 1.45,
+      "ret20": -5.55,
+      "ret60": -8.39,
+      "rs20": -6.25,
+      "rs60": -17.25,
+      "ema20": 288.05,
+      "ema50": 295.58,
+      "ema200": 323.65,
+      "rsi14": 41.4,
+      "atr_ratio": 0.91,
+      "range20_pct": 11.2,
+      "rvol5": 0.95,
+      "rvol1": 1.38,
+      "up_dn_vol": 0.28,
+      "dist_60h_pct": -10.82,
+      "dist_60l_pct": 2.93,
+      "dist_52h_pct": -27.2,
+      "dist_52l_pct": 2.9,
+      "h60_prior": 316.65,
+      "l60_prior": 281.9,
+      "wk52_h": 387.8,
+      "wk52_l": 274.35,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 8,
+        "t2b": 7
+      },
+      "long_plan": {
+        "entry": 282.4,
+        "sl": 271.61,
+        "tp1": 298.59,
+        "tp2": 387.8,
+        "rr": 9.77
+      },
+      "short_plan": {
+        "entry": 282.4,
+        "sl": 304.99,
+        "tp1": 248.51,
+        "tp2": 225.92,
+        "rr": 2.5
+      },
+      "tags_long": [],
+      "tags_short": [
+        "Distrib Vol 0.28x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -6.2%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "COALINDIA",
+      "sector": "Metals",
+      "price": 382.4,
+      "chg1d": -1.53,
+      "ret20": -0.68,
+      "ret60": -9.38,
+      "rs20": -1.37,
+      "rs60": -18.25,
+      "ema20": 388.49,
+      "ema50": 395.4,
+      "ema200": 412.67,
+      "rsi14": 40.4,
+      "atr_ratio": 0.77,
+      "range20_pct": 4.4,
+      "rvol5": 0.62,
+      "rvol1": 1.14,
+      "up_dn_vol": 0.63,
+      "dist_60h_pct": -11.67,
+      "dist_60l_pct": 0.53,
+      "dist_52h_pct": -22.2,
+      "dist_52l_pct": 1.1,
+      "h60_prior": 432.9,
+      "l60_prior": 380.4,
+      "wk52_h": 491.25,
+      "wk52_l": 378.35,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 7,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 382.4,
+        "sl": 370.93,
+        "tp1": 399.61,
+        "tp2": 491.25,
+        "rr": 9.49
+      },
+      "short_plan": {
+        "entry": 382.4,
+        "sl": 401.33,
+        "tp1": 354.01,
+        "tp2": 335.08,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "ATR Coil 0.77"
+      ],
+      "tags_short": [
+        "ATR Coil 0.77",
+        "Distrib Vol 0.63x",
+        "Lower High",
+        "EMA20<50"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "HYUNDAI",
+      "sector": "Auto",
+      "price": 1839.4,
+      "chg1d": 0.33,
+      "ret20": -12.91,
+      "ret60": -10.73,
+      "rs20": -13.6,
+      "rs60": -19.6,
+      "ema20": 1937.17,
+      "ema50": 1990.04,
+      "ema200": 2048.39,
+      "rsi14": 30.9,
+      "atr_ratio": 0.82,
+      "range20_pct": 18.5,
+      "rvol5": 0.69,
+      "rvol1": 0.51,
+      "up_dn_vol": 0.88,
+      "dist_60h_pct": -18.17,
+      "dist_60l_pct": 1.07,
+      "dist_52h_pct": -22.3,
+      "dist_52l_pct": 10.9,
+      "h60_prior": 2247.7,
+      "l60_prior": 1827.0,
+      "wk52_h": 2366.8,
+      "wk52_l": 1658.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 7,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 1839.4,
+        "sl": 1784.22,
+        "tp1": 1922.17,
+        "tp2": 2366.8,
+        "rr": 9.56
+      },
+      "short_plan": {
+        "entry": 1839.4,
+        "sl": 1986.55,
+        "tp1": 1618.67,
+        "tp2": 1471.52,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "ATR Coil 0.82"
+      ],
+      "tags_short": [
+        "ATR Coil 0.82",
+        "EMA20<50",
+        "RS20 -13.6%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "ATGL",
+      "sector": "Energy",
+      "price": 492.5,
+      "chg1d": 0.14,
+      "ret20": -9.93,
+      "ret60": -19.58,
+      "rs20": -10.63,
+      "rs60": -28.45,
+      "ema20": 528.19,
+      "ema50": 551.74,
+      "ema200": 596.88,
+      "rsi14": 17.6,
+      "atr_ratio": 0.88,
+      "range20_pct": 15.2,
+      "rvol5": 2.04,
+      "rvol1": 3.31,
+      "up_dn_vol": 0.41,
+      "dist_60h_pct": -19.92,
+      "dist_60l_pct": 1.57,
+      "dist_52h_pct": -42.7,
+      "dist_52l_pct": 6.4,
+      "h60_prior": 674.8,
+      "l60_prior": 519.05,
+      "wk52_h": 859.85,
+      "wk52_l": 462.8,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 7,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 492.5,
+        "sl": 477.73,
+        "tp1": 514.66,
+        "tp2": 859.85,
+        "rr": 24.86
+      },
+      "short_plan": {
+        "entry": 492.5,
+        "sl": 531.9,
+        "tp1": 433.4,
+        "tp2": 394.0,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "RVOL 3.31x"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.41x",
+        "RVOL 3.31x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -10.6%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "HAVELLS",
+      "sector": "Consumer",
+      "price": 1034.8,
+      "chg1d": -0.78,
+      "ret20": -13.51,
+      "ret60": -5.06,
+      "rs20": -14.2,
+      "rs60": -13.93,
+      "ema20": 1090.84,
+      "ema50": 1108.04,
+      "ema200": 1191.56,
+      "rsi14": 30.7,
+      "atr_ratio": 0.91,
+      "range20_pct": 16.4,
+      "rvol5": 0.51,
+      "rvol1": 0.87,
+      "up_dn_vol": 0.47,
+      "dist_60h_pct": -15.27,
+      "dist_60l_pct": 3.56,
+      "dist_52h_pct": -31.7,
+      "dist_52l_pct": 3.6,
+      "h60_prior": 1221.3,
+      "l60_prior": 999.2,
+      "wk52_h": 1514.7,
+      "wk52_l": 999.2,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 7,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 1034.8,
+        "sl": 1002.47,
+        "tp1": 1083.29,
+        "tp2": 1514.7,
+        "rr": 14.85
+      },
+      "short_plan": {
+        "entry": 1034.8,
+        "sl": 1117.58,
+        "tp1": 910.62,
+        "tp2": 827.84,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.47x",
+        "EMA20<50",
+        "RS20 -14.2%"
+      ],
+      "last_date": "23-Dec-2026"
+    }
+  ],
+  "all_stocks": [
+    {
+      "symbol": "ADANIENT",
+      "sector": "Infra",
+      "price": 2260.0,
+      "chg1d": -0.37,
+      "ret20": -15.31,
+      "ret60": -22.07,
+      "rs20": -16.0,
+      "rs60": -30.94,
+      "ema20": 2462.79,
+      "ema50": 2591.28,
+      "ema200": 2670.1,
+      "rsi14": 16.8,
+      "atr_ratio": 0.93,
+      "range20_pct": 25.9,
+      "rvol5": 10.23,
+      "rvol1": 0.9,
+      "up_dn_vol": 0.01,
+      "dist_60h_pct": -23.98,
+      "dist_60l_pct": 4.15,
+      "dist_52h_pct": -30.4,
+      "dist_52l_pct": 28.9,
+      "h60_prior": 3026.1,
+      "l60_prior": 2430.7,
+      "wk52_h": 3245.0,
+      "wk52_l": 1753.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 6,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 2260.0,
+        "sl": 2148.3,
+        "tp1": 2427.55,
+        "tp2": 3245.0,
+        "rr": 8.82
+      },
+      "short_plan": {
+        "entry": 2260.0,
+        "sl": 2440.8,
+        "tp1": 1988.8,
+        "tp2": 1753.0,
+        "rr": 2.8
+      },
+      "tags_long": [
+        "RVOL 10.23x"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.01x",
+        "RVOL 10.23x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -16.0%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "ADANIPORTS",
+      "sector": "Infra",
+      "price": 1823.9,
+      "chg1d": 0.33,
+      "ret20": -5.32,
+      "ret60": 2.16,
+      "rs20": -6.01,
+      "rs60": -6.71,
+      "ema20": 1857.55,
+      "ema50": 1847.85,
+      "ema200": 1739.5,
+      "rsi14": 39.5,
+      "atr_ratio": 0.92,
+      "range20_pct": 8.3,
+      "rvol5": 0.56,
+      "rvol1": 0.39,
+      "up_dn_vol": 0.21,
+      "dist_60h_pct": -7.84,
+      "dist_60l_pct": 8.94,
+      "dist_52h_pct": -7.8,
+      "dist_52l_pct": 41.2,
+      "h60_prior": 1979.0,
+      "l60_prior": 1674.2,
+      "wk52_h": 1979.0,
+      "wk52_l": 1292.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 6,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 1823.9,
+        "sl": 1769.18,
+        "tp1": 1905.98,
+        "tp2": 1960.69,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 1823.9,
+        "sl": 1945.3,
+        "tp1": 1641.8,
+        "tp2": 1292.0,
+        "rr": 4.38
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.21x",
+        "Lower High",
+        "RS20 -6.0%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "APOLLOHOSP",
+      "sector": "Pharma",
+      "price": 9484.5,
+      "chg1d": -1.32,
+      "ret20": 1.98,
+      "ret60": 6.71,
+      "rs20": 1.29,
+      "rs60": -2.16,
+      "ema20": 9352.76,
+      "ema50": 9005.82,
+      "ema200": 8491.96,
+      "rsi14": 61.9,
+      "atr_ratio": 0.94,
+      "range20_pct": 8.3,
+      "rvol5": 0.82,
+      "rvol1": 0.98,
+      "up_dn_vol": 2.49,
+      "dist_60h_pct": -2.42,
+      "dist_60l_pct": 27.05,
+      "dist_52h_pct": -2.4,
+      "dist_52l_pct": 41.6,
+      "h60_prior": 9640.0,
+      "l60_prior": 7465.0,
+      "wk52_h": 9720.0,
+      "wk52_l": 6696.5,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 6,
+        "b2t": 5,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 9484.5,
+        "sl": 8870.74,
+        "tp1": 10405.15,
+        "tp2": 11018.91,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 9484.5,
+        "sl": 9817.2,
+        "tp1": 8985.45,
+        "tp2": 6696.5,
+        "rr": 8.38
+      },
+      "tags_long": [
+        "Accum Vol 2.49x",
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "ASIANPAINT",
+      "sector": "Consumer",
+      "price": 2515.0,
+      "chg1d": 1.21,
+      "ret20": -4.05,
+      "ret60": 5.11,
+      "rs20": -4.75,
+      "rs60": -3.76,
+      "ema20": 2553.97,
+      "ema50": 2528.77,
+      "ema200": 2538.7,
+      "rsi14": 45.5,
+      "atr_ratio": 1.0,
+      "range20_pct": 7.0,
+      "rvol5": 0.93,
+      "rvol1": 1.64,
+      "up_dn_vol": 0.92,
+      "dist_60h_pct": -5.65,
+      "dist_60l_pct": 13.44,
+      "dist_52h_pct": -13.7,
+      "dist_52l_pct": 18.9,
+      "h60_prior": 2665.5,
+      "l60_prior": 2217.1,
+      "wk52_h": 2914.5,
+      "wk52_l": 2115.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 2515.0,
+        "sl": 2427.68,
+        "tp1": 2645.98,
+        "tp2": 2914.5,
+        "rr": 4.58
+      },
+      "short_plan": {
+        "entry": 2515.0,
+        "sl": 2655.0,
+        "tp1": 2305.0,
+        "tp2": 2115.0,
+        "rr": 2.86
+      },
+      "tags_long": [
+        "RVOL 1.64x",
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RVOL 1.64x",
+        "RS20 -4.7%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "AXISBANK",
+      "sector": "Banks",
+      "price": 1401.1,
+      "chg1d": 0.44,
+      "ret20": -1.2,
+      "ret60": 18.09,
+      "rs20": -1.89,
+      "rs60": 9.22,
+      "ema20": 1408.92,
+      "ema50": 1362.36,
+      "ema200": 1302.88,
+      "rsi14": 50.9,
+      "atr_ratio": 0.97,
+      "range20_pct": 7.7,
+      "rvol5": 0.65,
+      "rvol1": 0.67,
+      "up_dn_vol": 0.84,
+      "dist_60h_pct": -5.4,
+      "dist_60l_pct": 17.69,
+      "dist_52h_pct": -5.4,
+      "dist_52l_pct": 21.8,
+      "h60_prior": 1481.0,
+      "l60_prior": 1175.0,
+      "wk52_h": 1481.0,
+      "wk52_l": 1150.3,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 1401.1,
+        "sl": 1341.92,
+        "tp1": 1489.87,
+        "tp2": 1549.05,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 1401.1,
+        "sl": 1495.81,
+        "tp1": 1259.03,
+        "tp2": 1150.3,
+        "rr": 2.65
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "BAJAJ-AUTO",
+      "sector": "Auto",
+      "price": 10350.0,
+      "chg1d": -0.09,
+      "ret20": -4.77,
+      "ret60": -7.66,
+      "rs20": -5.46,
+      "rs60": -16.52,
+      "ema20": 10425.08,
+      "ema50": 10539.16,
+      "ema200": 10426.63,
+      "rsi14": 46.7,
+      "atr_ratio": 0.93,
+      "range20_pct": 9.5,
+      "rvol5": 0.5,
+      "rvol1": 0.57,
+      "up_dn_vol": 1.53,
+      "dist_60h_pct": -8.67,
+      "dist_60l_pct": 7.4,
+      "dist_52h_pct": -17.0,
+      "dist_52l_pct": 20.0,
+      "h60_prior": 11576.0,
+      "l60_prior": 9637.0,
+      "wk52_h": 12470.0,
+      "wk52_l": 8624.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 3,
+        "b2t": 3,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 10350.0,
+        "sl": 9867.33,
+        "tp1": 11074.01,
+        "tp2": 12470.0,
+        "rr": 4.39
+      },
+      "short_plan": {
+        "entry": 10350.0,
+        "sl": 10911.0,
+        "tp1": 9508.5,
+        "tp2": 8624.0,
+        "rr": 3.08
+      },
+      "tags_long": [
+        "Accum Vol 1.53x",
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Lower High",
+        "EMA20<50",
+        "RS20 -5.5%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "BAJFINANCE",
+      "sector": "NBFC",
+      "price": 1087.0,
+      "chg1d": 1.81,
+      "ret20": -3.92,
+      "ret60": 10.69,
+      "rs20": -4.62,
+      "rs60": 1.82,
+      "ema20": 1081.42,
+      "ema50": 1060.92,
+      "ema200": 1023.76,
+      "rsi14": 52.6,
+      "atr_ratio": 1.03,
+      "range20_pct": 10.0,
+      "rvol5": 0.73,
+      "rvol1": 0.55,
+      "up_dn_vol": 2.16,
+      "dist_60h_pct": -5.31,
+      "dist_60l_pct": 20.89,
+      "dist_52h_pct": -7.6,
+      "dist_52l_pct": 38.0,
+      "h60_prior": 1148.0,
+      "l60_prior": 899.15,
+      "wk52_h": 1176.4,
+      "wk52_l": 787.9,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 3,
+        "b2t": 3,
+        "bo_dn": 2,
+        "t2b": 2
+      },
+      "long_plan": {
+        "entry": 1087.0,
+        "sl": 1043.6,
+        "tp1": 1152.1,
+        "tp2": 1195.5,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 1087.0,
+        "sl": 1159.48,
+        "tp1": 978.28,
+        "tp2": 787.9,
+        "rr": 4.13
+      },
+      "tags_long": [
+        "Accum Vol 2.16x",
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [
+        "RS20 -4.6%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "BAJAJFINSV",
+      "sector": "NBFC",
+      "price": 1825.9,
+      "chg1d": 0.49,
+      "ret20": -5.15,
+      "ret60": 3.61,
+      "rs20": -5.84,
+      "rs60": -5.26,
+      "ema20": 1842.98,
+      "ema50": 1831.95,
+      "ema200": 1868.82,
+      "rsi14": 47.6,
+      "atr_ratio": 0.94,
+      "range20_pct": 14.0,
+      "rvol5": 0.45,
+      "rvol1": 0.36,
+      "up_dn_vol": 1.22,
+      "dist_60h_pct": -8.25,
+      "dist_60l_pct": 12.38,
+      "dist_52h_pct": -13.8,
+      "dist_52l_pct": 14.3,
+      "h60_prior": 1990.0,
+      "l60_prior": 1624.8,
+      "wk52_h": 2118.5,
+      "wk52_l": 1597.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 1825.9,
+        "sl": 1728.54,
+        "tp1": 1971.94,
+        "tp2": 2118.5,
+        "rr": 3.01
+      },
+      "short_plan": {
+        "entry": 1825.9,
+        "sl": 1971.97,
+        "tp1": 1606.79,
+        "tp2": 1460.72,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RS20 -5.8%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "BEL",
+      "sector": "Defence",
+      "price": 423.95,
+      "chg1d": -0.48,
+      "ret20": 4.86,
+      "ret60": 8.15,
+      "rs20": 4.16,
+      "rs60": -0.72,
+      "ema20": 417.67,
+      "ema50": 407.19,
+      "ema200": 407.49,
+      "rsi14": 59.8,
+      "atr_ratio": 1.01,
+      "range20_pct": 8.9,
+      "rvol5": 0.76,
+      "rvol1": 0.77,
+      "up_dn_vol": 1.0,
+      "dist_60h_pct": -1.6,
+      "dist_60l_pct": 19.57,
+      "dist_52h_pct": -10.5,
+      "dist_52l_pct": 19.6,
+      "h60_prior": 429.6,
+      "l60_prior": 354.55,
+      "wk52_h": 473.45,
+      "wk52_l": 354.55,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 4,
+        "b2t": 3,
+        "bo_dn": 0,
+        "t2b": 0
+      },
+      "long_plan": {
+        "entry": 423.95,
+        "sl": 395.8,
+        "tp1": 466.18,
+        "tp2": 494.33,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 423.95,
+        "sl": 436.67,
+        "tp1": 404.87,
+        "tp2": 354.55,
+        "rr": 5.46
+      },
+      "tags_long": [
+        "Higher Low",
+        "EMA20>50",
+        "RS20 +4.2%"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "BHARTIARTL",
+      "sector": "Telecom",
+      "price": 1990.0,
+      "chg1d": 0.0,
+      "ret20": -6.02,
+      "ret60": 10.81,
+      "rs20": -6.72,
+      "rs60": 1.95,
+      "ema20": 2030.07,
+      "ema50": 2010.72,
+      "ema200": 1950.53,
+      "rsi14": 41.9,
+      "atr_ratio": 0.99,
+      "range20_pct": 10.2,
+      "rvol5": 1.31,
+      "rvol1": 0.94,
+      "up_dn_vol": 0.28,
+      "dist_60h_pct": -8.42,
+      "dist_60l_pct": 15.28,
+      "dist_52h_pct": -8.4,
+      "dist_52l_pct": 15.3,
+      "h60_prior": 2172.9,
+      "l60_prior": 1726.3,
+      "wk52_h": 2172.9,
+      "wk52_l": 1726.3,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 6,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 1990.0,
+        "sl": 1930.3,
+        "tp1": 2079.55,
+        "tp2": 2139.25,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 1990.0,
+        "sl": 2149.2,
+        "tp1": 1751.2,
+        "tp2": 1592.0,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "RVOL 1.31x",
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.28x",
+        "RVOL 1.31x",
+        "RS20 -6.7%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "BPCL",
+      "sector": "Energy",
+      "price": 293.55,
+      "chg1d": -0.84,
+      "ret20": -5.29,
+      "ret60": -4.41,
+      "rs20": -5.99,
+      "rs60": -13.28,
+      "ema20": 298.56,
+      "ema50": 300.62,
+      "ema200": 310.51,
+      "rsi14": 43.3,
+      "atr_ratio": 0.88,
+      "range20_pct": 8.5,
+      "rvol5": 1.28,
+      "rvol1": 0.94,
+      "up_dn_vol": 2.49,
+      "dist_60h_pct": -9.09,
+      "dist_60l_pct": 6.59,
+      "dist_52h_pct": -25.0,
+      "dist_52l_pct": 10.1,
+      "h60_prior": 322.9,
+      "l60_prior": 275.4,
+      "wk52_h": 391.65,
+      "wk52_l": 266.6,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 4,
+        "b2t": 4,
+        "bo_dn": 5,
+        "t2b": 5
+      },
+      "long_plan": {
+        "entry": 293.55,
+        "sl": 284.74,
+        "tp1": 306.76,
+        "tp2": 391.65,
+        "rr": 11.14
+      },
+      "short_plan": {
+        "entry": 293.55,
+        "sl": 312.5,
+        "tp1": 265.12,
+        "tp2": 246.17,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Accum Vol 2.49x",
+        "RVOL 1.28x",
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RVOL 1.28x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -6.0%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "BRITANNIA",
+      "sector": "FMCG",
+      "price": 4745.0,
+      "chg1d": -0.42,
+      "ret20": -6.52,
+      "ret60": -3.06,
+      "rs20": -7.22,
+      "rs60": -11.93,
+      "ema20": 4869.03,
+      "ema50": 4887.79,
+      "ema200": 5206.18,
+      "rsi14": 41.8,
+      "atr_ratio": 0.94,
+      "range20_pct": 9.8,
+      "rvol5": 0.59,
+      "rvol1": 0.26,
+      "up_dn_vol": 0.83,
+      "dist_60h_pct": -8.98,
+      "dist_60l_pct": 5.45,
+      "dist_52h_pct": -24.3,
+      "dist_52l_pct": 5.4,
+      "h60_prior": 5213.4,
+      "l60_prior": 4499.9,
+      "wk52_h": 6271.0,
+      "wk52_l": 4499.9,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 5,
+        "t2b": 5
+      },
+      "long_plan": {
+        "entry": 4745.0,
+        "sl": 4602.65,
+        "tp1": 4958.52,
+        "tp2": 6271.0,
+        "rr": 10.72
+      },
+      "short_plan": {
+        "entry": 4745.0,
+        "sl": 5124.6,
+        "tp1": 4175.6,
+        "tp2": 3796.0,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "EMA20<50",
+        "RS20 -7.2%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "CIPLA",
+      "sector": "Pharma",
+      "price": 1564.5,
+      "chg1d": 3.38,
+      "ret20": 9.16,
+      "ret60": 11.83,
+      "rs20": 8.47,
+      "rs60": 2.96,
+      "ema20": 1497.35,
+      "ema50": 1449.61,
+      "ema200": 1421.41,
+      "rsi14": 64.8,
+      "atr_ratio": 1.28,
+      "range20_pct": 13.5,
+      "rvol5": 1.1,
+      "rvol1": 1.25,
+      "up_dn_vol": 3.72,
+      "dist_60h_pct": -1.91,
+      "dist_60l_pct": 21.09,
+      "dist_52h_pct": -1.9,
+      "dist_52l_pct": 34.2,
+      "h60_prior": 1531.7,
+      "l60_prior": 1292.0,
+      "wk52_h": 1594.9,
+      "wk52_l": 1165.7,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 5,
+        "b2t": 5,
+        "bo_dn": 0,
+        "t2b": 0
+      },
+      "long_plan": {
+        "entry": 1564.5,
+        "sl": 1439.34,
+        "tp1": 1752.24,
+        "tp2": 1877.4,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 1564.5,
+        "sl": 1611.43,
+        "tp1": 1494.1,
+        "tp2": 1165.7,
+        "rr": 8.5
+      },
+      "tags_long": [
+        "Accum Vol 3.72x",
+        "Higher Low",
+        "EMA20>50",
+        "RS20 +8.5%"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "COALINDIA",
+      "sector": "Metals",
+      "price": 382.4,
+      "chg1d": -1.53,
+      "ret20": -0.68,
+      "ret60": -9.38,
+      "rs20": -1.37,
+      "rs60": -18.25,
+      "ema20": 388.49,
+      "ema50": 395.4,
+      "ema200": 412.67,
+      "rsi14": 40.4,
+      "atr_ratio": 0.77,
+      "range20_pct": 4.4,
+      "rvol5": 0.62,
+      "rvol1": 1.14,
+      "up_dn_vol": 0.63,
+      "dist_60h_pct": -11.67,
+      "dist_60l_pct": 0.53,
+      "dist_52h_pct": -22.2,
+      "dist_52l_pct": 1.1,
+      "h60_prior": 432.9,
+      "l60_prior": 380.4,
+      "wk52_h": 491.25,
+      "wk52_l": 378.35,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 7,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 382.4,
+        "sl": 370.93,
+        "tp1": 399.61,
+        "tp2": 491.25,
+        "rr": 9.49
+      },
+      "short_plan": {
+        "entry": 382.4,
+        "sl": 401.33,
+        "tp1": 354.01,
+        "tp2": 335.08,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "ATR Coil 0.77"
+      ],
+      "tags_short": [
+        "ATR Coil 0.77",
+        "Distrib Vol 0.63x",
+        "Lower High",
+        "EMA20<50"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "DRREDDY",
+      "sector": "Pharma",
+      "price": 1345.0,
+      "chg1d": 1.8,
+      "ret20": -3.79,
+      "ret60": 12.05,
+      "rs20": -4.49,
+      "rs60": 3.18,
+      "ema20": 1372.72,
+      "ema50": 1345.51,
+      "ema200": 1282.71,
+      "rsi14": 45.0,
+      "atr_ratio": 1.24,
+      "range20_pct": 10.8,
+      "rvol5": 1.43,
+      "rvol1": 1.37,
+      "up_dn_vol": 0.97,
+      "dist_60h_pct": -7.39,
+      "dist_60l_pct": 15.23,
+      "dist_52h_pct": -7.4,
+      "dist_52l_pct": 22.2,
+      "h60_prior": 1452.3,
+      "l60_prior": 1140.0,
+      "wk52_h": 1452.3,
+      "wk52_l": 1101.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 1345.0,
+        "sl": 1281.46,
+        "tp1": 1440.32,
+        "tp2": 1503.86,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 1345.0,
+        "sl": 1452.3,
+        "tp1": 1184.05,
+        "tp2": 1076.75,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "RVOL 1.43x",
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RVOL 1.43x",
+        "RS20 -4.5%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "EICHERMOT",
+      "sector": "Auto",
+      "price": 8404.0,
+      "chg1d": 0.5,
+      "ret20": 0.82,
+      "ret60": 14.52,
+      "rs20": 0.12,
+      "rs60": 5.65,
+      "ema20": 8231.92,
+      "ema50": 7950.29,
+      "ema200": 7571.71,
+      "rsi14": 64.8,
+      "atr_ratio": 0.94,
+      "range20_pct": 8.1,
+      "rvol5": 0.55,
+      "rvol1": 0.45,
+      "up_dn_vol": 1.98,
+      "dist_60h_pct": -1.48,
+      "dist_60l_pct": 24.18,
+      "dist_52h_pct": -1.5,
+      "dist_52l_pct": 30.5,
+      "h60_prior": 8525.0,
+      "l60_prior": 6767.5,
+      "wk52_h": 8530.0,
+      "wk52_l": 6442.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 6,
+        "b2t": 5,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 8404.0,
+        "sl": 7831.04,
+        "tp1": 9263.44,
+        "tp2": 9836.41,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 8404.0,
+        "sl": 8656.12,
+        "tp1": 8025.82,
+        "tp2": 6442.0,
+        "rr": 7.78
+      },
+      "tags_long": [
+        "Accum Vol 1.98x",
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "GRASIM",
+      "sector": "Cement",
+      "price": 3103.0,
+      "chg1d": 1.36,
+      "ret20": -1.87,
+      "ret60": -2.01,
+      "rs20": -2.56,
+      "rs60": -10.87,
+      "ema20": 3111.77,
+      "ema50": 3100.57,
+      "ema200": 3049.27,
+      "rsi14": 49.5,
+      "atr_ratio": 1.03,
+      "range20_pct": 7.7,
+      "rvol5": 0.69,
+      "rvol1": 1.17,
+      "up_dn_vol": 1.25,
+      "dist_60h_pct": -4.2,
+      "dist_60l_pct": 9.72,
+      "dist_52h_pct": -9.0,
+      "dist_52l_pct": 24.0,
+      "h60_prior": 3239.0,
+      "l60_prior": 2828.2,
+      "wk52_h": 3411.1,
+      "wk52_l": 2502.5,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 2,
+        "t2b": 2
+      },
+      "long_plan": {
+        "entry": 3103.0,
+        "sl": 3006.2,
+        "tp1": 3248.2,
+        "tp2": 3345.0,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 3103.0,
+        "sl": 3271.39,
+        "tp1": 2850.41,
+        "tp2": 2502.5,
+        "rr": 3.57
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RS20 -2.6%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "HCLTECH",
+      "sector": "IT",
+      "price": 1425.0,
+      "chg1d": -1.25,
+      "ret20": 3.26,
+      "ret60": 14.59,
+      "rs20": 2.57,
+      "rs60": 5.72,
+      "ema20": 1457.96,
+      "ema50": 1415.79,
+      "ema200": 1363.31,
+      "rsi14": 46.5,
+      "atr_ratio": 1.12,
+      "range20_pct": 17.7,
+      "rvol5": 0.55,
+      "rvol1": 0.33,
+      "up_dn_vol": 1.06,
+      "dist_60h_pct": -11.2,
+      "dist_60l_pct": 21.5,
+      "dist_52h_pct": -19.9,
+      "dist_52l_pct": 38.3,
+      "h60_prior": 1604.8,
+      "l60_prior": 1172.8,
+      "wk52_h": 1780.1,
+      "wk52_l": 1030.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 1425.0,
+        "sl": 1363.6,
+        "tp1": 1517.1,
+        "tp2": 1780.1,
+        "rr": 5.78
+      },
+      "short_plan": {
+        "entry": 1425.0,
+        "sl": 1539.0,
+        "tp1": 1254.0,
+        "tp2": 1030.0,
+        "rr": 3.46
+      },
+      "tags_long": [
+        "Higher Low",
+        "RS20 +2.6%"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "HDFCBANK",
+      "sector": "Banks",
+      "price": 865.0,
+      "chg1d": 0.03,
+      "ret20": 2.22,
+      "ret60": 18.67,
+      "rs20": 1.53,
+      "rs60": 9.8,
+      "ema20": 857.91,
+      "ema50": 817.52,
+      "ema200": 804.17,
+      "rsi14": 59.5,
+      "atr_ratio": 0.99,
+      "range20_pct": 6.6,
+      "rvol5": 0.67,
+      "rvol1": 0.61,
+      "up_dn_vol": 1.49,
+      "dist_60h_pct": -2.4,
+      "dist_60l_pct": 29.26,
+      "dist_52h_pct": -14.1,
+      "dist_52l_pct": 29.3,
+      "h60_prior": 886.3,
+      "l60_prior": 669.2,
+      "wk52_h": 1006.4,
+      "wk52_l": 669.2,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 5,
+        "b2t": 4,
+        "bo_dn": 0,
+        "t2b": 0
+      },
+      "long_plan": {
+        "entry": 865.0,
+        "sl": 805.25,
+        "tp1": 954.62,
+        "tp2": 1014.36,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 865.0,
+        "sl": 895.16,
+        "tp1": 819.76,
+        "tp2": 669.2,
+        "rr": 6.49
+      },
+      "tags_long": [
+        "Accum Vol 1.49x",
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "HDFCLIFE",
+      "sector": "Insurance",
+      "price": 587.3,
+      "chg1d": -0.03,
+      "ret20": -2.33,
+      "ret60": 11.46,
+      "rs20": -3.02,
+      "rs60": 2.6,
+      "ema20": 589.4,
+      "ema50": 575.68,
+      "ema200": 591.57,
+      "rsi14": 50.8,
+      "atr_ratio": 0.95,
+      "range20_pct": 8.0,
+      "rvol5": 0.51,
+      "rvol1": 0.27,
+      "up_dn_vol": 1.05,
+      "dist_60h_pct": -4.77,
+      "dist_60l_pct": 15.6,
+      "dist_52h_pct": -24.9,
+      "dist_52l_pct": 15.6,
+      "h60_prior": 616.7,
+      "l60_prior": 508.05,
+      "wk52_h": 782.2,
+      "wk52_l": 508.05,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 587.3,
+        "sl": 567.05,
+        "tp1": 617.68,
+        "tp2": 782.2,
+        "rr": 9.62
+      },
+      "short_plan": {
+        "entry": 587.3,
+        "sl": 622.87,
+        "tp1": 533.95,
+        "tp2": 498.38,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RS20 -3.0%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "HEROMOTOCO",
+      "sector": "Auto",
+      "price": 5250.0,
+      "chg1d": -0.5,
+      "ret20": -8.72,
+      "ret60": -0.87,
+      "rs20": -9.42,
+      "rs60": -9.74,
+      "ema20": 5365.22,
+      "ema50": 5362.02,
+      "ema200": 5338.27,
+      "rsi14": 43.9,
+      "atr_ratio": 0.98,
+      "range20_pct": 14.1,
+      "rvol5": 0.38,
+      "rvol1": 0.43,
+      "up_dn_vol": 0.9,
+      "dist_60h_pct": -10.23,
+      "dist_60l_pct": 8.81,
+      "dist_52h_pct": -13.2,
+      "dist_52l_pct": 12.4,
+      "h60_prior": 5848.0,
+      "l60_prior": 4825.0,
+      "wk52_h": 6049.0,
+      "wk52_l": 4671.5,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 5,
+        "t2b": 5
+      },
+      "long_plan": {
+        "entry": 5250.0,
+        "sl": 5074.24,
+        "tp1": 5513.63,
+        "tp2": 6049.0,
+        "rr": 4.55
+      },
+      "short_plan": {
+        "entry": 5250.0,
+        "sl": 5670.0,
+        "tp1": 4620.0,
+        "tp2": 4200.0,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RS20 -9.4%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "HINDALCO",
+      "sector": "Metals",
+      "price": 917.75,
+      "chg1d": -0.41,
+      "ret20": 3.13,
+      "ret60": -6.54,
+      "rs20": 2.43,
+      "rs60": -15.41,
+      "ema20": 919.72,
+      "ema50": 926.39,
+      "ema200": 945.33,
+      "rsi14": 49.0,
+      "atr_ratio": 0.81,
+      "range20_pct": 6.9,
+      "rvol5": 0.72,
+      "rvol1": 0.29,
+      "up_dn_vol": 0.9,
+      "dist_60h_pct": -6.68,
+      "dist_60l_pct": 7.83,
+      "dist_52h_pct": -22.0,
+      "dist_52l_pct": 10.4,
+      "h60_prior": 1003.8,
+      "l60_prior": 851.1,
+      "wk52_h": 1176.0,
+      "wk52_l": 831.15,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 4,
+        "b2t": 4,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 917.75,
+        "sl": 870.51,
+        "tp1": 988.61,
+        "tp2": 1176.0,
+        "rr": 5.47
+      },
+      "short_plan": {
+        "entry": 917.75,
+        "sl": 945.28,
+        "tp1": 876.45,
+        "tp2": 831.15,
+        "rr": 3.15
+      },
+      "tags_long": [
+        "ATR Coil 0.81",
+        "Higher Low"
+      ],
+      "tags_short": [
+        "ATR Coil 0.81",
+        "Lower High",
+        "EMA20<50"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "HINDUNILVR",
+      "sector": "FMCG",
+      "price": 2189.0,
+      "chg1d": 1.7,
+      "ret20": 2.2,
+      "ret60": 13.21,
+      "rs20": 1.51,
+      "rs60": 4.35,
+      "ema20": 2156.91,
+      "ema50": 2084.27,
+      "ema200": 2118.16,
+      "rsi14": 59.8,
+      "atr_ratio": 1.02,
+      "range20_pct": 12.1,
+      "rvol5": 0.39,
+      "rvol1": 0.39,
+      "up_dn_vol": 1.25,
+      "dist_60h_pct": -3.65,
+      "dist_60l_pct": 24.5,
+      "dist_52h_pct": -11.7,
+      "dist_52l_pct": 24.5,
+      "h60_prior": 2272.0,
+      "l60_prior": 1758.2,
+      "wk52_h": 2479.6,
+      "wk52_l": 1758.2,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 3,
+        "b2t": 3,
+        "bo_dn": 0,
+        "t2b": 0
+      },
+      "long_plan": {
+        "entry": 2189.0,
+        "sl": 2027.0,
+        "tp1": 2432.0,
+        "tp2": 2594.0,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 2189.0,
+        "sl": 2294.72,
+        "tp1": 2030.42,
+        "tp2": 1758.2,
+        "rr": 4.07
+      },
+      "tags_long": [
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "ICICIBANK",
+      "sector": "Banks",
+      "price": 1632.1,
+      "chg1d": 0.75,
+      "ret20": -0.48,
+      "ret60": 22.3,
+      "rs20": -1.18,
+      "rs60": 13.43,
+      "ema20": 1631.69,
+      "ema50": 1566.32,
+      "ema200": 1440.03,
+      "rsi14": 53.3,
+      "atr_ratio": 1.03,
+      "range20_pct": 6.3,
+      "rvol5": 0.73,
+      "rvol1": 0.64,
+      "up_dn_vol": 0.56,
+      "dist_60h_pct": -3.15,
+      "dist_60l_pct": 26.42,
+      "dist_52h_pct": -3.1,
+      "dist_52l_pct": 37.4,
+      "h60_prior": 1685.1,
+      "l60_prior": 1291.0,
+      "wk52_h": 1685.1,
+      "wk52_l": 1187.6,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 1,
+        "bo_dn": 3,
+        "t2b": 3
+      },
+      "long_plan": {
+        "entry": 1632.1,
+        "sl": 1542.83,
+        "tp1": 1766.01,
+        "tp2": 1855.29,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 1632.1,
+        "sl": 1701.95,
+        "tp1": 1527.32,
+        "tp2": 1187.6,
+        "rr": 6.36
+      },
+      "tags_long": [
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.56x"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "INDUSINDBK",
+      "sector": "Banks",
+      "price": 993.35,
+      "chg1d": 0.25,
+      "ret20": 2.02,
+      "ret60": 8.03,
+      "rs20": 1.32,
+      "rs60": -0.84,
+      "ema20": 968.89,
+      "ema50": 945.7,
+      "ema200": 923.12,
+      "rsi14": 58.7,
+      "atr_ratio": 1.1,
+      "range20_pct": 13.4,
+      "rvol5": 0.81,
+      "rvol1": 0.34,
+      "up_dn_vol": 1.43,
+      "dist_60h_pct": -2.18,
+      "dist_60l_pct": 20.04,
+      "dist_52h_pct": -7.8,
+      "dist_52l_pct": 32.4,
+      "h60_prior": 1011.65,
+      "l60_prior": 827.5,
+      "wk52_h": 1077.85,
+      "wk52_l": 750.5,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 4,
+        "b2t": 4,
+        "bo_dn": 0,
+        "t2b": 0
+      },
+      "long_plan": {
+        "entry": 993.35,
+        "sl": 913.88,
+        "tp1": 1112.55,
+        "tp2": 1192.02,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 993.35,
+        "sl": 1025.6,
+        "tp1": 944.97,
+        "tp2": 750.5,
+        "rr": 7.53
+      },
+      "tags_long": [
+        "Accum Vol 1.43x",
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "INFY",
+      "sector": "IT",
+      "price": 1106.0,
+      "chg1d": -1.08,
+      "ret20": -2.12,
+      "ret60": 9.02,
+      "rs20": -2.82,
+      "rs60": 0.15,
+      "ema20": 1147.1,
+      "ema50": 1139.87,
+      "ema200": 1187.43,
+      "rsi14": 41.7,
+      "atr_ratio": 0.95,
+      "range20_pct": 16.0,
+      "rvol5": 0.6,
+      "rvol1": 0.4,
+      "up_dn_vol": 0.82,
+      "dist_60h_pct": -12.33,
+      "dist_60l_pct": 12.81,
+      "dist_52h_pct": -36.0,
+      "dist_52l_pct": 12.8,
+      "h60_prior": 1261.5,
+      "l60_prior": 980.4,
+      "wk52_h": 1728.0,
+      "wk52_l": 980.4,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 1106.0,
+        "sl": 1061.87,
+        "tp1": 1172.19,
+        "tp2": 1728.0,
+        "rr": 14.1
+      },
+      "short_plan": {
+        "entry": 1106.0,
+        "sl": 1194.48,
+        "tp1": 973.28,
+        "tp2": 884.8,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RS20 -2.8%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "ITC",
+      "sector": "FMCG",
+      "price": 303.9,
+      "chg1d": 0.66,
+      "ret20": -1.73,
+      "ret60": 13.4,
+      "rs20": -2.43,
+      "rs60": 4.53,
+      "ema20": 300.47,
+      "ema50": 291.43,
+      "ema200": 297.88,
+      "rsi14": 57.6,
+      "atr_ratio": 1.01,
+      "range20_pct": 7.1,
+      "rvol5": 0.9,
+      "rvol1": 0.67,
+      "up_dn_vol": 1.36,
+      "dist_60h_pct": -2.92,
+      "dist_60l_pct": 20.21,
+      "dist_52h_pct": -25.8,
+      "dist_52l_pct": 20.2,
+      "h60_prior": 313.05,
+      "l60_prior": 252.8,
+      "wk52_h": 409.5,
+      "wk52_l": 252.8,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": true,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 4,
+        "b2t": 5,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 303.9,
+        "sl": 287.06,
+        "tp1": 329.16,
+        "tp2": 409.5,
+        "rr": 6.27
+      },
+      "short_plan": {
+        "entry": 303.9,
+        "sl": 316.18,
+        "tp1": 285.48,
+        "tp2": 252.8,
+        "rr": 4.16
+      },
+      "tags_long": [
+        "Accum Vol 1.36x",
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "JSWSTEEL",
+      "sector": "Metals",
+      "price": 1307.2,
+      "chg1d": -0.61,
+      "ret20": 0.36,
+      "ret60": 2.67,
+      "rs20": -0.33,
+      "rs60": -6.2,
+      "ema20": 1315.99,
+      "ema50": 1305.0,
+      "ema200": 1264.46,
+      "rsi14": 47.9,
+      "atr_ratio": 0.9,
+      "range20_pct": 6.0,
+      "rvol5": 0.58,
+      "rvol1": 0.52,
+      "up_dn_vol": 1.3,
+      "dist_60h_pct": -4.58,
+      "dist_60l_pct": 12.88,
+      "dist_52h_pct": -4.6,
+      "dist_52l_pct": 21.8,
+      "h60_prior": 1370.0,
+      "l60_prior": 1158.0,
+      "wk52_h": 1370.0,
+      "wk52_l": 1073.2,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 3,
+        "t2b": 3
+      },
+      "long_plan": {
+        "entry": 1307.2,
+        "sl": 1267.98,
+        "tp1": 1366.02,
+        "tp2": 1405.24,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 1307.2,
+        "sl": 1374.21,
+        "tp1": 1206.69,
+        "tp2": 1073.2,
+        "rr": 3.49
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "KOTAKBANK",
+      "sector": "Banks",
+      "price": 510.6,
+      "chg1d": -0.71,
+      "ret20": 0.31,
+      "ret60": 26.07,
+      "rs20": -0.38,
+      "rs60": 17.21,
+      "ema20": 512.68,
+      "ema50": 489.67,
+      "ema200": 439.19,
+      "rsi14": 52.3,
+      "atr_ratio": 1.06,
+      "range20_pct": 7.5,
+      "rvol5": 0.91,
+      "rvol1": 1.17,
+      "up_dn_vol": 0.56,
+      "dist_60h_pct": -4.93,
+      "dist_60l_pct": 29.36,
+      "dist_52h_pct": -4.9,
+      "dist_52l_pct": 47.8,
+      "h60_prior": 537.05,
+      "l60_prior": 394.7,
+      "wk52_h": 537.05,
+      "wk52_l": 345.5,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 3,
+        "t2b": 3
+      },
+      "long_plan": {
+        "entry": 510.6,
+        "sl": 482.33,
+        "tp1": 553.01,
+        "tp2": 581.29,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 510.6,
+        "sl": 542.42,
+        "tp1": 462.87,
+        "tp2": 345.5,
+        "rr": 5.19
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.56x"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "LT",
+      "sector": "Infra",
+      "price": 4285.4,
+      "chg1d": 0.62,
+      "ret20": 3.11,
+      "ret60": 11.07,
+      "rs20": 2.42,
+      "rs60": 2.2,
+      "ema20": 4203.36,
+      "ema50": 4093.66,
+      "ema200": 3987.82,
+      "rsi14": 62.8,
+      "atr_ratio": 0.98,
+      "range20_pct": 7.0,
+      "rvol5": 0.88,
+      "rvol1": 0.67,
+      "up_dn_vol": 1.9,
+      "dist_60h_pct": -1.79,
+      "dist_60l_pct": 19.27,
+      "dist_52h_pct": -3.5,
+      "dist_52l_pct": 30.3,
+      "h60_prior": 4270.0,
+      "l60_prior": 3592.9,
+      "wk52_h": 4440.0,
+      "wk52_l": 3288.1,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 6,
+        "b2t": 5,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 4285.4,
+        "sl": 4032.26,
+        "tp1": 4665.12,
+        "tp2": 4918.26,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 4285.4,
+        "sl": 4413.96,
+        "tp1": 4092.56,
+        "tp2": 3288.1,
+        "rr": 7.76
+      },
+      "tags_long": [
+        "Accum Vol 1.90x",
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "M&M",
+      "sector": "Auto",
+      "price": 3504.6,
+      "chg1d": 0.76,
+      "ret20": -0.14,
+      "ret60": 17.5,
+      "rs20": -0.84,
+      "rs60": 8.63,
+      "ema20": 3440.45,
+      "ema50": 3321.29,
+      "ema200": 3260.55,
+      "rsi14": 60.9,
+      "atr_ratio": 0.96,
+      "range20_pct": 6.1,
+      "rvol5": 0.69,
+      "rvol1": 0.57,
+      "up_dn_vol": 3.31,
+      "dist_60h_pct": -1.83,
+      "dist_60l_pct": 27.7,
+      "dist_52h_pct": -8.7,
+      "dist_52l_pct": 27.7,
+      "h60_prior": 3570.0,
+      "l60_prior": 2744.3,
+      "wk52_h": 3839.9,
+      "wk52_l": 2744.3,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 5,
+        "b2t": 4,
+        "bo_dn": 2,
+        "t2b": 2
+      },
+      "long_plan": {
+        "entry": 3504.6,
+        "sl": 3271.47,
+        "tp1": 3854.3,
+        "tp2": 4087.43,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 3504.6,
+        "sl": 3609.74,
+        "tp1": 3346.89,
+        "tp2": 2744.3,
+        "rr": 7.23
+      },
+      "tags_long": [
+        "Accum Vol 3.31x",
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "MARUTI",
+      "sector": "Auto",
+      "price": 13450.0,
+      "chg1d": -1.28,
+      "ret20": -5.28,
+      "ret60": 12.18,
+      "rs20": -5.98,
+      "rs60": 3.31,
+      "ema20": 13505.41,
+      "ema50": 13128.04,
+      "ema200": 13420.09,
+      "rsi14": 51.6,
+      "atr_ratio": 0.96,
+      "range20_pct": 7.3,
+      "rvol5": 0.54,
+      "rvol1": 0.91,
+      "up_dn_vol": 0.59,
+      "dist_60h_pct": -6.16,
+      "dist_60l_pct": 22.44,
+      "dist_52h_pct": -22.6,
+      "dist_52l_pct": 22.4,
+      "h60_prior": 14333.0,
+      "l60_prior": 10985.0,
+      "wk52_h": 17370.0,
+      "wk52_l": 10985.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 6,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 13450.0,
+        "sl": 12931.12,
+        "tp1": 14228.32,
+        "tp2": 17370.0,
+        "rr": 7.55
+      },
+      "short_plan": {
+        "entry": 13450.0,
+        "sl": 14476.33,
+        "tp1": 11910.51,
+        "tp2": 10884.17,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.59x",
+        "RS20 -6.0%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "NESTLEIND",
+      "sector": "FMCG",
+      "price": 1294.1,
+      "chg1d": -1.21,
+      "ret20": -4.74,
+      "ret60": -4.21,
+      "rs20": -5.44,
+      "rs60": -13.08,
+      "ema20": 1299.73,
+      "ema50": 1303.33,
+      "ema200": 1337.43,
+      "rsi14": 48.8,
+      "atr_ratio": 0.86,
+      "range20_pct": 7.1,
+      "rvol5": 0.76,
+      "rvol1": 0.61,
+      "up_dn_vol": 0.87,
+      "dist_60h_pct": -6.62,
+      "dist_60l_pct": 12.79,
+      "dist_52h_pct": -16.7,
+      "dist_52l_pct": 12.8,
+      "h60_prior": 1392.9,
+      "l60_prior": 1147.4,
+      "wk52_h": 1553.0,
+      "wk52_l": 1147.4,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 5,
+        "t2b": 5
+      },
+      "long_plan": {
+        "entry": 1294.1,
+        "sl": 1255.28,
+        "tp1": 1352.33,
+        "tp2": 1553.0,
+        "rr": 6.67
+      },
+      "short_plan": {
+        "entry": 1294.1,
+        "sl": 1365.0,
+        "tp1": 1187.75,
+        "tp2": 1116.85,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Lower High",
+        "EMA20<50",
+        "RS20 -5.4%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "NTPC",
+      "sector": "Power",
+      "price": 319.4,
+      "chg1d": 0.47,
+      "ret20": 0.44,
+      "ret60": -2.2,
+      "rs20": -0.26,
+      "rs60": -11.07,
+      "ema20": 320.08,
+      "ema50": 321.14,
+      "ema200": 336.67,
+      "rsi14": 49.1,
+      "atr_ratio": 0.89,
+      "range20_pct": 7.4,
+      "rvol5": 0.7,
+      "rvol1": 0.72,
+      "up_dn_vol": 0.8,
+      "dist_60h_pct": -4.76,
+      "dist_60l_pct": 9.36,
+      "dist_52h_pct": -22.9,
+      "dist_52l_pct": 9.4,
+      "h60_prior": 335.35,
+      "l60_prior": 292.05,
+      "wk52_h": 414.4,
+      "wk52_l": 292.05,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 319.4,
+        "sl": 309.23,
+        "tp1": 334.66,
+        "tp2": 414.4,
+        "rr": 9.34
+      },
+      "short_plan": {
+        "entry": 319.4,
+        "sl": 335.35,
+        "tp1": 295.47,
+        "tp2": 279.52,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "EMA20<50"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "ONGC",
+      "sector": "Energy",
+      "price": 217.89,
+      "chg1d": 0.39,
+      "ret20": -1.85,
+      "ret60": -8.83,
+      "rs20": -2.55,
+      "rs60": -17.7,
+      "ema20": 220.03,
+      "ema50": 224.06,
+      "ema200": 239.45,
+      "rsi14": 42.2,
+      "atr_ratio": 0.75,
+      "range20_pct": 5.6,
+      "rvol5": 0.62,
+      "rvol1": 0.52,
+      "up_dn_vol": 0.89,
+      "dist_60h_pct": -8.45,
+      "dist_60l_pct": 1.73,
+      "dist_52h_pct": -29.1,
+      "dist_52l_pct": 1.7,
+      "h60_prior": 239.0,
+      "l60_prior": 217.95,
+      "wk52_h": 307.5,
+      "wk52_l": 214.18,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 6,
+        "t2b": 5
+      },
+      "long_plan": {
+        "entry": 217.89,
+        "sl": 211.35,
+        "tp1": 227.7,
+        "tp2": 307.5,
+        "rr": 13.71
+      },
+      "short_plan": {
+        "entry": 217.89,
+        "sl": 227.42,
+        "tp1": 203.6,
+        "tp2": 194.07,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "ATR Coil 0.75"
+      ],
+      "tags_short": [
+        "ATR Coil 0.75",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -2.5%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "POWERGRID",
+      "sector": "Power",
+      "price": 268.2,
+      "chg1d": -0.09,
+      "ret20": 0.54,
+      "ret60": 0.68,
+      "rs20": -0.15,
+      "rs60": -8.19,
+      "ema20": 265.9,
+      "ema50": 264.33,
+      "ema200": 273.05,
+      "rsi14": 54.0,
+      "atr_ratio": 0.89,
+      "range20_pct": 9.3,
+      "rvol5": 0.49,
+      "rvol1": 0.59,
+      "up_dn_vol": 0.71,
+      "dist_60h_pct": -5.23,
+      "dist_60l_pct": 10.69,
+      "dist_52h_pct": -17.5,
+      "dist_52l_pct": 10.7,
+      "h60_prior": 283.0,
+      "l60_prior": 242.3,
+      "wk52_h": 324.95,
+      "wk52_l": 242.3,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": true,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 4,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 268.2,
+        "sl": 259.0,
+        "tp1": 282.0,
+        "tp2": 324.95,
+        "rr": 6.17
+      },
+      "short_plan": {
+        "entry": 268.2,
+        "sl": 285.83,
+        "tp1": 241.76,
+        "tp2": 224.13,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.71x"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "RELIANCE",
+      "sector": "Energy",
+      "price": 1235.0,
+      "chg1d": 0.0,
+      "ret20": -10.11,
+      "ret60": 1.3,
+      "rs20": -10.81,
+      "rs60": -7.57,
+      "ema20": 1282.32,
+      "ema50": 1287.83,
+      "ema200": 1316.82,
+      "rsi14": 31.3,
+      "atr_ratio": 0.91,
+      "range20_pct": 15.0,
+      "rvol5": 0.7,
+      "rvol1": 0.42,
+      "up_dn_vol": 0.81,
+      "dist_60h_pct": -11.89,
+      "dist_60l_pct": 7.19,
+      "dist_52h_pct": -23.4,
+      "dist_52l_pct": 7.2,
+      "h60_prior": 1401.7,
+      "l60_prior": 1152.2,
+      "wk52_h": 1611.8,
+      "wk52_l": 1152.2,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 5,
+        "t2b": 5
+      },
+      "long_plan": {
+        "entry": 1235.0,
+        "sl": 1197.95,
+        "tp1": 1290.58,
+        "tp2": 1611.8,
+        "rr": 10.17
+      },
+      "short_plan": {
+        "entry": 1235.0,
+        "sl": 1333.8,
+        "tp1": 1086.8,
+        "tp2": 988.0,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "EMA20<50",
+        "RS20 -10.8%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "SBILIFE",
+      "sector": "Insurance",
+      "price": 1743.9,
+      "chg1d": -0.23,
+      "ret20": -4.39,
+      "ret60": -0.63,
+      "rs20": -5.08,
+      "rs60": -9.5,
+      "ema20": 1794.63,
+      "ema50": 1779.98,
+      "ema200": 1806.52,
+      "rsi14": 39.3,
+      "atr_ratio": 0.99,
+      "range20_pct": 10.0,
+      "rvol5": 0.86,
+      "rvol1": 0.78,
+      "up_dn_vol": 0.63,
+      "dist_60h_pct": -8.96,
+      "dist_60l_pct": 8.47,
+      "dist_52h_pct": -18.2,
+      "dist_52l_pct": 8.5,
+      "h60_prior": 1915.5,
+      "l60_prior": 1607.7,
+      "wk52_h": 2132.0,
+      "wk52_l": 1607.7,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 0,
+        "b2t": 0,
+        "bo_dn": 5,
+        "t2b": 5
+      },
+      "long_plan": {
+        "entry": 1743.9,
+        "sl": 1691.58,
+        "tp1": 1822.38,
+        "tp2": 2132.0,
+        "rr": 7.42
+      },
+      "short_plan": {
+        "entry": 1743.9,
+        "sl": 1883.41,
+        "tp1": 1534.63,
+        "tp2": 1395.12,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.63x",
+        "RS20 -5.1%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "SBIN",
+      "sector": "Banks",
+      "price": 1091.8,
+      "chg1d": 0.52,
+      "ret20": -4.07,
+      "ret60": 11.58,
+      "rs20": -4.77,
+      "rs60": 2.71,
+      "ema20": 1103.53,
+      "ema50": 1076.78,
+      "ema200": 1035.38,
+      "rsi14": 48.3,
+      "atr_ratio": 1.11,
+      "range20_pct": 9.7,
+      "rvol5": 0.71,
+      "rvol1": 0.39,
+      "up_dn_vol": 1.14,
+      "dist_60h_pct": -7.6,
+      "dist_60l_pct": 16.46,
+      "dist_52h_pct": -11.6,
+      "dist_52l_pct": 16.9,
+      "h60_prior": 1181.6,
+      "l60_prior": 937.5,
+      "wk52_h": 1234.7,
+      "wk52_l": 933.9,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 3,
+        "t2b": 3
+      },
+      "long_plan": {
+        "entry": 1091.8,
+        "sl": 1059.05,
+        "tp1": 1140.93,
+        "tp2": 1234.7,
+        "rr": 4.36
+      },
+      "short_plan": {
+        "entry": 1091.8,
+        "sl": 1179.14,
+        "tp1": 960.78,
+        "tp2": 873.44,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RS20 -4.8%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "SHRIRAMFIN",
+      "sector": "NBFC",
+      "price": 874.3,
+      "chg1d": 0.85,
+      "ret20": -11.68,
+      "ret60": -11.69,
+      "rs20": -12.38,
+      "rs60": -20.55,
+      "ema20": 901.99,
+      "ema50": 927.74,
+      "ema200": 955.55,
+      "rsi14": 38.8,
+      "atr_ratio": 0.87,
+      "range20_pct": 20.0,
+      "rvol5": 2.3,
+      "rvol1": 0.89,
+      "up_dn_vol": 1.67,
+      "dist_60h_pct": -14.69,
+      "dist_60l_pct": 7.92,
+      "dist_52h_pct": -24.2,
+      "dist_52l_pct": 7.9,
+      "h60_prior": 1024.8,
+      "l60_prior": 810.1,
+      "wk52_h": 1153.7,
+      "wk52_l": 810.1,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 4,
+        "b2t": 4,
+        "bo_dn": 5,
+        "t2b": 5
+      },
+      "long_plan": {
+        "entry": 874.3,
+        "sl": 845.56,
+        "tp1": 917.41,
+        "tp2": 1153.7,
+        "rr": 9.72
+      },
+      "short_plan": {
+        "entry": 874.3,
+        "sl": 944.24,
+        "tp1": 769.38,
+        "tp2": 699.44,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Accum Vol 1.67x",
+        "RVOL 2.30x",
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RVOL 2.30x",
+        "EMA20<50",
+        "RS20 -12.4%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "SUNPHARMA",
+      "sector": "Pharma",
+      "price": 2154.0,
+      "chg1d": 0.19,
+      "ret20": 13.31,
+      "ret60": 16.44,
+      "rs20": 12.61,
+      "rs60": 7.57,
+      "ema20": 2017.15,
+      "ema50": 1933.82,
+      "ema200": 1854.23,
+      "rsi14": 74.5,
+      "atr_ratio": 1.14,
+      "range20_pct": 17.8,
+      "rvol5": 1.55,
+      "rvol1": 0.74,
+      "up_dn_vol": 3.3,
+      "dist_60h_pct": -1.29,
+      "dist_60l_pct": 25.3,
+      "dist_52h_pct": -1.3,
+      "dist_52l_pct": 36.0,
+      "h60_prior": 2047.9,
+      "l60_prior": 1719.1,
+      "wk52_h": 2182.2,
+      "wk52_l": 1583.7,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 5,
+        "b2t": 5,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 2154.0,
+        "sl": 1981.68,
+        "tp1": 2412.48,
+        "tp2": 2584.8,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 2154.0,
+        "sl": 2218.62,
+        "tp1": 2057.07,
+        "tp2": 1583.7,
+        "rr": 8.83
+      },
+      "tags_long": [
+        "Accum Vol 3.30x",
+        "RVOL 1.55x",
+        "Higher Low",
+        "EMA20>50",
+        "RS20 +12.6%"
+      ],
+      "tags_short": [
+        "RVOL 1.55x"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "TATACONSUM",
+      "sector": "FMCG",
+      "price": 1159.7,
+      "chg1d": 2.26,
+      "ret20": -2.2,
+      "ret60": 17.58,
+      "rs20": -2.9,
+      "rs60": 8.71,
+      "ema20": 1138.67,
+      "ema50": 1102.94,
+      "ema200": 1091.83,
+      "rsi14": 57.9,
+      "atr_ratio": 1.11,
+      "range20_pct": 7.0,
+      "rvol5": 0.63,
+      "rvol1": 0.77,
+      "up_dn_vol": 0.94,
+      "dist_60h_pct": -2.2,
+      "dist_60l_pct": 26.6,
+      "dist_52h_pct": -9.6,
+      "dist_52l_pct": 26.6,
+      "h60_prior": 1185.8,
+      "l60_prior": 916.0,
+      "wk52_h": 1282.7,
+      "wk52_l": 916.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 1,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 1159.7,
+        "sl": 1086.39,
+        "tp1": 1269.66,
+        "tp2": 1342.97,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 1159.7,
+        "sl": 1197.66,
+        "tp1": 1102.76,
+        "tp2": 916.0,
+        "rr": 6.42
+      },
+      "tags_long": [
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [
+        "RS20 -2.9%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "TATASTEEL",
+      "sector": "Metals",
+      "price": 159.32,
+      "chg1d": -0.18,
+      "ret20": 0.01,
+      "ret60": -15.26,
+      "rs20": -0.68,
+      "rs60": -24.13,
+      "ema20": 163.64,
+      "ema50": 169.65,
+      "ema200": 181.61,
+      "rsi14": 37.0,
+      "atr_ratio": 0.73,
+      "range20_pct": 6.3,
+      "rvol5": 0.38,
+      "rvol1": 0.25,
+      "up_dn_vol": 1.15,
+      "dist_60h_pct": -17.88,
+      "dist_60l_pct": 1.67,
+      "dist_52h_pct": -29.0,
+      "dist_52l_pct": 1.7,
+      "h60_prior": 194.0,
+      "l60_prior": 156.7,
+      "wk52_h": 224.4,
+      "wk52_l": 156.7,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 3,
+        "b2t": 3,
+        "bo_dn": 5,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 159.32,
+        "sl": 154.54,
+        "tp1": 166.49,
+        "tp2": 224.4,
+        "rr": 13.62
+      },
+      "short_plan": {
+        "entry": 159.32,
+        "sl": 172.07,
+        "tp1": 140.2,
+        "tp2": 127.46,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "ATR Coil 0.73"
+      ],
+      "tags_short": [
+        "ATR Coil 0.73",
+        "Lower High",
+        "EMA20<50"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "TCS",
+      "sector": "IT",
+      "price": 2500.0,
+      "chg1d": -1.3,
+      "ret20": -0.69,
+      "ret60": 19.79,
+      "rs20": -1.38,
+      "rs60": 10.92,
+      "ema20": 2550.55,
+      "ema50": 2485.1,
+      "ema200": 2467.68,
+      "rsi14": 46.3,
+      "atr_ratio": 1.0,
+      "range20_pct": 11.1,
+      "rvol5": 0.82,
+      "rvol1": 0.62,
+      "up_dn_vol": 0.94,
+      "dist_60h_pct": -8.86,
+      "dist_60l_pct": 23.01,
+      "dist_52h_pct": -25.4,
+      "dist_52l_pct": 26.5,
+      "h60_prior": 2743.0,
+      "l60_prior": 2032.4,
+      "wk52_h": 3350.0,
+      "wk52_l": 1976.8,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 0,
+        "b2t": 0,
+        "bo_dn": 2,
+        "t2b": 2
+      },
+      "long_plan": {
+        "entry": 2500.0,
+        "sl": 2425.0,
+        "tp1": 2612.5,
+        "tp2": 3350.0,
+        "rr": 11.33
+      },
+      "short_plan": {
+        "entry": 2500.0,
+        "sl": 2700.0,
+        "tp1": 2200.0,
+        "tp2": 1976.8,
+        "rr": 2.62
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "TECHM",
+      "sector": "IT",
+      "price": 924.1,
+      "chg1d": -2.8,
+      "ret20": 2.61,
+      "ret60": 19.78,
+      "rs20": 1.91,
+      "rs60": 10.91,
+      "ema20": 934.62,
+      "ema50": 900.34,
+      "ema200": 817.22,
+      "rsi14": 49.3,
+      "atr_ratio": 1.13,
+      "range20_pct": 10.4,
+      "rvol5": 0.72,
+      "rvol1": 0.71,
+      "up_dn_vol": 2.75,
+      "dist_60h_pct": -5.6,
+      "dist_60l_pct": 28.12,
+      "dist_52h_pct": -5.6,
+      "dist_52l_pct": 41.7,
+      "h60_prior": 978.9,
+      "l60_prior": 721.25,
+      "wk52_h": 978.9,
+      "wk52_l": 652.05,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 4,
+        "b2t": 4,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 924.1,
+        "sl": 886.5,
+        "tp1": 980.5,
+        "tp2": 1018.1,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 924.1,
+        "sl": 988.69,
+        "tp1": 827.22,
+        "tp2": 652.05,
+        "rr": 4.21
+      },
+      "tags_long": [
+        "Accum Vol 2.75x",
+        "Higher Low"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "TITAN",
+      "sector": "Consumer",
+      "price": 4845.0,
+      "chg1d": 0.94,
+      "ret20": 3.38,
+      "ret60": 0.26,
+      "rs20": 2.68,
+      "rs60": -8.61,
+      "ema20": 4739.63,
+      "ema50": 4713.31,
+      "ema200": 4548.87,
+      "rsi14": 58.2,
+      "atr_ratio": 1.02,
+      "range20_pct": 8.6,
+      "rvol5": 0.94,
+      "rvol1": 0.95,
+      "up_dn_vol": 1.66,
+      "dist_60h_pct": -4.18,
+      "dist_60l_pct": 15.11,
+      "dist_52h_pct": -6.6,
+      "dist_52l_pct": 26.7,
+      "h60_prior": 5056.6,
+      "l60_prior": 4209.0,
+      "wk52_h": 5186.7,
+      "wk52_l": 3825.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 4,
+        "b2t": 4,
+        "bo_dn": 0,
+        "t2b": 0
+      },
+      "long_plan": {
+        "entry": 4845.0,
+        "sl": 4538.0,
+        "tp1": 5305.5,
+        "tp2": 5612.5,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 4845.0,
+        "sl": 4990.35,
+        "tp1": 4626.98,
+        "tp2": 3825.0,
+        "rr": 7.02
+      },
+      "tags_long": [
+        "Accum Vol 1.66x",
+        "Higher Low",
+        "EMA20>50",
+        "RS20 +2.7%"
+      ],
+      "tags_short": [
+        "Lower High"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "TRENT",
+      "sector": "Retail",
+      "price": 3203.5,
+      "chg1d": -0.67,
+      "ret20": -3.5,
+      "ret60": 18.65,
+      "rs20": -4.19,
+      "rs60": 9.78,
+      "ema20": 3226.12,
+      "ema50": 3143.95,
+      "ema200": 3111.9,
+      "rsi14": 49.3,
+      "atr_ratio": 1.11,
+      "range20_pct": 11.6,
+      "rvol5": 3.19,
+      "rvol1": 0.73,
+      "up_dn_vol": 0.2,
+      "dist_60h_pct": -7.55,
+      "dist_60l_pct": 25.83,
+      "dist_52h_pct": -26.2,
+      "dist_52l_pct": 46.7,
+      "h60_prior": 3465.0,
+      "l60_prior": 2545.8,
+      "wk52_h": 4338.4,
+      "wk52_l": 2183.67,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 6,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 3203.5,
+        "sl": 3096.79,
+        "tp1": 3363.57,
+        "tp2": 4338.4,
+        "rr": 10.64
+      },
+      "short_plan": {
+        "entry": 3203.5,
+        "sl": 3459.78,
+        "tp1": 2819.08,
+        "tp2": 2183.67,
+        "rr": 3.98
+      },
+      "tags_long": [
+        "RVOL 3.19x",
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.20x",
+        "RVOL 3.19x",
+        "RS20 -4.2%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "ULTRACEMCO",
+      "sector": "Cement",
+      "price": 11930.0,
+      "chg1d": 0.73,
+      "ret20": -6.8,
+      "ret60": 7.91,
+      "rs20": -7.49,
+      "rs60": -0.96,
+      "ema20": 12101.54,
+      "ema50": 11946.07,
+      "ema200": 11717.61,
+      "rsi14": 45.6,
+      "atr_ratio": 1.02,
+      "range20_pct": 10.2,
+      "rvol5": 0.81,
+      "rvol1": 0.76,
+      "up_dn_vol": 0.91,
+      "dist_60h_pct": -8.15,
+      "dist_60l_pct": 14.43,
+      "dist_52h_pct": -9.0,
+      "dist_52l_pct": 15.5,
+      "h60_prior": 12988.0,
+      "l60_prior": 10426.0,
+      "wk52_h": 13110.0,
+      "wk52_l": 10325.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 0,
+        "b2t": 0,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 11930.0,
+        "sl": 11553.3,
+        "tp1": 12495.05,
+        "tp2": 12871.75,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 11930.0,
+        "sl": 12860.0,
+        "tp1": 10535.0,
+        "tp2": 9605.0,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RS20 -7.5%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "WIPRO",
+      "sector": "IT",
+      "price": 187.06,
+      "chg1d": -1.21,
+      "ret20": -1.05,
+      "ret60": 14.31,
+      "rs20": -1.75,
+      "rs60": 5.44,
+      "ema20": 191.99,
+      "ema50": 189.2,
+      "ema200": 193.07,
+      "rsi14": 42.9,
+      "atr_ratio": 1.04,
+      "range20_pct": 11.7,
+      "rvol5": 0.48,
+      "rvol1": 0.37,
+      "up_dn_vol": 1.11,
+      "dist_60h_pct": -8.83,
+      "dist_60l_pct": 19.31,
+      "dist_52h_pct": -31.5,
+      "dist_52l_pct": 19.3,
+      "h60_prior": 205.17,
+      "l60_prior": 156.79,
+      "wk52_h": 273.1,
+      "wk52_l": 156.79,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 2,
+        "t2b": 2
+      },
+      "long_plan": {
+        "entry": 187.06,
+        "sl": 178.45,
+        "tp1": 199.98,
+        "tp2": 273.1,
+        "rr": 9.99
+      },
+      "short_plan": {
+        "entry": 187.06,
+        "sl": 202.02,
+        "tp1": 164.61,
+        "tp2": 149.65,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "ETERNAL",
+      "sector": "Internet",
+      "price": 410.5,
+      "chg1d": 3.15,
+      "ret20": 10.44,
+      "ret60": 22.35,
+      "rs20": 9.74,
+      "rs60": 13.49,
+      "ema20": 393.38,
+      "ema50": 370.57,
+      "ema200": 323.13,
+      "rsi14": 65.8,
+      "atr_ratio": 1.04,
+      "range20_pct": 14.7,
+      "rvol5": 1.13,
+      "rvol1": 0.94,
+      "up_dn_vol": 0.99,
+      "dist_60h_pct": -0.85,
+      "dist_60l_pct": 36.04,
+      "dist_52h_pct": -0.8,
+      "dist_52l_pct": 93.1,
+      "h60_prior": 412.65,
+      "l60_prior": 301.75,
+      "wk52_h": 414.0,
+      "wk52_l": 212.6,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 3,
+        "b2t": 3,
+        "bo_dn": 0,
+        "t2b": 0
+      },
+      "long_plan": {
+        "entry": 410.5,
+        "sl": 377.66,
+        "tp1": 459.76,
+        "tp2": 492.6,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 410.5,
+        "sl": 422.81,
+        "tp1": 392.03,
+        "tp2": 212.6,
+        "rr": 16.07
+      },
+      "tags_long": [
+        "Higher Low",
+        "EMA20>50",
+        "RS20 +9.7%"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "ABB",
+      "sector": "Capital",
+      "price": 7573.0,
+      "chg1d": 0.85,
+      "ret20": 7.75,
+      "ret60": 6.23,
+      "rs20": 7.05,
+      "rs60": -2.64,
+      "ema20": 7372.18,
+      "ema50": 7188.88,
+      "ema200": 6839.18,
+      "rsi14": 64.1,
+      "atr_ratio": 0.91,
+      "range20_pct": 13.9,
+      "rvol5": 1.21,
+      "rvol1": 0.42,
+      "up_dn_vol": 1.39,
+      "dist_60h_pct": -3.01,
+      "dist_60l_pct": 24.88,
+      "dist_52h_pct": -4.4,
+      "dist_52l_pct": 63.3,
+      "h60_prior": 7549.5,
+      "l60_prior": 6064.0,
+      "wk52_h": 7924.5,
+      "wk52_l": 4637.5,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 8,
+        "b2t": 7,
+        "bo_dn": 2,
+        "t2b": 2
+      },
+      "long_plan": {
+        "entry": 7573.0,
+        "sl": 6967.16,
+        "tp1": 8481.76,
+        "tp2": 9087.6,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 7573.0,
+        "sl": 7886.08,
+        "tp1": 7103.38,
+        "tp2": 4637.5,
+        "rr": 9.38
+      },
+      "tags_long": [
+        "Accum Vol 1.39x",
+        "RVOL 1.21x",
+        "Higher Low",
+        "EMA20>50",
+        "RS20 +7.1%"
+      ],
+      "tags_short": [
+        "RVOL 1.21x"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "ADANIENSOL",
+      "sector": "Power",
+      "price": 1230.4,
+      "chg1d": -2.77,
+      "ret20": -12.61,
+      "ret60": -8.21,
+      "rs20": -13.31,
+      "rs60": -17.08,
+      "ema20": 1323.38,
+      "ema50": 1359.2,
+      "ema200": 1343.12,
+      "rsi14": 30.4,
+      "atr_ratio": 1.02,
+      "range20_pct": 22.8,
+      "rvol5": 0.92,
+      "rvol1": 0.85,
+      "up_dn_vol": 0.77,
+      "dist_60h_pct": -19.29,
+      "dist_60l_pct": 2.53,
+      "dist_52h_pct": -31.2,
+      "dist_52l_pct": 53.2,
+      "h60_prior": 1524.5,
+      "l60_prior": 1200.0,
+      "wk52_h": 1789.0,
+      "wk52_l": 803.1,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 0,
+        "b2t": 0,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 1230.4,
+        "sl": 1193.49,
+        "tp1": 1285.77,
+        "tp2": 1789.0,
+        "rr": 15.13
+      },
+      "short_plan": {
+        "entry": 1230.4,
+        "sl": 1328.83,
+        "tp1": 1082.75,
+        "tp2": 803.1,
+        "rr": 4.34
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.77x",
+        "EMA20<50",
+        "RS20 -13.3%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "ADANIGREEN",
+      "sector": "Power",
+      "price": 1054.5,
+      "chg1d": 0.06,
+      "ret20": -22.72,
+      "ret60": -17.62,
+      "rs20": -23.41,
+      "rs60": -26.49,
+      "ema20": 1173.59,
+      "ema50": 1246.83,
+      "ema200": 1258.26,
+      "rsi14": 21.1,
+      "atr_ratio": 0.89,
+      "range20_pct": 35.3,
+      "rvol5": 0.56,
+      "rvol1": 0.4,
+      "up_dn_vol": 0.23,
+      "dist_60h_pct": -28.7,
+      "dist_60l_pct": 0.54,
+      "dist_52h_pct": -35.4,
+      "dist_52l_pct": 37.8,
+      "h60_prior": 1479.0,
+      "l60_prior": 1135.2,
+      "wk52_h": 1631.5,
+      "wk52_l": 765.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 6,
+        "t2b": 5
+      },
+      "long_plan": {
+        "entry": 1054.5,
+        "sl": 1022.87,
+        "tp1": 1101.95,
+        "tp2": 1631.5,
+        "rr": 18.24
+      },
+      "short_plan": {
+        "entry": 1054.5,
+        "sl": 1138.86,
+        "tp1": 927.96,
+        "tp2": 765.0,
+        "rr": 3.43
+      },
+      "tags_long": [],
+      "tags_short": [
+        "Distrib Vol 0.23x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -23.4%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "ADANIPOWER",
+      "sector": "Power",
+      "price": 189.26,
+      "chg1d": 1.33,
+      "ret20": -8.13,
+      "ret60": -5.12,
+      "rs20": -8.82,
+      "rs60": -13.99,
+      "ema20": 192.97,
+      "ema50": 196.77,
+      "ema200": 195.46,
+      "rsi14": 41.5,
+      "atr_ratio": 0.84,
+      "range20_pct": 17.5,
+      "rvol5": 0.66,
+      "rvol1": 0.62,
+      "up_dn_vol": 0.6,
+      "dist_60h_pct": -12.44,
+      "dist_60l_pct": 7.96,
+      "dist_52h_pct": -25.5,
+      "dist_52l_pct": 47.7,
+      "h60_prior": 216.16,
+      "l60_prior": 175.31,
+      "wk52_h": 254.2,
+      "wk52_l": 128.1,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 7,
+        "t2b": 7
+      },
+      "long_plan": {
+        "entry": 189.26,
+        "sl": 178.4,
+        "tp1": 205.55,
+        "tp2": 254.2,
+        "rr": 5.98
+      },
+      "short_plan": {
+        "entry": 189.26,
+        "sl": 204.4,
+        "tp1": 166.55,
+        "tp2": 128.1,
+        "rr": 4.04
+      },
+      "tags_long": [
+        "ATR Coil 0.84",
+        "Higher Low"
+      ],
+      "tags_short": [
+        "ATR Coil 0.84",
+        "Distrib Vol 0.60x",
+        "EMA20<50",
+        "RS20 -8.8%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "ATGL",
+      "sector": "Energy",
+      "price": 492.5,
+      "chg1d": 0.14,
+      "ret20": -9.93,
+      "ret60": -19.58,
+      "rs20": -10.63,
+      "rs60": -28.45,
+      "ema20": 528.19,
+      "ema50": 551.74,
+      "ema200": 596.88,
+      "rsi14": 17.6,
+      "atr_ratio": 0.88,
+      "range20_pct": 15.2,
+      "rvol5": 2.04,
+      "rvol1": 3.31,
+      "up_dn_vol": 0.41,
+      "dist_60h_pct": -19.92,
+      "dist_60l_pct": 1.57,
+      "dist_52h_pct": -42.7,
+      "dist_52l_pct": 6.4,
+      "h60_prior": 674.8,
+      "l60_prior": 519.05,
+      "wk52_h": 859.85,
+      "wk52_l": 462.8,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 7,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 492.5,
+        "sl": 477.73,
+        "tp1": 514.66,
+        "tp2": 859.85,
+        "rr": 24.86
+      },
+      "short_plan": {
+        "entry": 492.5,
+        "sl": 531.9,
+        "tp1": 433.4,
+        "tp2": 394.0,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "RVOL 3.31x"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.41x",
+        "RVOL 3.31x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -10.6%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "AMBUJACEM",
+      "sector": "Cement",
+      "price": 330.0,
+      "chg1d": 1.95,
+      "ret20": -15.82,
+      "ret60": -14.08,
+      "rs20": -16.51,
+      "rs60": -22.95,
+      "ema20": 355.79,
+      "ema50": 368.73,
+      "ema200": 414.82,
+      "rsi14": 29.0,
+      "atr_ratio": 1.0,
+      "range20_pct": 26.4,
+      "rvol5": 1.92,
+      "rvol1": 3.26,
+      "up_dn_vol": 0.38,
+      "dist_60h_pct": -18.52,
+      "dist_60l_pct": 4.6,
+      "dist_52h_pct": -42.4,
+      "dist_52l_pct": 4.6,
+      "h60_prior": 405.0,
+      "l60_prior": 341.0,
+      "wk52_h": 573.1,
+      "wk52_l": 315.5,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 6,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 330.0,
+        "sl": 312.34,
+        "tp1": 356.48,
+        "tp2": 573.1,
+        "rr": 13.77
+      },
+      "short_plan": {
+        "entry": 330.0,
+        "sl": 356.4,
+        "tp1": 290.4,
+        "tp2": 264.0,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "RVOL 3.26x"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.38x",
+        "RVOL 3.26x",
+        "EMA20<50",
+        "RS20 -16.5%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "BAJAJHLDNG",
+      "sector": "NBFC",
+      "price": 11548.0,
+      "chg1d": 0.13,
+      "ret20": 1.07,
+      "ret60": 5.78,
+      "rs20": 0.37,
+      "rs60": -3.09,
+      "ema20": 11712.06,
+      "ema50": 11484.04,
+      "ema200": 11180.24,
+      "rsi14": 47.7,
+      "atr_ratio": 1.15,
+      "range20_pct": 13.8,
+      "rvol5": 0.4,
+      "rvol1": 0.34,
+      "up_dn_vol": 0.36,
+      "dist_60h_pct": -10.47,
+      "dist_60l_pct": 15.12,
+      "dist_52h_pct": -10.5,
+      "dist_52l_pct": 34.5,
+      "h60_prior": 12899.0,
+      "l60_prior": 10031.0,
+      "wk52_h": 12899.0,
+      "wk52_l": 8588.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 3,
+        "t2b": 3
+      },
+      "long_plan": {
+        "entry": 11548.0,
+        "sl": 11201.56,
+        "tp1": 12067.66,
+        "tp2": 12899.0,
+        "rr": 3.9
+      },
+      "short_plan": {
+        "entry": 11548.0,
+        "sl": 12471.84,
+        "tp1": 10162.24,
+        "tp2": 8588.0,
+        "rr": 3.2
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.36x"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "BANKBARODA",
+      "sector": "Banks",
+      "price": 294.7,
+      "chg1d": 1.52,
+      "ret20": 6.61,
+      "ret60": 25.78,
+      "rs20": 5.91,
+      "rs60": 16.91,
+      "ema20": 287.84,
+      "ema50": 273.07,
+      "ema200": 263.17,
+      "rsi14": 58.3,
+      "atr_ratio": 1.28,
+      "range20_pct": 11.3,
+      "rvol5": 0.8,
+      "rvol1": 0.46,
+      "up_dn_vol": 2.02,
+      "dist_60h_pct": -2.77,
+      "dist_60l_pct": 31.67,
+      "dist_52h_pct": -9.5,
+      "dist_52l_pct": 31.7,
+      "h60_prior": 300.75,
+      "l60_prior": 223.82,
+      "wk52_h": 325.5,
+      "wk52_l": 223.82,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 5,
+        "b2t": 5,
+        "bo_dn": 0,
+        "t2b": 0
+      },
+      "long_plan": {
+        "entry": 294.7,
+        "sl": 271.12,
+        "tp1": 330.06,
+        "tp2": 353.64,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 294.7,
+        "sl": 306.13,
+        "tp1": 277.55,
+        "tp2": 223.82,
+        "rr": 6.2
+      },
+      "tags_long": [
+        "Accum Vol 2.02x",
+        "Higher Low",
+        "EMA20>50",
+        "RS20 +5.9%"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "BOSCHLTD",
+      "sector": "Auto",
+      "price": 3270.0,
+      "chg1d": 19.48,
+      "ret20": 33.12,
+      "ret60": 36.96,
+      "rs20": 32.42,
+      "rs60": 28.1,
+      "ema20": 2808.5,
+      "ema50": 2623.01,
+      "ema200": 2265.89,
+      "rsi14": 76.0,
+      "atr_ratio": 1.73,
+      "range20_pct": 22.5,
+      "rvol5": 2.42,
+      "rvol1": 6.07,
+      "up_dn_vol": 2.21,
+      "dist_60h_pct": 10.19,
+      "dist_60l_pct": 53.25,
+      "dist_52h_pct": -0.2,
+      "dist_52l_pct": 128.6,
+      "h60_prior": 2945.0,
+      "l60_prior": 2133.75,
+      "wk52_h": 3275.0,
+      "wk52_l": 1430.5,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 5,
+        "b2t": 5,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 3270.0,
+        "sl": 3008.4,
+        "tp1": 3662.4,
+        "tp2": 3924.0,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 3270.0,
+        "sl": 3368.1,
+        "tp1": 3122.85,
+        "tp2": 1430.5,
+        "rr": 18.75
+      },
+      "tags_long": [
+        "Accum Vol 2.21x",
+        "RVOL 6.07x",
+        "Higher Low",
+        "EMA20>50",
+        "RS20 +32.4%"
+      ],
+      "tags_short": [
+        "RVOL 6.07x"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "CANBK",
+      "sector": "Banks",
+      "price": 124.0,
+      "chg1d": 0.12,
+      "ret20": -7.09,
+      "ret60": -1.51,
+      "rs20": -7.78,
+      "rs60": -10.38,
+      "ema20": 128.89,
+      "ema50": 128.09,
+      "ema200": 129.53,
+      "rsi14": 41.0,
+      "atr_ratio": 1.12,
+      "range20_pct": 16.1,
+      "rvol5": 0.85,
+      "rvol1": 0.6,
+      "up_dn_vol": 0.72,
+      "dist_60h_pct": -11.62,
+      "dist_60l_pct": 8.17,
+      "dist_52h_pct": -23.9,
+      "dist_52l_pct": 8.2,
+      "h60_prior": 140.3,
+      "l60_prior": 114.63,
+      "wk52_h": 162.89,
+      "wk52_l": 114.63,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 0,
+        "b2t": 0,
+        "bo_dn": 5,
+        "t2b": 5
+      },
+      "long_plan": {
+        "entry": 124.0,
+        "sl": 118.57,
+        "tp1": 132.14,
+        "tp2": 162.89,
+        "rr": 7.17
+      },
+      "short_plan": {
+        "entry": 124.0,
+        "sl": 133.92,
+        "tp1": 109.12,
+        "tp2": 99.2,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.72x",
+        "RS20 -7.8%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "CGPOWER",
+      "sector": "Capital",
+      "price": 790.0,
+      "chg1d": -0.01,
+      "ret20": 1.43,
+      "ret60": -10.91,
+      "rs20": 0.73,
+      "rs60": -19.77,
+      "ema20": 801.41,
+      "ema50": 816.74,
+      "ema200": 822.6,
+      "rsi14": 43.9,
+      "atr_ratio": 0.85,
+      "range20_pct": 8.2,
+      "rvol5": 1.12,
+      "rvol1": 0.67,
+      "up_dn_vol": 1.37,
+      "dist_60h_pct": -13.5,
+      "dist_60l_pct": 7.67,
+      "dist_52h_pct": -19.5,
+      "dist_52l_pct": 50.3,
+      "h60_prior": 926.1,
+      "l60_prior": 733.75,
+      "wk52_h": 980.9,
+      "wk52_l": 525.5,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 5,
+        "b2t": 5,
+        "bo_dn": 3,
+        "t2b": 3
+      },
+      "long_plan": {
+        "entry": 790.0,
+        "sl": 763.29,
+        "tp1": 830.07,
+        "tp2": 980.9,
+        "rr": 7.15
+      },
+      "short_plan": {
+        "entry": 790.0,
+        "sl": 834.4,
+        "tp1": 723.4,
+        "tp2": 525.5,
+        "rr": 5.96
+      },
+      "tags_long": [
+        "ATR Coil 0.85",
+        "Accum Vol 1.37x",
+        "Higher Low"
+      ],
+      "tags_short": [
+        "ATR Coil 0.85",
+        "Lower High",
+        "EMA20<50"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "CHOLAFIN",
+      "sector": "NBFC",
+      "price": 1734.0,
+      "chg1d": 0.42,
+      "ret20": -7.17,
+      "ret60": 3.11,
+      "rs20": -7.87,
+      "rs60": -5.76,
+      "ema20": 1758.45,
+      "ema50": 1747.35,
+      "ema200": 1715.22,
+      "rsi14": 44.9,
+      "atr_ratio": 0.88,
+      "range20_pct": 11.9,
+      "rvol5": 0.81,
+      "rvol1": 0.69,
+      "up_dn_vol": 0.75,
+      "dist_60h_pct": -8.86,
+      "dist_60l_pct": 22.54,
+      "dist_52h_pct": -11.2,
+      "dist_52l_pct": 33.4,
+      "h60_prior": 1902.5,
+      "l60_prior": 1415.0,
+      "wk52_h": 1952.5,
+      "wk52_l": 1299.4,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 5,
+        "t2b": 5
+      },
+      "long_plan": {
+        "entry": 1734.0,
+        "sl": 1681.98,
+        "tp1": 1812.03,
+        "tp2": 1952.5,
+        "rr": 4.2
+      },
+      "short_plan": {
+        "entry": 1734.0,
+        "sl": 1872.72,
+        "tp1": 1525.92,
+        "tp2": 1299.4,
+        "rr": 3.13
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.75x",
+        "RS20 -7.9%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "COLPAL",
+      "sector": "FMCG",
+      "price": 1615.0,
+      "chg1d": -0.55,
+      "ret20": -11.51,
+      "ret60": -12.93,
+      "rs20": -12.2,
+      "rs60": -21.8,
+      "ema20": 1704.68,
+      "ema50": 1734.98,
+      "ema200": 1897.77,
+      "rsi14": 34.8,
+      "atr_ratio": 0.97,
+      "range20_pct": 14.6,
+      "rvol5": 0.89,
+      "rvol1": 1.25,
+      "up_dn_vol": 0.6,
+      "dist_60h_pct": -13.59,
+      "dist_60l_pct": 3.27,
+      "dist_52h_pct": -29.8,
+      "dist_52l_pct": 3.3,
+      "h60_prior": 1917.8,
+      "l60_prior": 1563.9,
+      "wk52_h": 2301.6,
+      "wk52_l": 1563.9,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 6,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 1615.0,
+        "sl": 1566.55,
+        "tp1": 1687.67,
+        "tp2": 2301.6,
+        "rr": 14.17
+      },
+      "short_plan": {
+        "entry": 1615.0,
+        "sl": 1744.2,
+        "tp1": 1421.2,
+        "tp2": 1292.0,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.60x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -12.2%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "DABUR",
+      "sector": "FMCG",
+      "price": 386.0,
+      "chg1d": 2.18,
+      "ret20": -10.23,
+      "ret60": 0.08,
+      "rs20": -10.93,
+      "rs60": -8.79,
+      "ema20": 395.18,
+      "ema50": 393.52,
+      "ema200": 418.15,
+      "rsi14": 44.0,
+      "atr_ratio": 1.06,
+      "range20_pct": 15.0,
+      "rvol5": 0.47,
+      "rvol1": 0.67,
+      "up_dn_vol": 0.22,
+      "dist_60h_pct": -10.98,
+      "dist_60l_pct": 8.95,
+      "dist_52h_pct": -27.7,
+      "dist_52l_pct": 8.9,
+      "h60_prior": 433.6,
+      "l60_prior": 354.3,
+      "wk52_h": 534.0,
+      "wk52_l": 354.3,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 0,
+        "b2t": 0,
+        "bo_dn": 5,
+        "t2b": 5
+      },
+      "long_plan": {
+        "entry": 386.0,
+        "sl": 368.68,
+        "tp1": 411.99,
+        "tp2": 534.0,
+        "rr": 8.54
+      },
+      "short_plan": {
+        "entry": 386.0,
+        "sl": 416.88,
+        "tp1": 339.68,
+        "tp2": 308.8,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.22x",
+        "RS20 -10.9%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "DIVISLAB",
+      "sector": "Pharma",
+      "price": 12887.0,
+      "chg1d": -0.29,
+      "ret20": 9.99,
+      "ret60": 34.21,
+      "rs20": 9.29,
+      "rs60": 25.34,
+      "ema20": 12429.88,
+      "ema50": 11441.22,
+      "ema200": 9041.49,
+      "rsi14": 68.0,
+      "atr_ratio": 1.12,
+      "range20_pct": 16.4,
+      "rvol5": 0.78,
+      "rvol1": 0.81,
+      "up_dn_vol": 1.28,
+      "dist_60h_pct": -1.17,
+      "dist_60l_pct": 46.49,
+      "dist_52h_pct": -1.2,
+      "dist_52l_pct": 128.2,
+      "h60_prior": 12990.0,
+      "l60_prior": 8797.0,
+      "wk52_h": 13040.0,
+      "wk52_l": 5647.5,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 4,
+        "b2t": 4,
+        "bo_dn": 0,
+        "t2b": 0
+      },
+      "long_plan": {
+        "entry": 12887.0,
+        "sl": 11856.04,
+        "tp1": 14433.44,
+        "tp2": 15464.4,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 12887.0,
+        "sl": 13273.61,
+        "tp1": 12307.08,
+        "tp2": 5647.5,
+        "rr": 18.73
+      },
+      "tags_long": [
+        "Higher Low",
+        "EMA20>50",
+        "RS20 +9.3%"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "DLF",
+      "sector": "Realty",
+      "price": 789.6,
+      "chg1d": 0.32,
+      "ret20": -0.68,
+      "ret60": 17.78,
+      "rs20": -1.37,
+      "rs60": 8.91,
+      "ema20": 789.39,
+      "ema50": 757.52,
+      "ema200": 693.64,
+      "rsi14": 53.5,
+      "atr_ratio": 0.98,
+      "range20_pct": 5.9,
+      "rvol5": 0.9,
+      "rvol1": 0.62,
+      "up_dn_vol": 0.7,
+      "dist_60h_pct": -3.24,
+      "dist_60l_pct": 24.51,
+      "dist_52h_pct": -3.2,
+      "dist_52l_pct": 61.3,
+      "h60_prior": 816.0,
+      "l60_prior": 622.0,
+      "wk52_h": 816.0,
+      "wk52_l": 489.4,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 1,
+        "bo_dn": 3,
+        "t2b": 3
+      },
+      "long_plan": {
+        "entry": 789.6,
+        "sl": 746.15,
+        "tp1": 854.77,
+        "tp2": 898.21,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 789.6,
+        "sl": 824.16,
+        "tp1": 737.76,
+        "tp2": 489.4,
+        "rr": 8.69
+      },
+      "tags_long": [
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.70x"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "DMART",
+      "sector": "Retail",
+      "price": 3466.0,
+      "chg1d": 0.2,
+      "ret20": -3.51,
+      "ret60": -8.49,
+      "rs20": -4.2,
+      "rs60": -17.36,
+      "ema20": 3510.76,
+      "ema50": 3522.51,
+      "ema200": 3777.72,
+      "rsi14": 45.9,
+      "atr_ratio": 0.95,
+      "range20_pct": 6.5,
+      "rvol5": 0.78,
+      "rvol1": 0.52,
+      "up_dn_vol": 0.71,
+      "dist_60h_pct": -10.67,
+      "dist_60l_pct": 11.72,
+      "dist_52h_pct": -25.4,
+      "dist_52l_pct": 11.7,
+      "h60_prior": 3880.0,
+      "l60_prior": 3102.3,
+      "wk52_h": 4644.0,
+      "wk52_l": 3102.3,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 6,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 3466.0,
+        "sl": 3362.02,
+        "tp1": 3621.97,
+        "tp2": 4644.0,
+        "rr": 11.33
+      },
+      "short_plan": {
+        "entry": 3466.0,
+        "sl": 3649.9,
+        "tp1": 3190.15,
+        "tp2": 3006.25,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.71x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -4.2%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "GAIL",
+      "sector": "Energy",
+      "price": 182.7,
+      "chg1d": 0.04,
+      "ret20": -2.56,
+      "ret60": 5.09,
+      "rs20": -3.26,
+      "rs60": -3.78,
+      "ema20": 189.25,
+      "ema50": 185.22,
+      "ema200": 175.81,
+      "rsi14": 41.3,
+      "atr_ratio": 1.19,
+      "range20_pct": 13.4,
+      "rvol5": 0.61,
+      "rvol1": 0.32,
+      "up_dn_vol": 1.19,
+      "dist_60h_pct": -10.0,
+      "dist_60l_pct": 13.69,
+      "dist_52h_pct": -10.0,
+      "dist_52l_pct": 36.0,
+      "h60_prior": 203.0,
+      "l60_prior": 160.7,
+      "wk52_h": 203.0,
+      "wk52_l": 134.36,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 3,
+        "t2b": 3
+      },
+      "long_plan": {
+        "entry": 182.7,
+        "sl": 177.22,
+        "tp1": 190.92,
+        "tp2": 203.0,
+        "rr": 3.7
+      },
+      "short_plan": {
+        "entry": 182.7,
+        "sl": 197.32,
+        "tp1": 160.78,
+        "tp2": 134.36,
+        "rr": 3.31
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RS20 -3.3%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "GODREJCP",
+      "sector": "FMCG",
+      "price": 870.0,
+      "chg1d": -0.39,
+      "ret20": -9.66,
+      "ret60": -0.57,
+      "rs20": -10.35,
+      "rs60": -9.44,
+      "ema20": 894.85,
+      "ema50": 894.67,
+      "ema200": 967.39,
+      "rsi14": 39.8,
+      "atr_ratio": 0.97,
+      "range20_pct": 12.1,
+      "rvol5": 1.22,
+      "rvol1": 0.68,
+      "up_dn_vol": 0.39,
+      "dist_60h_pct": -9.66,
+      "dist_60l_pct": 11.94,
+      "dist_52h_pct": -31.7,
+      "dist_52l_pct": 11.9,
+      "h60_prior": 963.0,
+      "l60_prior": 777.2,
+      "wk52_h": 1273.9,
+      "wk52_l": 777.2,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 7,
+        "t2b": 7
+      },
+      "long_plan": {
+        "entry": 870.0,
+        "sl": 843.9,
+        "tp1": 909.15,
+        "tp2": 1273.9,
+        "rr": 15.48
+      },
+      "short_plan": {
+        "entry": 870.0,
+        "sl": 939.6,
+        "tp1": 765.6,
+        "tp2": 696.0,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "RVOL 1.22x",
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.39x",
+        "RVOL 1.22x",
+        "RS20 -10.4%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "HAL",
+      "sector": "Defence",
+      "price": 5727.0,
+      "chg1d": -0.4,
+      "ret20": 16.03,
+      "ret60": 19.96,
+      "rs20": 15.33,
+      "rs60": 11.09,
+      "ema20": 5444.74,
+      "ema50": 5192.05,
+      "ema200": 4795.54,
+      "rsi14": 72.8,
+      "atr_ratio": 1.19,
+      "range20_pct": 24.5,
+      "rvol5": 1.26,
+      "rvol1": 0.47,
+      "up_dn_vol": 1.64,
+      "dist_60h_pct": -3.99,
+      "dist_60l_pct": 25.89,
+      "dist_52h_pct": -4.0,
+      "dist_52l_pct": 64.6,
+      "h60_prior": 5696.0,
+      "l60_prior": 4549.3,
+      "wk52_h": 5965.0,
+      "wk52_l": 3479.1,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 5,
+        "b2t": 5,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 5727.0,
+        "sl": 5268.84,
+        "tp1": 6414.24,
+        "tp2": 6872.4,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 5727.0,
+        "sl": 6024.65,
+        "tp1": 5280.53,
+        "tp2": 3479.1,
+        "rr": 7.55
+      },
+      "tags_long": [
+        "Accum Vol 1.64x",
+        "RVOL 1.26x",
+        "Higher Low",
+        "EMA20>50",
+        "RS20 +15.3%"
+      ],
+      "tags_short": [
+        "RVOL 1.26x"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "HAVELLS",
+      "sector": "Consumer",
+      "price": 1034.8,
+      "chg1d": -0.78,
+      "ret20": -13.51,
+      "ret60": -5.06,
+      "rs20": -14.2,
+      "rs60": -13.93,
+      "ema20": 1090.84,
+      "ema50": 1108.04,
+      "ema200": 1191.56,
+      "rsi14": 30.7,
+      "atr_ratio": 0.91,
+      "range20_pct": 16.4,
+      "rvol5": 0.51,
+      "rvol1": 0.87,
+      "up_dn_vol": 0.47,
+      "dist_60h_pct": -15.27,
+      "dist_60l_pct": 3.56,
+      "dist_52h_pct": -31.7,
+      "dist_52l_pct": 3.6,
+      "h60_prior": 1221.3,
+      "l60_prior": 999.2,
+      "wk52_h": 1514.7,
+      "wk52_l": 999.2,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 7,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 1034.8,
+        "sl": 1002.47,
+        "tp1": 1083.29,
+        "tp2": 1514.7,
+        "rr": 14.85
+      },
+      "short_plan": {
+        "entry": 1034.8,
+        "sl": 1117.58,
+        "tp1": 910.62,
+        "tp2": 827.84,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.47x",
+        "EMA20<50",
+        "RS20 -14.2%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "HYUNDAI",
+      "sector": "Auto",
+      "price": 1839.4,
+      "chg1d": 0.33,
+      "ret20": -12.91,
+      "ret60": -10.73,
+      "rs20": -13.6,
+      "rs60": -19.6,
+      "ema20": 1937.17,
+      "ema50": 1990.04,
+      "ema200": 2048.39,
+      "rsi14": 30.9,
+      "atr_ratio": 0.82,
+      "range20_pct": 18.5,
+      "rvol5": 0.69,
+      "rvol1": 0.51,
+      "up_dn_vol": 0.88,
+      "dist_60h_pct": -18.17,
+      "dist_60l_pct": 1.07,
+      "dist_52h_pct": -22.3,
+      "dist_52l_pct": 10.9,
+      "h60_prior": 2247.7,
+      "l60_prior": 1827.0,
+      "wk52_h": 2366.8,
+      "wk52_l": 1658.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 7,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 1839.4,
+        "sl": 1784.22,
+        "tp1": 1922.17,
+        "tp2": 2366.8,
+        "rr": 9.56
+      },
+      "short_plan": {
+        "entry": 1839.4,
+        "sl": 1986.55,
+        "tp1": 1618.67,
+        "tp2": 1471.52,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "ATR Coil 0.82"
+      ],
+      "tags_short": [
+        "ATR Coil 0.82",
+        "EMA20<50",
+        "RS20 -13.6%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "ICICIGI",
+      "sector": "Insurance",
+      "price": 1664.5,
+      "chg1d": 0.55,
+      "ret20": -4.15,
+      "ret60": 5.55,
+      "rs20": -4.85,
+      "rs60": -3.32,
+      "ema20": 1670.88,
+      "ema50": 1660.53,
+      "ema200": 1706.66,
+      "rsi14": 48.4,
+      "atr_ratio": 0.9,
+      "range20_pct": 9.5,
+      "rvol5": 1.1,
+      "rvol1": 1.08,
+      "up_dn_vol": 1.15,
+      "dist_60h_pct": -6.8,
+      "dist_60l_pct": 11.1,
+      "dist_52h_pct": -17.7,
+      "dist_52l_pct": 17.0,
+      "h60_prior": 1786.0,
+      "l60_prior": 1435.5,
+      "wk52_h": 2021.5,
+      "wk52_l": 1423.1,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 3,
+        "b2t": 3,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 1664.5,
+        "sl": 1614.57,
+        "tp1": 1739.4,
+        "tp2": 2021.5,
+        "rr": 7.15
+      },
+      "short_plan": {
+        "entry": 1664.5,
+        "sl": 1792.55,
+        "tp1": 1472.43,
+        "tp2": 1344.38,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RS20 -4.8%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "INDHOTEL",
+      "sector": "Hotels",
+      "price": 885.0,
+      "chg1d": -0.46,
+      "ret20": -2.09,
+      "ret60": 21.43,
+      "rs20": -2.78,
+      "rs60": 12.56,
+      "ema20": 896.74,
+      "ema50": 861.67,
+      "ema200": 769.12,
+      "rsi14": 48.0,
+      "atr_ratio": 1.06,
+      "range20_pct": 6.7,
+      "rvol5": 0.92,
+      "rvol1": 0.5,
+      "up_dn_vol": 0.9,
+      "dist_60h_pct": -5.26,
+      "dist_60l_pct": 25.6,
+      "dist_52h_pct": -5.3,
+      "dist_52l_pct": 56.6,
+      "h60_prior": 934.1,
+      "l60_prior": 704.6,
+      "wk52_h": 934.1,
+      "wk52_l": 565.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 0,
+        "b2t": 0,
+        "bo_dn": 3,
+        "t2b": 3
+      },
+      "long_plan": {
+        "entry": 885.0,
+        "sl": 848.75,
+        "tp1": 939.38,
+        "tp2": 975.64,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 885.0,
+        "sl": 943.44,
+        "tp1": 797.34,
+        "tp2": 565.0,
+        "rr": 5.48
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RS20 -2.8%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "INDIGO",
+      "sector": "Aviation",
+      "price": 5412.5,
+      "chg1d": -1.11,
+      "ret20": -5.38,
+      "ret60": 10.69,
+      "rs20": -6.07,
+      "rs60": 1.82,
+      "ema20": 5581.69,
+      "ema50": 5416.35,
+      "ema200": 5151.42,
+      "rsi14": 42.7,
+      "atr_ratio": 1.04,
+      "range20_pct": 7.2,
+      "rvol5": 1.69,
+      "rvol1": 2.96,
+      "up_dn_vol": 2.23,
+      "dist_60h_pct": -7.03,
+      "dist_60l_pct": 21.24,
+      "dist_52h_pct": -7.0,
+      "dist_52l_pct": 39.0,
+      "h60_prior": 5822.0,
+      "l60_prior": 4464.4,
+      "wk52_h": 5822.0,
+      "wk52_l": 3895.2,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 3,
+        "b2t": 3,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 5412.5,
+        "sl": 5250.12,
+        "tp1": 5656.06,
+        "tp2": 5818.44,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 5412.5,
+        "sl": 5822.0,
+        "tp1": 4798.25,
+        "tp2": 3895.2,
+        "rr": 3.71
+      },
+      "tags_long": [
+        "Accum Vol 2.23x",
+        "RVOL 2.96x",
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RVOL 2.96x",
+        "RS20 -6.1%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "IOC",
+      "sector": "Energy",
+      "price": 146.14,
+      "chg1d": 0.72,
+      "ret20": -1.12,
+      "ret60": 7.24,
+      "rs20": -1.81,
+      "rs60": -1.62,
+      "ema20": 144.62,
+      "ema50": 142.12,
+      "ema200": 142.92,
+      "rsi14": 55.0,
+      "atr_ratio": 0.96,
+      "range20_pct": 6.5,
+      "rvol5": 0.8,
+      "rvol1": 0.8,
+      "up_dn_vol": 1.58,
+      "dist_60h_pct": -3.75,
+      "dist_60l_pct": 16.99,
+      "dist_52h_pct": -22.7,
+      "dist_52l_pct": 17.0,
+      "h60_prior": 151.84,
+      "l60_prior": 124.92,
+      "wk52_h": 188.96,
+      "wk52_l": 124.92,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 5,
+        "b2t": 4,
+        "bo_dn": 2,
+        "t2b": 2
+      },
+      "long_plan": {
+        "entry": 146.14,
+        "sl": 139.99,
+        "tp1": 155.37,
+        "tp2": 188.96,
+        "rr": 6.96
+      },
+      "short_plan": {
+        "entry": 146.14,
+        "sl": 153.36,
+        "tp1": 135.31,
+        "tp2": 124.92,
+        "rr": 2.94
+      },
+      "tags_long": [
+        "Accum Vol 1.58x",
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "IRCTC",
+      "sector": "Travel",
+      "price": 430.25,
+      "chg1d": 0.28,
+      "ret20": -2.63,
+      "ret60": -6.71,
+      "rs20": -3.32,
+      "rs60": -15.58,
+      "ema20": 440.78,
+      "ema50": 449.51,
+      "ema200": 503.78,
+      "rsi14": 35.8,
+      "atr_ratio": 0.83,
+      "range20_pct": 9.1,
+      "rvol5": 1.03,
+      "rvol1": 0.81,
+      "up_dn_vol": 0.47,
+      "dist_60h_pct": -11.54,
+      "dist_60l_pct": 0.76,
+      "dist_52h_pct": -39.6,
+      "dist_52l_pct": 0.8,
+      "h60_prior": 486.4,
+      "l60_prior": 435.0,
+      "wk52_h": 712.55,
+      "wk52_l": 427.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": true,
+        "bo_dn_days": 3,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 9,
+        "t2b": 7
+      },
+      "long_plan": {
+        "entry": 430.25,
+        "sl": 417.34,
+        "tp1": 449.61,
+        "tp2": 712.55,
+        "rr": 21.87
+      },
+      "short_plan": {
+        "entry": 430.25,
+        "sl": 464.67,
+        "tp1": 378.62,
+        "tp2": 344.2,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "ATR Coil 0.83"
+      ],
+      "tags_short": [
+        "ATR Coil 0.83",
+        "Distrib Vol 0.47x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -3.3%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "IRFC",
+      "sector": "NBFC",
+      "price": 76.75,
+      "chg1d": 0.5,
+      "ret20": -5.31,
+      "ret60": -3.89,
+      "rs20": -6.0,
+      "rs60": -12.76,
+      "ema20": 78.59,
+      "ema50": 79.71,
+      "ema200": 89.45,
+      "rsi14": 38.6,
+      "atr_ratio": 1.03,
+      "range20_pct": 11.2,
+      "rvol5": 1.18,
+      "rvol1": 2.05,
+      "up_dn_vol": 0.95,
+      "dist_60h_pct": -14.66,
+      "dist_60l_pct": 5.07,
+      "dist_52h_pct": -44.0,
+      "dist_52l_pct": 5.1,
+      "h60_prior": 89.93,
+      "l60_prior": 73.05,
+      "wk52_h": 137.17,
+      "wk52_l": 73.05,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 76.75,
+        "sl": 74.22,
+        "tp1": 80.54,
+        "tp2": 137.17,
+        "rr": 23.88
+      },
+      "short_plan": {
+        "entry": 76.75,
+        "sl": 82.89,
+        "tp1": 67.54,
+        "tp2": 61.4,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "RVOL 2.05x",
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RVOL 2.05x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -6.0%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "JINDALSTEL",
+      "sector": "Metals",
+      "price": 1094.0,
+      "chg1d": -0.37,
+      "ret20": -1.0,
+      "ret60": -5.51,
+      "rs20": -1.69,
+      "rs60": -14.38,
+      "ema20": 1109.24,
+      "ema50": 1110.17,
+      "ema200": 1111.18,
+      "rsi14": 44.5,
+      "atr_ratio": 0.92,
+      "range20_pct": 7.0,
+      "rvol5": 0.77,
+      "rvol1": 0.52,
+      "up_dn_vol": 0.72,
+      "dist_60h_pct": -6.93,
+      "dist_60l_pct": 9.31,
+      "dist_52h_pct": -16.2,
+      "dist_52l_pct": 11.7,
+      "h60_prior": 1187.4,
+      "l60_prior": 1000.8,
+      "wk52_h": 1306.2,
+      "wk52_l": 979.1,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": true
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 5,
+        "t2b": 7
+      },
+      "long_plan": {
+        "entry": 1094.0,
+        "sl": 1061.18,
+        "tp1": 1143.23,
+        "tp2": 1306.2,
+        "rr": 6.47
+      },
+      "short_plan": {
+        "entry": 1094.0,
+        "sl": 1157.0,
+        "tp1": 999.5,
+        "tp2": 936.5,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.72x",
+        "Lower High",
+        "EMA20<50"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "JIOFIN",
+      "sector": "NBFC",
+      "price": 204.5,
+      "chg1d": 1.35,
+      "ret20": -8.23,
+      "ret60": -9.99,
+      "rs20": -8.93,
+      "rs60": -18.86,
+      "ema20": 212.71,
+      "ema50": 217.85,
+      "ema200": 236.73,
+      "rsi14": 33.6,
+      "atr_ratio": 0.87,
+      "range20_pct": 14.8,
+      "rvol5": 1.53,
+      "rvol1": 1.37,
+      "up_dn_vol": 0.35,
+      "dist_60h_pct": -12.56,
+      "dist_60l_pct": 2.09,
+      "dist_52h_pct": -33.2,
+      "dist_52l_pct": 2.1,
+      "h60_prior": 234.0,
+      "l60_prior": 202.51,
+      "wk52_h": 306.0,
+      "wk52_l": 200.32,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 8,
+        "t2b": 7
+      },
+      "long_plan": {
+        "entry": 204.5,
+        "sl": 198.32,
+        "tp1": 213.77,
+        "tp2": 306.0,
+        "rr": 16.42
+      },
+      "short_plan": {
+        "entry": 204.5,
+        "sl": 220.86,
+        "tp1": 179.96,
+        "tp2": 163.6,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "RVOL 1.53x"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.35x",
+        "RVOL 1.53x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -8.9%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "JSWENERGY",
+      "sector": "Power",
+      "price": 484.75,
+      "chg1d": 0.47,
+      "ret20": -0.22,
+      "ret60": -4.95,
+      "rs20": -0.91,
+      "rs60": -13.82,
+      "ema20": 491.78,
+      "ema50": 497.48,
+      "ema200": 515.57,
+      "rsi14": 44.0,
+      "atr_ratio": 0.89,
+      "range20_pct": 10.7,
+      "rvol5": 0.37,
+      "rvol1": 0.28,
+      "up_dn_vol": 0.65,
+      "dist_60h_pct": -8.14,
+      "dist_60l_pct": 10.57,
+      "dist_52h_pct": -21.5,
+      "dist_52l_pct": 13.3,
+      "h60_prior": 527.7,
+      "l60_prior": 438.4,
+      "wk52_h": 617.35,
+      "wk52_l": 427.75,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 5,
+        "t2b": 5
+      },
+      "long_plan": {
+        "entry": 484.75,
+        "sl": 455.4,
+        "tp1": 528.78,
+        "tp2": 617.35,
+        "rr": 4.52
+      },
+      "short_plan": {
+        "entry": 484.75,
+        "sl": 509.1,
+        "tp1": 448.22,
+        "tp2": 423.87,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.65x",
+        "Lower High",
+        "EMA20<50"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "LICI",
+      "sector": "Insurance",
+      "price": 404.5,
+      "chg1d": -1.46,
+      "ret20": -0.94,
+      "ret60": -0.37,
+      "rs20": -1.64,
+      "rs60": -9.24,
+      "ema20": 408.56,
+      "ema50": 405.38,
+      "ema200": 410.61,
+      "rsi14": 46.8,
+      "atr_ratio": 0.89,
+      "range20_pct": 4.7,
+      "rvol5": 0.28,
+      "rvol1": 0.29,
+      "up_dn_vol": 1.6,
+      "dist_60h_pct": -3.67,
+      "dist_60l_pct": 7.27,
+      "dist_52h_pct": -10.9,
+      "dist_52l_pct": 12.1,
+      "h60_prior": 419.9,
+      "l60_prior": 377.1,
+      "wk52_h": 454.0,
+      "wk52_l": 360.75,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 4,
+        "b2t": 3,
+        "bo_dn": 3,
+        "t2b": 3
+      },
+      "long_plan": {
+        "entry": 404.5,
+        "sl": 391.84,
+        "tp1": 423.49,
+        "tp2": 454.0,
+        "rr": 3.91
+      },
+      "short_plan": {
+        "entry": 404.5,
+        "sl": 419.9,
+        "tp1": 381.4,
+        "tp2": 360.75,
+        "rr": 2.84
+      },
+      "tags_long": [
+        "Accum Vol 1.60x",
+        "Higher Low"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "LODHA",
+      "sector": "Realty",
+      "price": 1248.0,
+      "chg1d": -1.24,
+      "ret20": 3.83,
+      "ret60": 7.77,
+      "rs20": 3.13,
+      "rs60": -1.1,
+      "ema20": 1228.04,
+      "ema50": 1191.86,
+      "ema200": 1117.49,
+      "rsi14": 56.3,
+      "atr_ratio": 0.98,
+      "range20_pct": 15.8,
+      "rvol5": 0.76,
+      "rvol1": 0.52,
+      "up_dn_vol": 0.69,
+      "dist_60h_pct": -6.06,
+      "dist_60l_pct": 33.18,
+      "dist_52h_pct": -7.2,
+      "dist_52l_pct": 91.8,
+      "h60_prior": 1328.5,
+      "l60_prior": 937.1,
+      "wk52_h": 1344.95,
+      "wk52_l": 650.8,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 3,
+        "b2t": 3,
+        "bo_dn": 2,
+        "t2b": 2
+      },
+      "long_plan": {
+        "entry": 1248.0,
+        "sl": 1148.16,
+        "tp1": 1397.76,
+        "tp2": 1497.6,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 1248.0,
+        "sl": 1341.79,
+        "tp1": 1107.32,
+        "tp2": 650.8,
+        "rr": 6.37
+      },
+      "tags_long": [
+        "Higher Low",
+        "EMA20>50",
+        "RS20 +3.1%"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.69x"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "MAZDOCK",
+      "sector": "Defence",
+      "price": 1896.1,
+      "chg1d": -1.06,
+      "ret20": 5.4,
+      "ret60": -13.89,
+      "rs20": 4.7,
+      "rs60": -22.76,
+      "ema20": 1896.71,
+      "ema50": 1945.41,
+      "ema200": 2229.12,
+      "rsi14": 49.2,
+      "atr_ratio": 0.9,
+      "range20_pct": 12.6,
+      "rvol5": 0.96,
+      "rvol1": 0.46,
+      "up_dn_vol": 1.05,
+      "dist_60h_pct": -14.47,
+      "dist_60l_pct": 12.36,
+      "dist_52h_pct": -32.5,
+      "dist_52l_pct": 12.4,
+      "h60_prior": 2280.0,
+      "l60_prior": 1687.5,
+      "wk52_h": 2810.0,
+      "wk52_l": 1687.5,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 4,
+        "b2t": 4,
+        "bo_dn": 2,
+        "t2b": 2
+      },
+      "long_plan": {
+        "entry": 1896.1,
+        "sl": 1773.19,
+        "tp1": 2080.47,
+        "tp2": 2810.0,
+        "rr": 7.44
+      },
+      "short_plan": {
+        "entry": 1896.1,
+        "sl": 2017.4,
+        "tp1": 1714.15,
+        "tp2": 1592.85,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low",
+        "RS20 +4.7%"
+      ],
+      "tags_short": [
+        "Lower High",
+        "EMA20<50"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "MOTHERSON",
+      "sector": "Auto",
+      "price": 165.6,
+      "chg1d": 0.84,
+      "ret20": -0.4,
+      "ret60": 1.91,
+      "rs20": -1.09,
+      "rs60": -6.96,
+      "ema20": 166.13,
+      "ema50": 164.1,
+      "ema200": 150.0,
+      "rsi14": 49.9,
+      "atr_ratio": 0.98,
+      "range20_pct": 8.7,
+      "rvol5": 0.66,
+      "rvol1": 0.52,
+      "up_dn_vol": 0.26,
+      "dist_60h_pct": -5.36,
+      "dist_60l_pct": 12.45,
+      "dist_52h_pct": -5.4,
+      "dist_52l_pct": 61.1,
+      "h60_prior": 174.98,
+      "l60_prior": 147.27,
+      "wk52_h": 174.98,
+      "wk52_l": 102.82,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 165.6,
+        "sl": 160.63,
+        "tp1": 173.05,
+        "tp2": 178.02,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 165.6,
+        "sl": 176.73,
+        "tp1": 148.91,
+        "tp2": 102.82,
+        "rr": 5.64
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.26x"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "NAUKRI",
+      "sector": "Internet",
+      "price": 1205.1,
+      "chg1d": -1.24,
+      "ret20": -1.22,
+      "ret60": -1.54,
+      "rs20": -1.92,
+      "rs60": -10.41,
+      "ema20": 1234.82,
+      "ema50": 1225.96,
+      "ema200": 1204.5,
+      "rsi14": 44.6,
+      "atr_ratio": 0.96,
+      "range20_pct": 11.8,
+      "rvol5": 0.74,
+      "rvol1": 0.96,
+      "up_dn_vol": 0.93,
+      "dist_60h_pct": -7.75,
+      "dist_60l_pct": 5.86,
+      "dist_52h_pct": -13.4,
+      "dist_52l_pct": 32.7,
+      "h60_prior": 1322.7,
+      "l60_prior": 1138.4,
+      "wk52_h": 1391.0,
+      "wk52_l": 908.3,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 3,
+        "t2b": 3
+      },
+      "long_plan": {
+        "entry": 1205.1,
+        "sl": 1128.6,
+        "tp1": 1319.85,
+        "tp2": 1396.35,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 1205.1,
+        "sl": 1301.51,
+        "tp1": 1060.49,
+        "tp2": 908.3,
+        "rr": 3.08
+      },
+      "tags_long": [],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "PFC",
+      "sector": "NBFC",
+      "price": 304.95,
+      "chg1d": 0.81,
+      "ret20": -8.64,
+      "ret60": -10.14,
+      "rs20": -9.34,
+      "rs60": -19.0,
+      "ema20": 316.8,
+      "ema50": 326.29,
+      "ema200": 364.13,
+      "rsi14": 35.5,
+      "atr_ratio": 0.89,
+      "range20_pct": 13.5,
+      "rvol5": 1.29,
+      "rvol1": 1.86,
+      "up_dn_vol": 0.35,
+      "dist_60h_pct": -12.75,
+      "dist_60l_pct": 1.99,
+      "dist_52h_pct": -37.3,
+      "dist_52l_pct": 2.0,
+      "h60_prior": 349.95,
+      "l60_prior": 310.3,
+      "wk52_h": 486.5,
+      "wk52_l": 299.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 8,
+        "t2b": 7
+      },
+      "long_plan": {
+        "entry": 304.95,
+        "sl": 295.8,
+        "tp1": 318.67,
+        "tp2": 486.5,
+        "rr": 19.84
+      },
+      "short_plan": {
+        "entry": 304.95,
+        "sl": 329.35,
+        "tp1": 268.36,
+        "tp2": 243.96,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "RVOL 1.86x"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.35x",
+        "RVOL 1.86x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -9.3%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "PIDILITIND",
+      "sector": "Chemicals",
+      "price": 1602.9,
+      "chg1d": 1.42,
+      "ret20": -0.87,
+      "ret60": 5.32,
+      "rs20": -1.56,
+      "rs60": -3.55,
+      "ema20": 1593.61,
+      "ema50": 1572.27,
+      "ema200": 1539.89,
+      "rsi14": 53.5,
+      "atr_ratio": 0.97,
+      "range20_pct": 7.8,
+      "rvol5": 0.52,
+      "rvol1": 0.27,
+      "up_dn_vol": 1.13,
+      "dist_60h_pct": -3.03,
+      "dist_60l_pct": 19.41,
+      "dist_52h_pct": -6.1,
+      "dist_52l_pct": 27.3,
+      "h60_prior": 1653.0,
+      "l60_prior": 1342.3,
+      "wk52_h": 1707.5,
+      "wk52_l": 1259.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": true,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 4,
+        "b2t": 3,
+        "bo_dn": 2,
+        "t2b": 2
+      },
+      "long_plan": {
+        "entry": 1602.9,
+        "sl": 1533.0,
+        "tp1": 1707.75,
+        "tp2": 1777.65,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 1602.9,
+        "sl": 1669.53,
+        "tp1": 1502.96,
+        "tp2": 1259.0,
+        "rr": 5.16
+      },
+      "tags_long": [
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "PNB",
+      "sector": "Banks",
+      "price": 142.62,
+      "chg1d": 0.63,
+      "ret20": -4.03,
+      "ret60": 21.77,
+      "rs20": -4.73,
+      "rs60": 12.9,
+      "ema20": 145.07,
+      "ema50": 138.54,
+      "ema200": 123.66,
+      "rsi14": 48.0,
+      "atr_ratio": 1.22,
+      "range20_pct": 12.4,
+      "rvol5": 0.57,
+      "rvol1": 0.36,
+      "up_dn_vol": 1.06,
+      "dist_60h_pct": -8.86,
+      "dist_60l_pct": 30.4,
+      "dist_52h_pct": -8.9,
+      "dist_52l_pct": 44.8,
+      "h60_prior": 156.49,
+      "l60_prior": 109.37,
+      "wk52_h": 156.49,
+      "wk52_l": 98.5,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 3,
+        "t2b": 3
+      },
+      "long_plan": {
+        "entry": 142.62,
+        "sl": 136.47,
+        "tp1": 151.85,
+        "tp2": 158.0,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 142.62,
+        "sl": 154.03,
+        "tp1": 125.51,
+        "tp2": 98.5,
+        "rr": 3.87
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RS20 -4.7%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "RECLTD",
+      "sector": "NBFC",
+      "price": 282.4,
+      "chg1d": 1.45,
+      "ret20": -5.55,
+      "ret60": -8.39,
+      "rs20": -6.25,
+      "rs60": -17.25,
+      "ema20": 288.05,
+      "ema50": 295.58,
+      "ema200": 323.65,
+      "rsi14": 41.4,
+      "atr_ratio": 0.91,
+      "range20_pct": 11.2,
+      "rvol5": 0.95,
+      "rvol1": 1.38,
+      "up_dn_vol": 0.28,
+      "dist_60h_pct": -10.82,
+      "dist_60l_pct": 2.93,
+      "dist_52h_pct": -27.2,
+      "dist_52l_pct": 2.9,
+      "h60_prior": 316.65,
+      "l60_prior": 281.9,
+      "wk52_h": 387.8,
+      "wk52_l": 274.35,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 8,
+        "t2b": 7
+      },
+      "long_plan": {
+        "entry": 282.4,
+        "sl": 271.61,
+        "tp1": 298.59,
+        "tp2": 387.8,
+        "rr": 9.77
+      },
+      "short_plan": {
+        "entry": 282.4,
+        "sl": 304.99,
+        "tp1": 248.51,
+        "tp2": 225.92,
+        "rr": 2.5
+      },
+      "tags_long": [],
+      "tags_short": [
+        "Distrib Vol 0.28x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -6.2%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "SHREECEM",
+      "sector": "Cement",
+      "price": 22280.0,
+      "chg1d": 0.47,
+      "ret20": -11.74,
+      "ret60": -0.31,
+      "rs20": -12.44,
+      "rs60": -9.18,
+      "ema20": 23630.97,
+      "ema50": 23865.35,
+      "ema200": 24655.12,
+      "rsi14": 29.8,
+      "atr_ratio": 0.99,
+      "range20_pct": 18.7,
+      "rvol5": 1.41,
+      "rvol1": 1.01,
+      "up_dn_vol": 0.53,
+      "dist_60h_pct": -14.96,
+      "dist_60l_pct": 4.33,
+      "dist_52h_pct": -20.7,
+      "dist_52l_pct": 4.3,
+      "h60_prior": 26200.0,
+      "l60_prior": 21355.0,
+      "wk52_h": 28090.0,
+      "wk52_l": 21355.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 1,
+        "b2t": 1,
+        "bo_dn": 6,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 22280.0,
+        "sl": 21611.6,
+        "tp1": 23282.6,
+        "tp2": 28090.0,
+        "rr": 8.69
+      },
+      "short_plan": {
+        "entry": 22280.0,
+        "sl": 24062.4,
+        "tp1": 19606.4,
+        "tp2": 17824.0,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "RVOL 1.41x",
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.53x",
+        "RVOL 1.41x",
+        "EMA20<50",
+        "RS20 -12.4%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "SIEMENS",
+      "sector": "Capital",
+      "price": 3777.4,
+      "chg1d": 1.89,
+      "ret20": 5.48,
+      "ret60": -1.68,
+      "rs20": 4.79,
+      "rs60": -10.54,
+      "ema20": 3705.2,
+      "ema50": 3673.22,
+      "ema200": 3605.06,
+      "rsi14": 57.2,
+      "atr_ratio": 0.99,
+      "range20_pct": 15.6,
+      "rvol5": 3.74,
+      "rvol1": 1.19,
+      "up_dn_vol": 3.26,
+      "dist_60h_pct": -7.06,
+      "dist_60l_pct": 18.76,
+      "dist_52h_pct": -9.0,
+      "dist_52l_pct": 33.7,
+      "h60_prior": 3954.3,
+      "l60_prior": 3180.6,
+      "wk52_h": 4149.4,
+      "wk52_l": 2826.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 6,
+        "b2t": 6,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 3777.4,
+        "sl": 3515.0,
+        "tp1": 4171.0,
+        "tp2": 4433.4,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 3777.4,
+        "sl": 4079.59,
+        "tp1": 3324.11,
+        "tp2": 2826.0,
+        "rr": 3.15
+      },
+      "tags_long": [
+        "Accum Vol 3.26x",
+        "RVOL 3.74x",
+        "Higher Low",
+        "EMA20>50",
+        "RS20 +4.8%"
+      ],
+      "tags_short": [
+        "RVOL 3.74x"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "TATAPOWER",
+      "sector": "Power",
+      "price": 318.9,
+      "chg1d": -1.15,
+      "ret20": -1.27,
+      "ret60": -12.26,
+      "rs20": -1.97,
+      "rs60": -21.13,
+      "ema20": 327.27,
+      "ema50": 337.18,
+      "ema200": 364.86,
+      "rsi14": 36.1,
+      "atr_ratio": 0.77,
+      "range20_pct": 4.3,
+      "rvol5": 0.57,
+      "rvol1": 0.46,
+      "up_dn_vol": 0.7,
+      "dist_60h_pct": -13.86,
+      "dist_60l_pct": -0.06,
+      "dist_52h_pct": -31.4,
+      "dist_52l_pct": 0.7,
+      "h60_prior": 374.8,
+      "l60_prior": 319.1,
+      "wk52_h": 464.9,
+      "wk52_l": 316.7,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": true,
+        "bo_dn_days": 1,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 8,
+        "t2b": 6
+      },
+      "long_plan": {
+        "entry": 318.9,
+        "sl": 309.33,
+        "tp1": 333.25,
+        "tp2": 464.9,
+        "rr": 15.26
+      },
+      "short_plan": {
+        "entry": 318.9,
+        "sl": 342.24,
+        "tp1": 283.89,
+        "tp2": 260.56,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "ATR Coil 0.77"
+      ],
+      "tags_short": [
+        "ATR Coil 0.77",
+        "Distrib Vol 0.70x",
+        "Lower High",
+        "EMA20<50"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "TORNTPHARM",
+      "sector": "Pharma",
+      "price": 5142.5,
+      "chg1d": 0.73,
+      "ret20": 5.05,
+      "ret60": 4.34,
+      "rs20": 4.35,
+      "rs60": -4.53,
+      "ema20": 5047.73,
+      "ema50": 4923.83,
+      "ema200": 4644.76,
+      "rsi14": 59.1,
+      "atr_ratio": 1.07,
+      "range20_pct": 11.7,
+      "rvol5": 0.53,
+      "rvol1": 0.51,
+      "up_dn_vol": 0.83,
+      "dist_60h_pct": -3.33,
+      "dist_60l_pct": 15.13,
+      "dist_52h_pct": -3.3,
+      "dist_52l_pct": 39.2,
+      "h60_prior": 5176.6,
+      "l60_prior": 4466.8,
+      "wk52_h": 5319.5,
+      "wk52_l": 3695.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 3,
+        "b2t": 3,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 5142.5,
+        "sl": 4763.7,
+        "tp1": 5710.7,
+        "tp2": 6089.5,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 5142.5,
+        "sl": 5372.69,
+        "tp1": 4797.21,
+        "tp2": 3695.0,
+        "rr": 6.29
+      },
+      "tags_long": [
+        "Higher Low",
+        "EMA20>50",
+        "RS20 +4.3%"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "TVSMOTOR",
+      "sector": "Auto",
+      "price": 4282.5,
+      "chg1d": 0.65,
+      "ret20": -7.1,
+      "ret60": 4.68,
+      "rs20": -7.8,
+      "rs60": -4.19,
+      "ema20": 4366.12,
+      "ema50": 4328.11,
+      "ema200": 4032.67,
+      "rsi14": 44.5,
+      "atr_ratio": 1.0,
+      "range20_pct": 10.3,
+      "rvol5": 0.75,
+      "rvol1": 0.44,
+      "up_dn_vol": 0.98,
+      "dist_60h_pct": -7.63,
+      "dist_60l_pct": 14.45,
+      "dist_52h_pct": -7.6,
+      "dist_52l_pct": 32.7,
+      "h60_prior": 4636.1,
+      "l60_prior": 3741.9,
+      "wk52_h": 4636.1,
+      "wk52_l": 3228.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 0,
+        "b2t": 0,
+        "bo_dn": 3,
+        "t2b": 3
+      },
+      "long_plan": {
+        "entry": 4282.5,
+        "sl": 4154.02,
+        "tp1": 4475.21,
+        "tp2": 4603.69,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 4282.5,
+        "sl": 4625.1,
+        "tp1": 3768.6,
+        "tp2": 3228.0,
+        "rr": 3.08
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RS20 -7.8%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "UNITDSPR",
+      "sector": "FMCG",
+      "price": 1390.7,
+      "chg1d": -0.52,
+      "ret20": -8.16,
+      "ret60": -2.29,
+      "rs20": -8.86,
+      "rs60": -11.16,
+      "ema20": 1426.73,
+      "ema50": 1420.8,
+      "ema200": 1397.12,
+      "rsi14": 40.8,
+      "atr_ratio": 1.0,
+      "range20_pct": 9.9,
+      "rvol5": 0.69,
+      "rvol1": 0.36,
+      "up_dn_vol": 0.68,
+      "dist_60h_pct": -8.51,
+      "dist_60l_pct": 14.23,
+      "dist_52h_pct": -11.0,
+      "dist_52l_pct": 14.9,
+      "h60_prior": 1520.1,
+      "l60_prior": 1217.5,
+      "wk52_h": 1563.4,
+      "wk52_l": 1210.8,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 0,
+        "b2t": 0,
+        "bo_dn": 5,
+        "t2b": 5
+      },
+      "long_plan": {
+        "entry": 1390.7,
+        "sl": 1348.98,
+        "tp1": 1453.28,
+        "tp2": 1563.4,
+        "rr": 4.14
+      },
+      "short_plan": {
+        "entry": 1390.7,
+        "sl": 1501.96,
+        "tp1": 1223.82,
+        "tp2": 1112.56,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Higher Low"
+      ],
+      "tags_short": [
+        "Distrib Vol 0.68x",
+        "RS20 -8.9%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "VBL",
+      "sector": "FMCG",
+      "price": 423.5,
+      "chg1d": -0.88,
+      "ret20": -3.11,
+      "ret60": -1.8,
+      "rs20": -3.81,
+      "rs60": -10.66,
+      "ema20": 427.1,
+      "ema50": 427.56,
+      "ema200": 445.16,
+      "rsi14": 47.9,
+      "atr_ratio": 0.99,
+      "range20_pct": 9.5,
+      "rvol5": 1.36,
+      "rvol1": 0.81,
+      "up_dn_vol": 1.72,
+      "dist_60h_pct": -5.34,
+      "dist_60l_pct": 9.77,
+      "dist_52h_pct": -23.8,
+      "dist_52l_pct": 11.2,
+      "h60_prior": 447.4,
+      "l60_prior": 385.8,
+      "wk52_h": 555.8,
+      "wk52_l": 381.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 3,
+        "b2t": 3,
+        "bo_dn": 4,
+        "t2b": 4
+      },
+      "long_plan": {
+        "entry": 423.5,
+        "sl": 404.32,
+        "tp1": 452.28,
+        "tp2": 555.8,
+        "rr": 6.9
+      },
+      "short_plan": {
+        "entry": 423.5,
+        "sl": 447.4,
+        "tp1": 387.65,
+        "tp2": 363.75,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "Accum Vol 1.72x",
+        "RVOL 1.36x",
+        "Higher Low"
+      ],
+      "tags_short": [
+        "RVOL 1.36x",
+        "EMA20<50",
+        "RS20 -3.8%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "VEDL",
+      "sector": "Metals",
+      "price": 222.8,
+      "chg1d": -0.15,
+      "ret20": -4.3,
+      "ret60": -16.71,
+      "rs20": -4.99,
+      "rs60": -25.58,
+      "ema20": 233.75,
+      "ema50": 243.14,
+      "ema200": 329.6,
+      "rsi14": 33.9,
+      "atr_ratio": 0.73,
+      "range20_pct": 12.6,
+      "rvol5": 0.83,
+      "rvol1": 0.71,
+      "up_dn_vol": 0.37,
+      "dist_60h_pct": -16.77,
+      "dist_60l_pct": 0.76,
+      "dist_52h_pct": -72.0,
+      "dist_52l_pct": 0.8,
+      "h60_prior": 271.35,
+      "l60_prior": 221.6,
+      "wk52_h": 795.0,
+      "wk52_l": 221.12,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": true,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 8,
+        "t2b": 7
+      },
+      "long_plan": {
+        "entry": 222.8,
+        "sl": 216.12,
+        "tp1": 232.83,
+        "tp2": 795.0,
+        "rr": 85.61
+      },
+      "short_plan": {
+        "entry": 222.8,
+        "sl": 240.62,
+        "tp1": 196.06,
+        "tp2": 178.24,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "ATR Coil 0.73"
+      ],
+      "tags_short": [
+        "ATR Coil 0.73",
+        "Distrib Vol 0.37x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -5.0%"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "ZYDUSLIFE",
+      "sector": "Pharma",
+      "price": 1331.5,
+      "chg1d": -0.17,
+      "ret20": 7.73,
+      "ret60": 12.81,
+      "rs20": 7.03,
+      "rs60": 3.94,
+      "ema20": 1265.26,
+      "ema50": 1220.39,
+      "ema200": 1120.54,
+      "rsi14": 71.0,
+      "atr_ratio": 1.06,
+      "range20_pct": 17.8,
+      "rvol5": 1.49,
+      "rvol1": 0.41,
+      "up_dn_vol": 1.56,
+      "dist_60h_pct": -1.89,
+      "dist_60l_pct": 21.76,
+      "dist_52h_pct": -1.9,
+      "dist_52l_pct": 59.4,
+      "h60_prior": 1274.3,
+      "l60_prior": 1093.5,
+      "wk52_h": 1357.1,
+      "wk52_l": 835.5,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 6,
+        "b2t": 6,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 1331.5,
+        "sl": 1224.98,
+        "tp1": 1491.28,
+        "tp2": 1597.8,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 1331.5,
+        "sl": 1371.44,
+        "tp1": 1271.58,
+        "tp2": 835.5,
+        "rr": 12.42
+      },
+      "tags_long": [
+        "Accum Vol 1.56x",
+        "RVOL 1.49x",
+        "Higher Low",
+        "EMA20>50",
+        "RS20 +7.0%"
+      ],
+      "tags_short": [
+        "RVOL 1.49x"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "MAXHEALTH",
+      "sector": "Healthcare",
+      "price": 1109.0,
+      "chg1d": -1.86,
+      "ret20": 3.04,
+      "ret60": 6.02,
+      "rs20": 2.34,
+      "rs60": -2.84,
+      "ema20": 1086.94,
+      "ema50": 1035.51,
+      "ema200": 1029.44,
+      "rsi14": 60.1,
+      "atr_ratio": 1.03,
+      "range20_pct": 11.6,
+      "rvol5": 0.74,
+      "rvol1": 1.15,
+      "up_dn_vol": 1.53,
+      "dist_60h_pct": -2.97,
+      "dist_60l_pct": 39.15,
+      "dist_52h_pct": -5.0,
+      "dist_52l_pct": 39.1,
+      "h60_prior": 1115.4,
+      "l60_prior": 797.0,
+      "wk52_h": 1167.9,
+      "wk52_l": 797.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 4,
+        "b2t": 4,
+        "bo_dn": 0,
+        "t2b": 0
+      },
+      "long_plan": {
+        "entry": 1109.0,
+        "sl": 1020.28,
+        "tp1": 1242.08,
+        "tp2": 1330.8,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 1109.0,
+        "sl": 1154.33,
+        "tp1": 1041.01,
+        "tp2": 797.0,
+        "rr": 6.88
+      },
+      "tags_long": [
+        "Accum Vol 1.53x",
+        "Higher Low",
+        "EMA20>50"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "PERSISTENT",
+      "sector": "IT",
+      "price": 6230.0,
+      "chg1d": -1.5,
+      "ret20": 1.8,
+      "ret60": 18.06,
+      "rs20": 1.1,
+      "rs60": 9.19,
+      "ema20": 6271.22,
+      "ema50": 6087.38,
+      "ema200": 5683.57,
+      "rsi14": 50.0,
+      "atr_ratio": 1.01,
+      "range20_pct": 6.6,
+      "rvol5": 0.57,
+      "rvol1": 0.36,
+      "up_dn_vol": 1.41,
+      "dist_60h_pct": -4.23,
+      "dist_60l_pct": 20.69,
+      "dist_52h_pct": -5.6,
+      "dist_52l_pct": 46.8,
+      "h60_prior": 6505.0,
+      "l60_prior": 5162.0,
+      "wk52_h": 6599.0,
+      "wk52_l": 4244.5,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 4,
+        "b2t": 4,
+        "bo_dn": 1,
+        "t2b": 1
+      },
+      "long_plan": {
+        "entry": 6230.0,
+        "sl": 5996.07,
+        "tp1": 6580.9,
+        "tp2": 6814.84,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 6230.0,
+        "sl": 6570.05,
+        "tp1": 5719.92,
+        "tp2": 4244.5,
+        "rr": 5.84
+      },
+      "tags_long": [
+        "Accum Vol 1.41x",
+        "Higher Low"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "COFORGE",
+      "sector": "IT",
+      "price": 2288.0,
+      "chg1d": -0.94,
+      "ret20": 11.07,
+      "ret60": 28.11,
+      "rs20": 10.37,
+      "rs60": 19.25,
+      "ema20": 2222.37,
+      "ema50": 2103.12,
+      "ema200": 1815.51,
+      "rsi14": 62.9,
+      "atr_ratio": 1.04,
+      "range20_pct": 20.3,
+      "rvol5": 0.36,
+      "rvol1": 0.57,
+      "up_dn_vol": 1.71,
+      "dist_60h_pct": -2.22,
+      "dist_60l_pct": 32.87,
+      "dist_52h_pct": -2.8,
+      "dist_52l_pct": 127.0,
+      "h60_prior": 2302.6,
+      "l60_prior": 1722.0,
+      "wk52_h": 2353.0,
+      "wk52_l": 1008.1,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 5,
+        "b2t": 5,
+        "bo_dn": 0,
+        "t2b": 0
+      },
+      "long_plan": {
+        "entry": 2288.0,
+        "sl": 2104.96,
+        "tp1": 2562.56,
+        "tp2": 2745.6,
+        "rr": 2.5
+      },
+      "short_plan": {
+        "entry": 2288.0,
+        "sl": 2376.53,
+        "tp1": 2155.2,
+        "tp2": 1008.1,
+        "rr": 14.46
+      },
+      "tags_long": [
+        "Accum Vol 1.71x",
+        "Higher Low",
+        "EMA20>50",
+        "RS20 +10.4%"
+      ],
+      "tags_short": [],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "CUMMINSIND",
+      "sector": "Capital",
+      "price": 4299.0,
+      "chg1d": 0.96,
+      "ret20": 5.7,
+      "ret60": -13.55,
+      "rs20": 5.01,
+      "rs60": -22.42,
+      "ema20": 4277.42,
+      "ema50": 4399.38,
+      "ema200": 4744.33,
+      "rsi14": 50.5,
+      "atr_ratio": 0.84,
+      "range20_pct": 9.6,
+      "rvol5": 0.56,
+      "rvol1": 0.39,
+      "up_dn_vol": 1.32,
+      "dist_60h_pct": -13.87,
+      "dist_60l_pct": 10.17,
+      "dist_52h_pct": -29.5,
+      "dist_52l_pct": 10.7,
+      "h60_prior": 5135.0,
+      "l60_prior": 3902.1,
+      "wk52_h": 6100.0,
+      "wk52_l": 3883.1,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": false,
+        "bo_dn_days": null,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 6,
+        "b2t": 6,
+        "bo_dn": 3,
+        "t2b": 3
+      },
+      "long_plan": {
+        "entry": 4299.0,
+        "sl": 3955.08,
+        "tp1": 4814.88,
+        "tp2": 6100.0,
+        "rr": 5.24
+      },
+      "short_plan": {
+        "entry": 4299.0,
+        "sl": 4465.37,
+        "tp1": 4049.44,
+        "tp2": 3883.07,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "ATR Coil 0.84",
+        "Accum Vol 1.32x",
+        "Higher Low",
+        "RS20 +5.0%"
+      ],
+      "tags_short": [
+        "ATR Coil 0.84",
+        "Lower High"
+      ],
+      "last_date": "23-Dec-2026"
+    },
+    {
+      "symbol": "POLYCAB",
+      "sector": "Capital",
+      "price": 7145.0,
+      "chg1d": -1.59,
+      "ret20": -3.17,
+      "ret60": -14.6,
+      "rs20": -3.87,
+      "rs60": -23.47,
+      "ema20": 7430.62,
+      "ema50": 7683.66,
+      "ema200": 8152.56,
+      "rsi14": 34.7,
+      "atr_ratio": 0.81,
+      "range20_pct": 6.6,
+      "rvol5": 0.59,
+      "rvol1": 0.68,
+      "up_dn_vol": 0.31,
+      "dist_60h_pct": -15.63,
+      "dist_60l_pct": -0.63,
+      "dist_52h_pct": -29.4,
+      "dist_52l_pct": 7.2,
+      "h60_prior": 8469.0,
+      "l60_prior": 7238.0,
+      "wk52_h": 10126.0,
+      "wk52_l": 6663.0,
+      "flags": {
+        "fresh_bo_up": false,
+        "bo_up_days": null,
+        "near_bo_up": false,
+        "bottom_to_top": false,
+        "fresh_bo_dn": true,
+        "bo_dn_days": 1,
+        "near_bo_dn": false,
+        "top_to_bottom": false
+      },
+      "scores": {
+        "bo_up": 2,
+        "b2t": 2,
+        "bo_dn": 9,
+        "t2b": 7
+      },
+      "long_plan": {
+        "entry": 7145.0,
+        "sl": 6930.65,
+        "tp1": 7466.52,
+        "tp2": 10126.0,
+        "rr": 13.91
+      },
+      "short_plan": {
+        "entry": 7145.0,
+        "sl": 7716.6,
+        "tp1": 6287.6,
+        "tp2": 5716.0,
+        "rr": 2.5
+      },
+      "tags_long": [
+        "ATR Coil 0.81"
+      ],
+      "tags_short": [
+        "ATR Coil 0.81",
+        "Distrib Vol 0.31x",
+        "Lower High",
+        "EMA20<50",
+        "RS20 -3.9%"
+      ],
+      "last_date": "23-Dec-2026"
+    }
+  ]
+}

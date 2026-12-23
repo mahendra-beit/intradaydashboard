@@ -32,16 +32,25 @@ from flask import Flask, Response, jsonify, redirect, request
 import fyers_provider as fp
 import nse_ms_scanner as scanner
 import positional_scanner as pos_scanner
+import nifty100_breakout_scanner as n100_scanner
+import pattern_scanner as pat_scanner
+import htf_bo_scanner as wm_scanner
 
 IST = ZoneInfo("Asia/Kolkata")
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "dashboard_data.json"
 HTML_PATH = BASE_DIR / "nse_ms_dashboard.html"
 POS_PATH = BASE_DIR / "positional_data.json"
+N100_PATH = BASE_DIR / "nifty100_breakout_data.json"
+PAT_PATH = BASE_DIR / "pattern_data.json"
+WM_PATH = BASE_DIR / "htf_bo_data.json"
 
 app = Flask(__name__)
 _refresh_lock = threading.Lock()
 _pos_lock = threading.Lock()
+_n100_lock = threading.Lock()
+_pat_lock = threading.Lock()
+_wm_lock = threading.Lock()
 _last_error: str | None = None
 
 
@@ -159,9 +168,27 @@ def _inject_live_and_tabs(page_html: str) -> str:
       <button id="tabPos" onclick="switchTab('pos')" style="
         background:#121931;color:#8ea0c0;border:1px solid #263259;border-radius:10px;
         padding:8px 16px;font-size:0.88rem;font-weight:700;cursor:pointer;">📊 Positional Swing (1H / 1D)</button>
+      <button id="tabN100" onclick="switchTab('n100')" style="
+        background:#121931;color:#8ea0c0;border:1px solid #263259;border-radius:10px;
+        padding:8px 16px;font-size:0.88rem;font-weight:700;cursor:pointer;">🗓 NIFTY 100 Monthly</button>
+      <button id="tabPat" onclick="switchTab('pat')" style="
+        background:#121931;color:#8ea0c0;border:1px solid #263259;border-radius:10px;
+        padding:8px 16px;font-size:0.88rem;font-weight:700;cursor:pointer;">🕯 Patterns (1D / 1H)</button>
+      <button id="tabWm" onclick="switchTab('wm')" style="
+        background:#121931;color:#8ea0c0;border:1px solid #263259;border-radius:10px;
+        padding:8px 16px;font-size:0.88rem;font-weight:700;cursor:pointer;">🚀 W/M BO-BD</button>
       <button id="refreshPosBtn" onclick="triggerPosRefresh()" style="
         display:none;background:#d97706;color:#fff;border:none;border-radius:8px;padding:7px 13px;
         font-size:0.8rem;font-weight:700;cursor:pointer;margin-left:auto;">⟳ Scan 1H / 1D Swings</button>
+      <button id="refreshN100Btn" onclick="triggerN100Refresh()" style="
+        display:none;background:#7c3aed;color:#fff;border:none;border-radius:8px;padding:7px 13px;
+        font-size:0.8rem;font-weight:700;cursor:pointer;margin-left:auto;">⟳ Scan NIFTY 100</button>
+      <button id="refreshPatBtn" onclick="triggerPatRefresh()" style="
+        display:none;background:#0d9488;color:#fff;border:none;border-radius:8px;padding:7px 13px;
+        font-size:0.8rem;font-weight:700;cursor:pointer;margin-left:auto;">⟳ Scan Patterns</button>
+      <button id="refreshWmBtn" onclick="triggerWmRefresh()" style="
+        display:none;background:#db2777;color:#fff;border:none;border-radius:8px;padding:7px 13px;
+        font-size:0.8rem;font-weight:700;cursor:pointer;margin-left:auto;">⟳ Scan W/M BO-BD</button>
     </div>
     """
 
@@ -214,27 +241,147 @@ def _inject_live_and_tabs(page_html: str) -> str:
         </div>
       </section>
     </div>
+    <div id="n100View" style="display:none;">
+      <section id="n100Meta" class="idx-bar"></section>
+      <section class="dual-grid">
+        <div class="col-panel">
+          <div class="col-head buy"><h2>▲ Recent &amp; Near 60D Breakout (LONG Coil)</h2><span class="muted">ATR coil ≤ 3.8% below 60D High</span></div>
+          <div id="n100BoUp"><div class="muted">Loading NIFTY 100 scan...</div></div>
+        </div>
+        <div class="col-panel">
+          <div class="col-head sell"><h2>▼ Recent &amp; Near 60D Breakdown (SHORT)</h2><span class="muted">Fresh break or distribution near 60D Low</span></div>
+          <div id="n100BoDn"><div class="muted">Loading NIFTY 100 scan...</div></div>
+        </div>
+      </section>
+      <section class="dual-grid">
+        <div class="col-panel">
+          <div class="col-head buy"><h2>▲ Bottom → Top Reversal (Accumulation)</h2><span class="muted">Higher Low + EMA20 reclaim</span></div>
+          <div id="n100B2T"></div>
+        </div>
+        <div class="col-panel">
+          <div class="col-head sell"><h2>▼ Top → Bottom Reversal (Distribution)</h2><span class="muted">Lower High + lost EMA20</span></div>
+          <div id="n100T2B"></div>
+        </div>
+      </section>
+      <section class="table-panel">
+        <div class="table-controls">
+          <h3 id="n100TblTitle">Full NIFTY 100 Monthly Scanner</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="n100Search" type="text" placeholder="Search stock or sector..." oninput="renderN100Table()" />
+            <select id="n100Filter" onchange="renderN100Table()">
+              <option value="ALL">All Setups</option>
+              <option value="near_bo_up">Near Breakout Up</option>
+              <option value="fresh_bo_up">Recent Breakout Up</option>
+              <option value="bottom_to_top">Bottom → Top</option>
+              <option value="top_to_bottom">Top → Bottom</option>
+              <option value="fresh_bo_dn">Recent Breakdown</option>
+              <option value="near_bo_dn">Near Breakdown</option>
+            </select>
+            <select id="n100Sort" onchange="renderN100Table()">
+              <option value="bo_up">Sort: BO Long Score</option>
+              <option value="bo_dn">Sort: BD Short Score</option>
+              <option value="accum">Sort: Accum Vol High</option>
+              <option value="distrib">Sort: Distrib Vol Low</option>
+              <option value="rs20">Sort: RS20 High</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>Symbol</th><th>Sector</th><th>Signal</th><th>LTP</th><th>1D %</th><th>20D %</th><th>RS20</th>
+              <th>vs 60H</th><th>vs 60L</th><th>ATR Coil</th><th>Up/Dn Vol</th><th>BO↑</th><th>BD↓</th><th>Date</th>
+            </tr></thead>
+            <tbody id="n100Body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+    <div id="patView" style="display:none;">
+      <section id="patMeta" class="idx-bar"></section>
+      <section class="dual-grid">
+        <div class="col-panel">
+          <div class="col-head buy"><h2>▲ Top 10 High-Probability UP (1D / 1H)</h2><span class="muted">DB Bottom · Flag-Pole · Morning Star · Hammer</span></div>
+          <div id="patHpUp"><div class="muted">Loading pattern scan...</div></div>
+        </div>
+        <div class="col-panel">
+          <div class="col-head sell"><h2>▼ Top 10 High-Probability DOWN (1D / 1H)</h2><span class="muted">DB Top · Flag-Pole · Evening Star · Hammer</span></div>
+          <div id="patHpDn"><div class="muted">Loading pattern scan...</div></div>
+        </div>
+      </section>
+      <section class="dual-grid">
+        <div class="table-panel">
+          <h3 id="patOtherUpTitle" style="margin-bottom:10px;color:#22c55e;">▲ Other UP Possibilities</h3>
+          <div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Sc</th><th>LTP</th><th>Patterns</th><th>Reason</th><th>SL</th><th>TP2</th></tr></thead><tbody id="patOtherUpBody"></tbody></table></div>
+        </div>
+        <div class="table-panel">
+          <h3 id="patOtherDnTitle" style="margin-bottom:10px;color:#ef4444;">▼ Other DOWN Possibilities</h3>
+          <div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Sc</th><th>LTP</th><th>Patterns</th><th>Reason</th><th>SL</th><th>TP2</th></tr></thead><tbody id="patOtherDnBody"></tbody></table></div>
+        </div>
+      </section>
+    </div>
+    <div id="wmView" style="display:none;">
+      <section id="wmMeta" class="idx-bar"></section>
+      <section class="dual-grid">
+        <div class="col-panel">
+          <div class="col-head buy"><h2>▲ Top 10 Weekly / Monthly BO (UP)</h2><span class="muted">ATH · 12M/6M · 52W/26W Breakouts &amp; Coils</span></div>
+          <div id="wmHpUp"><div class="muted">Loading W/M scan...</div></div>
+        </div>
+        <div class="col-panel">
+          <div class="col-head sell"><h2>▼ Top 10 Weekly / Monthly BD (DOWN)</h2><span class="muted">12M/6M · 52W/26W Breakdowns &amp; Coils</span></div>
+          <div id="wmHpDn"><div class="muted">Loading W/M scan...</div></div>
+        </div>
+      </section>
+      <section class="dual-grid">
+        <div class="table-panel">
+          <h3 id="wmOtherUpTitle" style="margin-bottom:10px;color:#22c55e;">▲ Other UP Possibilities</h3>
+          <div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Sc</th><th>LTP</th><th>Signals</th><th>Reason</th><th>SL</th><th>TP2</th></tr></thead><tbody id="wmOtherUpBody"></tbody></table></div>
+        </div>
+        <div class="table-panel">
+          <h3 id="wmOtherDnTitle" style="margin-bottom:10px;color:#ef4444;">▼ Other DOWN Possibilities</h3>
+          <div class="table-wrap"><table><thead><tr><th>Symbol</th><th>Sc</th><th>LTP</th><th>Signals</th><th>Reason</th><th>SL</th><th>TP2</th></tr></thead><tbody id="wmOtherDnBody"></tbody></table></div>
+        </div>
+      </section>
+    </div>
     """
 
     script = """
     <script>
       let secLeft = 300;
       let posLoaded = false;
+      let n100Loaded = false;
+      let patLoaded = false;
+      let wmLoaded = false;
       let POS_ROWS = [];
+      let N100_ROWS = [];
       const btn = () => document.getElementById("refreshBtn");
       const msg = () => document.getElementById("liveMsg");
       const cd  = () => document.getElementById("countdown");
 
       function switchTab(mode) {
-        const isIntra = mode === "intra";
-        document.getElementById("intraView").style.display = isIntra ? "" : "none";
-        document.getElementById("posView").style.display = isIntra ? "none" : "";
-        document.getElementById("refreshPosBtn").style.display = isIntra ? "none" : "";
-        document.getElementById("tabIntra").style.background = isIntra ? "#0284c7" : "#121931";
-        document.getElementById("tabIntra").style.color = isIntra ? "#fff" : "#8ea0c0";
-        document.getElementById("tabPos").style.background = isIntra ? "#121931" : "#d97706";
-        document.getElementById("tabPos").style.color = isIntra ? "#8ea0c0" : "#fff";
-        if (!isIntra && !posLoaded) loadPositional();
+        document.getElementById("intraView").style.display = mode === "intra" ? "" : "none";
+        document.getElementById("posView").style.display = mode === "pos" ? "" : "none";
+        document.getElementById("n100View").style.display = mode === "n100" ? "" : "none";
+        document.getElementById("patView").style.display = mode === "pat" ? "" : "none";
+        document.getElementById("wmView").style.display = mode === "wm" ? "" : "none";
+        document.getElementById("refreshPosBtn").style.display = mode === "pos" ? "" : "none";
+        document.getElementById("refreshN100Btn").style.display = mode === "n100" ? "" : "none";
+        document.getElementById("refreshPatBtn").style.display = mode === "pat" ? "" : "none";
+        document.getElementById("refreshWmBtn").style.display = mode === "wm" ? "" : "none";
+        document.getElementById("tabIntra").style.background = mode === "intra" ? "#0284c7" : "#121931";
+        document.getElementById("tabIntra").style.color = mode === "intra" ? "#fff" : "#8ea0c0";
+        document.getElementById("tabPos").style.background = mode === "pos" ? "#d97706" : "#121931";
+        document.getElementById("tabPos").style.color = mode === "pos" ? "#fff" : "#8ea0c0";
+        document.getElementById("tabN100").style.background = mode === "n100" ? "#7c3aed" : "#121931";
+        document.getElementById("tabN100").style.color = mode === "n100" ? "#fff" : "#8ea0c0";
+        document.getElementById("tabPat").style.background = mode === "pat" ? "#0d9488" : "#121931";
+        document.getElementById("tabPat").style.color = mode === "pat" ? "#fff" : "#8ea0c0";
+        document.getElementById("tabWm").style.background = mode === "wm" ? "#db2777" : "#121931";
+        document.getElementById("tabWm").style.color = mode === "wm" ? "#fff" : "#8ea0c0";
+        if (mode === "pos" && !posLoaded) loadPositional();
+        if (mode === "n100" && !n100Loaded) loadN100();
+        if (mode === "pat" && !patLoaded) loadPatterns();
+        if (mode === "wm" && !wmLoaded) loadWm();
       }
 
       async function triggerRefresh() {
@@ -392,6 +539,337 @@ def _inject_live_and_tabs(page_html: str) -> str:
         }
       }
 
+      function n100Card(item, rank, side, scoreKey, planKey, label) {
+        const sc = item.scores[scoreKey];
+        const p = item[planKey];
+        const badge = sc >= 7 ? "high" : (sc >= 5 ? "mid" : "low");
+        const accent = side === "buy" ? "#22c55e" : "#ef4444";
+        const tags = (side === "buy" ? item.tags_long : item.tags_short).slice(0, 5).map(t => `<span class="tag">${t}</span>`).join("");
+        const uvCls = item.up_dn_vol >= 1.15 ? "pos" : (item.up_dn_vol <= 0.85 ? "neg" : "muted");
+        return `<article class="setup-card ${side}">
+          <div class="card-top">
+            <div class="rank-sym">
+              <span class="rank">#${rank}</span>
+              <div>
+                <div class="sym-row"><span class="sym">${item.symbol}</span><span class="sector">${item.sector}</span></div>
+                <div class="sub-row">
+                  <span class="ltp">₹${item.price.toLocaleString('en-IN')}</span>
+                  <span class="${item.chg1d>=0?'pos':'neg'}">${item.chg1d>=0?'+':''}${item.chg1d.toFixed(2)}%</span>
+                  <span class="${item.rs20>=0?'pos':'neg'}">RS20 ${item.rs20>=0?'+':''}${item.rs20.toFixed(1)}%</span>
+                  <span class="muted">RSI ${item.rsi14.toFixed(1)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="score-wrap">
+              <div class="score-badge ${badge}">${sc}<span>/10</span></div>
+              <div class="side-pill" style="color:${accent}">${label}</div>
+            </div>
+          </div>
+          <div class="mid-row"><div class="tags">${tags || `<span class="tag">${label}</span>`}</div></div>
+          <div class="levels-grid">
+            <div><label>Entry</label><strong>₹${p.entry.toLocaleString('en-IN')}</strong></div>
+            <div><label>Stop-Loss</label><strong class="sl-txt">₹${p.sl.toLocaleString('en-IN')}</strong></div>
+            <div><label>TP1 (1.5R)</label><strong class="tp-txt">₹${p.tp1.toLocaleString('en-IN')}</strong></div>
+            <div><label>TP2 / Roll</label><strong class="tp-txt">₹${p.tp2.toLocaleString('en-IN')}</strong></div>
+            <div><label>R:R</label><strong>1:${p.rr.toFixed(2)}</strong></div>
+          </div>
+          <div class="card-foot">
+            <div class="bd">60H ${item.dist_60h_pct>=0?'+':''}${item.dist_60h_pct.toFixed(1)}% · 60L ${item.dist_60l_pct>=0?'+':''}${item.dist_60l_pct.toFixed(1)}% · ATRr ${item.atr_ratio.toFixed(2)} · <span class="${uvCls}">Up/Dn ${item.up_dn_vol.toFixed(2)}×</span></div>
+            <div class="foot-actions"><button class="copy-btn" onclick="copyTv('NSE:${item.symbol}', this)">Copy TV</button></div>
+          </div>
+        </article>`;
+      }
+
+      function renderN100Payload(d) {
+        const nf = d.nifty || {};
+        document.getElementById("n100Meta").innerHTML = `
+          <div class="idx-pill"><span class="idx-name">NIFTY 100 Benchmark</span>
+            <span class="idx-px">₹${(nf.price||0).toLocaleString('en-IN')}</span>
+            <span class="${(nf.ret20||0)>=0?'pos':'neg'}">20D ${(nf.ret20||0)>=0?'+':''}${(nf.ret20||0).toFixed(2)}%</span>
+            <span class="${(nf.ret60||0)>=0?'pos':'neg'}">60D ${(nf.ret60||0)>=0?'+':''}${(nf.ret60||0).toFixed(2)}%</span>
+          </div>
+          <div class="idx-pill"><span class="idx-name">Analyzed</span><span>${d.analyzed} stocks</span><span class="muted">15–30D / Rollover · ${d.generated_at}</span></div>`;
+        const upList = [...(d.recent_breakout_up||[]), ...(d.near_breakout_up||[])].slice(0, 6);
+        const dnList = [...(d.recent_breakdown_dn||[]), ...(d.near_breakdown_dn||[])].slice(0, 6);
+        document.getElementById("n100BoUp").innerHTML = upList.length ? upList.map((x, i) => n100Card(x, i+1, "buy", "bo_up", "long_plan", "BO LONG")).join("") : '<div class="muted">No stocks currently match.</div>';
+        document.getElementById("n100BoDn").innerHTML = dnList.length ? dnList.map((x, i) => n100Card(x, i+1, "sell", "bo_dn", "short_plan", "BD SHORT")).join("") : '<div class="muted">No stocks currently match.</div>';
+        document.getElementById("n100B2T").innerHTML = (d.bottom_to_top||[]).length ? d.bottom_to_top.map((x, i) => n100Card(x, i+1, "buy", "b2t", "long_plan", "B→T LONG")).join("") : '<div class="muted">No stocks currently match.</div>';
+        document.getElementById("n100T2B").innerHTML = (d.top_to_bottom||[]).length ? d.top_to_bottom.map((x, i) => n100Card(x, i+1, "sell", "t2b", "short_plan", "T→B SHORT")).join("") : '<div class="muted">No stocks currently match.</div>';
+        N100_ROWS = d.all_stocks || [];
+        document.getElementById("n100TblTitle").textContent = `Full NIFTY 100 Monthly Scanner (${N100_ROWS.length})`;
+        renderN100Table();
+        n100Loaded = true;
+      }
+
+      function renderN100Table() {
+        const q = (document.getElementById("n100Search").value || "").trim().toLowerCase();
+        const fl = document.getElementById("n100Filter").value;
+        const sb = document.getElementById("n100Sort").value;
+        let rows = N100_ROWS.filter(r => (!q || r.symbol.toLowerCase().includes(q) || r.sector.toLowerCase().includes(q)) && (fl === "ALL" || r.flags[fl]));
+        rows.sort((a, b) => {
+          if (sb === "bo_up") return b.scores.bo_up - a.scores.bo_up || b.up_dn_vol - a.up_dn_vol;
+          if (sb === "bo_dn") return b.scores.bo_dn - a.scores.bo_dn || a.up_dn_vol - b.up_dn_vol;
+          if (sb === "accum") return b.up_dn_vol - a.up_dn_vol;
+          if (sb === "distrib") return a.up_dn_vol - b.up_dn_vol;
+          if (sb === "rs20") return b.rs20 - a.rs20;
+          return 0;
+        });
+        document.getElementById("n100Body").innerHTML = rows.map(r => {
+          const f = r.flags;
+          const sig = f.fresh_bo_up ? "Fresh BO↑" : f.near_bo_up ? "Near BO↑" : f.bottom_to_top ? "Bot→Top" : f.fresh_bo_dn ? "Fresh BD↓" : f.near_bo_dn ? "Near BD↓" : f.top_to_bottom ? "Top→Bot" : "—";
+          return `<tr>
+            <td><strong>${r.symbol}</strong></td><td class="muted">${r.sector}</td><td>${sig}</td>
+            <td>₹${r.price.toLocaleString('en-IN')}</td>
+            <td class="${r.chg1d>=0?'pos':'neg'}">${r.chg1d>=0?'+':''}${r.chg1d.toFixed(2)}%</td>
+            <td class="${r.ret20>=0?'pos':'neg'}">${r.ret20>=0?'+':''}${r.ret20.toFixed(2)}%</td>
+            <td class="${r.rs20>=0?'pos':'neg'}">${r.rs20>=0?'+':''}${r.rs20.toFixed(1)}%</td>
+            <td>${r.dist_60h_pct>=0?'+':''}${r.dist_60h_pct.toFixed(1)}%</td>
+            <td>${r.dist_60l_pct>=0?'+':''}${r.dist_60l_pct.toFixed(1)}%</td>
+            <td>${r.atr_ratio.toFixed(2)}</td>
+            <td class="${r.up_dn_vol>=1.15?'pos':r.up_dn_vol<=0.85?'neg':''}">${r.up_dn_vol.toFixed(2)}×</td>
+            <td><strong>${r.scores.bo_up}/10</strong></td>
+            <td><strong>${r.scores.bo_dn}/10</strong></td>
+            <td class="muted">${r.last_date}</td>
+          </tr>`;
+        }).join("");
+      }
+
+      async function loadN100() {
+        try {
+          const res = await fetch("/api/nifty100");
+          if (res.ok) {
+            const out = await res.json();
+            if (out.ok && out.data) { renderN100Payload(out.data); return; }
+          }
+          await triggerN100Refresh();
+        } catch (e) {
+          document.getElementById("n100BoUp").innerHTML = `<div class="muted">Error loading NIFTY 100 scan: ${e}</div>`;
+        }
+      }
+
+      async function triggerN100Refresh() {
+        const nb = document.getElementById("refreshN100Btn");
+        nb.disabled = true; nb.textContent = "⟳ Scanning NIFTY 100...";
+        try {
+          const res = await fetch("/api/refresh_nifty100", { method: "POST" });
+          const out = await res.json();
+          if (res.ok && out.ok && out.data) renderN100Payload(out.data);
+          else alert("NIFTY 100 scan error: " + (out.error || res.status));
+        } catch (e) {
+          alert("Network error: " + e);
+        } finally {
+          nb.disabled = false; nb.textContent = "⟳ Scan NIFTY 100";
+        }
+      }
+
+      function patCard(item, rank, side) {
+        const key = side === "buy" ? "up" : "down";
+        const d = item[key];
+        const badge = d.score >= 7 ? "high" : (d.score >= 5 ? "mid" : "low");
+        const accent = side === "buy" ? "#22c55e" : "#ef4444";
+        const tags = (d.patterns || []).map(t => `<span class="tag">${t}</span>`).join("");
+        return `<article class="setup-card ${side}">
+          <div class="card-top">
+            <div class="rank-sym">
+              <span class="rank">#${rank}</span>
+              <div>
+                <div class="sym-row"><span class="sym">${item.symbol}</span><span class="sector">${item.sector}</span></div>
+                <div class="sub-row">
+                  <span class="ltp">₹${item.price.toLocaleString('en-IN')}</span>
+                  <span class="${item.chg1d>=0?'pos':'neg'}">${item.chg1d>=0?'+':''}${item.chg1d.toFixed(2)}%</span>
+                  <span class="${item.rs20>=0?'pos':'neg'}">RS20 ${item.rs20>=0?'+':''}${item.rs20.toFixed(1)}%</span>
+                  <span class="muted">RSI ${item.rsi14.toFixed(1)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="score-wrap">
+              <div class="score-badge ${badge}">${d.score}<span>/10</span></div>
+              <div class="side-pill" style="color:${accent}">${side==='buy'?'UP':'DOWN'}</div>
+            </div>
+          </div>
+          <div class="mid-row"><div class="tags">${tags}</div></div>
+          <div style="font-size:0.74rem;color:#cbd5e1;margin-bottom:7px;line-height:1.35;"><strong>Reason:</strong> ${d.reason}</div>
+          <div class="levels-grid">
+            <div><label>Entry</label><strong>₹${d.entry.toLocaleString('en-IN')}</strong></div>
+            <div><label>Stop-Loss</label><strong class="sl-txt">₹${d.sl.toLocaleString('en-IN')}</strong></div>
+            <div><label>TP1 (1.5R)</label><strong class="tp-txt">₹${d.tp1.toLocaleString('en-IN')}</strong></div>
+            <div><label>TP2</label><strong class="tp-txt">₹${d.tp2.toLocaleString('en-IN')}</strong></div>
+            <div><label>R:R</label><strong>1:${d.rr.toFixed(2)}</strong></div>
+          </div>
+          <div class="card-foot">
+            <div class="bd">Up/Dn ${item.up_dn_vol.toFixed(2)}× · ${item.last_date}</div>
+            <div class="foot-actions"><button class="copy-btn" onclick="copyTv('NSE:${item.symbol}', this)">Copy TV</button></div>
+          </div>
+        </article>`;
+      }
+
+      function renderOtherPatRows(elId, rows, key) {
+        document.getElementById(elId).innerHTML = (rows || []).map(r => {
+          const d = r[key];
+          return `<tr>
+            <td><strong>${r.symbol}</strong></td>
+            <td><strong>${d.score}/10</strong></td>
+            <td>₹${r.price.toLocaleString('en-IN')}</td>
+            <td class="muted">${(d.patterns||[]).slice(0,3).join(', ')}</td>
+            <td style="white-space:normal;min-width:200px;font-size:0.75rem;">${d.reason}</td>
+            <td class="sl-txt">₹${d.sl.toLocaleString('en-IN')}</td>
+            <td class="tp-txt">₹${d.tp2.toLocaleString('en-IN')}</td>
+          </tr>`;
+        }).join("") || '<tr><td colspan="7" class="muted">None found.</td></tr>';
+      }
+
+      function renderPatPayload(p) {
+        const nf = p.nifty || {};
+        document.getElementById("patMeta").innerHTML = `
+          <div class="idx-pill"><span class="idx-name">High-Probability</span>
+            <span class="pos">${(p.high_prob_up||[]).length} UP</span> · <span class="neg">${(p.high_prob_down||[]).length} DOWN</span>
+            <span class="muted">Score ≥ 6/10</span>
+          </div>
+          <div class="idx-pill"><span class="idx-name">NIFTY 20D</span>
+            <span class="${(nf.ret20||0)>=0?'pos':'neg'}">${(nf.ret20||0)>=0?'+':''}${(nf.ret20||0).toFixed(2)}%</span>
+            <span class="muted">${p.analyzed} stocks · ${p.generated_at}</span>
+          </div>`;
+        document.getElementById("patHpUp").innerHTML = (p.high_prob_up||[]).length ? p.high_prob_up.map((x, i) => patCard(x, i+1, "buy")).join("") : '<div class="muted">No high-probability UP patterns right now.</div>';
+        document.getElementById("patHpDn").innerHTML = (p.high_prob_down||[]).length ? p.high_prob_down.map((x, i) => patCard(x, i+1, "sell")).join("") : '<div class="muted">No high-probability DOWN patterns right now.</div>';
+        document.getElementById("patOtherUpTitle").textContent = `▲ Other UP Possibilities (${(p.other_up||[]).length})`;
+        document.getElementById("patOtherDnTitle").textContent = `▼ Other DOWN Possibilities (${(p.other_down||[]).length})`;
+        renderOtherPatRows("patOtherUpBody", p.other_up, "up");
+        renderOtherPatRows("patOtherDnBody", p.other_down, "down");
+        patLoaded = true;
+      }
+
+      async function loadPatterns() {
+        try {
+          const res = await fetch("/api/patterns");
+          if (res.ok) {
+            const out = await res.json();
+            if (out.ok && out.data) { renderPatPayload(out.data); return; }
+          }
+          await triggerPatRefresh();
+        } catch (e) {
+          document.getElementById("patHpUp").innerHTML = `<div class="muted">Error: ${e}</div>`;
+        }
+      }
+
+      async function triggerPatRefresh() {
+        const pb = document.getElementById("refreshPatBtn");
+        pb.disabled = true; pb.textContent = "⟳ Scanning patterns...";
+        try {
+          const res = await fetch("/api/refresh_patterns", { method: "POST" });
+          const out = await res.json();
+          if (res.ok && out.ok && out.data) renderPatPayload(out.data);
+          else alert("Pattern scan error: " + (out.error || res.status));
+        } catch (e) {
+          alert("Network error: " + e);
+        } finally {
+          pb.disabled = false; pb.textContent = "⟳ Scan Patterns";
+        }
+      }
+
+      function wmCard(item, rank, side) {
+        const key = side === "buy" ? "up" : "down";
+        const d = item[key];
+        const badge = d.score >= 7 ? "high" : (d.score >= 5 ? "mid" : "low");
+        const accent = side === "buy" ? "#22c55e" : "#ef4444";
+        const tags = (d.tags || []).map(t => `<span class="tag">${t}</span>`).join("");
+        return `<article class="setup-card ${side}">
+          <div class="card-top">
+            <div class="rank-sym">
+              <span class="rank">#${rank}</span>
+              <div>
+                <div class="sym-row"><span class="sym">${item.symbol}</span><span class="sector">${item.sector}</span></div>
+                <div class="sub-row">
+                  <span class="ltp">₹${item.price.toLocaleString('en-IN')}</span>
+                  <span class="${item.chg_w>=0?'pos':'neg'}">1W ${item.chg_w>=0?'+':''}${item.chg_w.toFixed(2)}%</span>
+                  <span class="${item.rs3m>=0?'pos':'neg'}">RS3M ${item.rs3m>=0?'+':''}${item.rs3m.toFixed(1)}%</span>
+                  <span class="muted">W-RSI ${item.rsi_w.toFixed(1)}</span>
+                </div>
+              </div>
+            </div>
+            <div class="score-wrap">
+              <div class="score-badge ${badge}">${d.score}<span>/10</span></div>
+              <div class="side-pill" style="color:${accent}">${side==='buy'?'BO UP':'BD DOWN'}</div>
+            </div>
+          </div>
+          <div class="mid-row"><div class="tags">${tags}</div></div>
+          <div style="font-size:0.74rem;color:#cbd5e1;margin-bottom:7px;line-height:1.35;"><strong>Reason:</strong> ${d.reason}</div>
+          <div class="levels-grid">
+            <div><label>Entry</label><strong>₹${d.entry.toLocaleString('en-IN')}</strong></div>
+            <div><label>Stop-Loss</label><strong class="sl-txt">₹${d.sl.toLocaleString('en-IN')}</strong></div>
+            <div><label>TP1 (1.5R)</label><strong class="tp-txt">₹${d.tp1.toLocaleString('en-IN')}</strong></div>
+            <div><label>TP2 (2.5R)</label><strong class="tp-txt">₹${d.tp2.toLocaleString('en-IN')}</strong></div>
+            <div><label>R:R</label><strong>1:${d.rr.toFixed(2)}</strong></div>
+          </div>
+          <div class="card-foot">
+            <div class="bd">ATH ${item.d_ath>=0?'+':''}${item.d_ath.toFixed(1)}% · 52H ${item.d_w52h>=0?'+':''}${item.d_w52h.toFixed(1)}% · 4W Coil ${item.w4_rng.toFixed(1)}%</div>
+            <div class="foot-actions"><button class="copy-btn" onclick="copyTv('NSE:${item.symbol}', this)">Copy TV</button></div>
+          </div>
+        </article>`;
+      }
+
+      function renderOtherWmRows(elId, rows, key) {
+        document.getElementById(elId).innerHTML = (rows || []).map(r => {
+          const d = r[key];
+          return `<tr>
+            <td><strong>${r.symbol}</strong></td>
+            <td><strong>${d.score}/10</strong></td>
+            <td>₹${r.price.toLocaleString('en-IN')}</td>
+            <td class="muted">${(d.tags||[]).slice(0,3).join(', ')}</td>
+            <td style="white-space:normal;min-width:200px;font-size:0.75rem;">${d.reason}</td>
+            <td class="sl-txt">₹${d.sl.toLocaleString('en-IN')}</td>
+            <td class="tp-txt">₹${d.tp2.toLocaleString('en-IN')}</td>
+          </tr>`;
+        }).join("") || '<tr><td colspan="7" class="muted">None found.</td></tr>';
+      }
+
+      function renderWmPayload(p) {
+        const nf = p.nifty || {};
+        document.getElementById("wmMeta").innerHTML = `
+          <div class="idx-pill"><span class="idx-name">High-Probability (1W/1M)</span>
+            <span class="pos">${(p.high_prob_up||[]).length} BO UP</span> · <span class="neg">${(p.high_prob_down||[]).length} BD DOWN</span>
+            <span class="muted">Score ≥ 5/10</span>
+          </div>
+          <div class="idx-pill"><span class="idx-name">NIFTY 3M</span>
+            <span class="${(nf.ret3m||0)>=0?'pos':'neg'}">${(nf.ret3m||0)>=0?'+':''}${(nf.ret3m||0).toFixed(2)}%</span>
+            <span class="muted">${p.analyzed} stocks · ${p.generated_at}</span>
+          </div>`;
+        document.getElementById("wmHpUp").innerHTML = (p.high_prob_up||[]).length ? p.high_prob_up.map((x, i) => wmCard(x, i+1, "buy")).join("") : '<div class="muted">No high-probability BO setups right now.</div>';
+        document.getElementById("wmHpDn").innerHTML = (p.high_prob_down||[]).length ? p.high_prob_down.map((x, i) => wmCard(x, i+1, "sell")).join("") : '<div class="muted">No high-probability BD setups right now.</div>';
+        document.getElementById("wmOtherUpTitle").textContent = `▲ Other UP Possibilities (${(p.other_up||[]).length})`;
+        document.getElementById("wmOtherDnTitle").textContent = `▼ Other DOWN Possibilities (${(p.other_down||[]).length})`;
+        renderOtherWmRows("wmOtherUpBody", p.other_up, "up");
+        renderOtherWmRows("wmOtherDnBody", p.other_down, "down");
+        wmLoaded = true;
+      }
+
+      async function loadWm() {
+        try {
+          const res = await fetch("/api/htf_bo");
+          if (res.ok) {
+            const out = await res.json();
+            if (out.ok && out.data) { renderWmPayload(out.data); return; }
+          }
+          await triggerWmRefresh();
+        } catch (e) {
+          document.getElementById("wmHpUp").innerHTML = `<div class="muted">Error: ${e}</div>`;
+        }
+      }
+
+      async function triggerWmRefresh() {
+        const wb = document.getElementById("refreshWmBtn");
+        wb.disabled = true; wb.textContent = "⟳ Scanning W/M...";
+        try {
+          const res = await fetch("/api/refresh_htf_bo", { method: "POST" });
+          const out = await res.json();
+          if (res.ok && out.ok && out.data) renderWmPayload(out.data);
+          else alert("W/M scan error: " + (out.error || res.status));
+        } catch (e) {
+          alert("Network error: " + e);
+        } finally {
+          wb.disabled = false; wb.textContent = "⟳ Scan W/M BO-BD";
+        }
+      }
+
       function isIstAutoWindow() {
         const parts = new Intl.DateTimeFormat("en-GB", {
           timeZone: "Asia/Kolkata", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
@@ -473,6 +951,66 @@ def api_refresh_positional():
         return jsonify({"ok": False, "error": str(exc)}), 500
     finally:
         _pos_lock.release()
+
+
+@app.route("/api/nifty100")
+def api_nifty100():
+    if not N100_PATH.exists():
+        return jsonify({"ok": False, "error": "No NIFTY 100 scan yet."}), 404
+    return jsonify({"ok": True, "data": json.loads(N100_PATH.read_text(encoding="utf-8"))})
+
+
+@app.route("/api/refresh_nifty100", methods=["POST"])
+def api_refresh_nifty100():
+    if not _n100_lock.acquire(blocking=False):
+        return jsonify({"ok": False, "error": "A NIFTY 100 scan is already running."}), 429
+    try:
+        payload = n100_scanner.run_nifty100_scan(save_json=True)
+        return jsonify({"ok": True, "data": payload})
+    except Exception as exc:
+        return jsonify({"ok": False, "error": str(exc)}), 500
+    finally:
+        _n100_lock.release()
+
+
+@app.route("/api/patterns")
+def api_patterns():
+    if not PAT_PATH.exists():
+        return jsonify({"ok": False, "error": "No pattern scan yet."}), 404
+    return jsonify({"ok": True, "data": json.loads(PAT_PATH.read_text(encoding="utf-8"))})
+
+
+@app.route("/api/refresh_patterns", methods=["POST"])
+def api_refresh_patterns():
+    if not _pat_lock.acquire(blocking=False):
+        return jsonify({"ok": False, "error": "A pattern scan is already running."}), 429
+    try:
+        payload = pat_scanner.run_pattern_scan(save_json=True)
+        return jsonify({"ok": True, "data": payload})
+    except Exception as exc:
+        return jsonify({"ok": False, "error": str(exc)}), 500
+    finally:
+        _pat_lock.release()
+
+
+@app.route("/api/htf_bo")
+def api_htf_bo():
+    if not WM_PATH.exists():
+        return jsonify({"ok": False, "error": "No W/M BO-BD scan yet."}), 404
+    return jsonify({"ok": True, "data": json.loads(WM_PATH.read_text(encoding="utf-8"))})
+
+
+@app.route("/api/refresh_htf_bo", methods=["POST"])
+def api_refresh_htf_bo():
+    if not _wm_lock.acquire(blocking=False):
+        return jsonify({"ok": False, "error": "A W/M BO-BD scan is already running."}), 429
+    try:
+        payload = wm_scanner.run_htf_bo_scan(save_json=True)
+        return jsonify({"ok": True, "data": payload})
+    except Exception as exc:
+        return jsonify({"ok": False, "error": str(exc)}), 500
+    finally:
+        _wm_lock.release()
 
 
 @app.route("/fyers/login")
