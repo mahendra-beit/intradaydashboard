@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
 """
-Streamlit Cloud Dashboard — NSE 5m/15m Market Structure Scanner.
+Streamlit Cloud Dashboard — NSE Market Structure Scanner.
 
-Tracks NIFTY, BANKNIFTY, and 34 liquid NSE F&O stocks using the 10-point
-market structure scoring model (15m HH/HL or LH/LL + RS vs NIFTY +
-discount/premium & VWAP + 5m sweep/MSS + R:R).
+Two separate tabs:
+  1. ⚡ Intraday (5m / 15m)         — NIFTY, BANKNIFTY & 34 liquid F&O stocks
+  2. 📊 Positional Swing (1H / 1D) — 34 liquid NSE equity stocks (3–10 trading days)
 
 Data Priority:
   1. FYERS API v3 (if credentials exist in st.secrets/.env and token is valid or TOTP is enabled)
-  2. Automatic free fallback to yfinance (5m / 15m NSE) — works out of the box on Streamlit Cloud
+  2. Automatic free fallback to yfinance — works out of the box on Streamlit Cloud
 """
 
 from __future__ import annotations
@@ -23,17 +23,17 @@ import plotly.graph_objects as go
 import streamlit as st
 
 import nse_ms_scanner as scanner
+import positional_scanner as pos_scanner
 
 IST = ZoneInfo("Asia/Kolkata")
 
 st.set_page_config(
-    page_title="NSE 5m/15m Market Structure Dashboard",
+    page_title="NSE Market Structure Dashboard — Intraday & Positional",
     page_icon="📈",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
 
-# Subtle dark styling to match the local Flask dashboard
 st.markdown(
     """
     <style>
@@ -43,11 +43,11 @@ st.markdown(
       }
       .ms-card {
         background: #161f3b; border: 1px solid #263259; border-radius: 12px;
-        padding: 13px 15px; margin-bottom: 12px;
+        padding: 13px 15px; margin-bottom: 10px;
       }
       .ms-card.buy { border-left: 4px solid #22c55e; }
       .ms-card.sell { border-left: 4px solid #ef4444; }
-      .ms-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+      .ms-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
       .ms-sym { font-size: 1.08rem; font-weight: 700; color: #ffffff; }
       .ms-sec { font-size: 0.72rem; color: #8ea0c0; background: rgba(255,255,255,0.06);
                 padding: 2px 7px; border-radius: 5px; margin-left: 6px; }
@@ -56,7 +56,7 @@ st.markdown(
       .ms-score.mid { background: rgba(245,158,11,0.18); color: #f59e0b; }
       .ms-score.lo { background: rgba(148,163,184,0.16); color: #94a3b8; }
       .ms-levels {
-        display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(84px, 1fr)); gap: 6px;
         background: rgba(11,16,32,0.58); border-radius: 8px; padding: 8px 10px; margin-top: 9px;
         font-size: 0.80rem;
       }
@@ -74,8 +74,10 @@ st.markdown(
         border-radius: 999px; background: rgba(56,189,248,0.14); color: #38bdf8;
         border: 1px solid rgba(56,189,248,0.35);
       }
-      @media (max-width: 720px) {
-        .ms-levels { grid-template-columns: repeat(2, 1fr); }
+      .pill-amber {
+        display: inline-block; font-size: 0.75rem; font-weight: 700; padding: 4px 10px;
+        border-radius: 999px; background: rgba(245,158,11,0.14); color: #f59e0b;
+        border: 1px solid rgba(245,158,11,0.35);
       }
     </style>
     """,
@@ -84,7 +86,6 @@ st.markdown(
 
 
 def _sync_streamlit_secrets_to_env() -> None:
-    """Allow optional FYERS keys in Streamlit Cloud Secrets without hardcoding anything."""
     for key in (
         "FYERS_APP_ID",
         "FYERS_SECRET_KEY",
@@ -101,7 +102,7 @@ def _sync_streamlit_secrets_to_env() -> None:
 
 
 @st.cache_data(ttl=300, show_spinner=False)
-def run_market_scan(force_source: str = "auto") -> dict[str, Any]:
+def run_intraday_scan(force_source: str = "auto") -> dict[str, Any]:
     _sync_streamlit_secrets_to_env()
     now = datetime.now(IST)
     d5_map: dict[str, pd.DataFrame] = {}
@@ -109,7 +110,6 @@ def run_market_scan(force_source: str = "auto") -> dict[str, Any]:
     skipped: list[str] = []
     data_source = "yfinance (5m / 15m NSE)"
 
-    # Try FYERS API v3 if installed + configured
     if force_source in ("auto", "fyers"):
         try:
             import fyers_provider as fp
@@ -172,6 +172,12 @@ def run_market_scan(force_source: str = "auto") -> dict[str, Any]:
     }
 
 
+@st.cache_data(ttl=1800, show_spinner=False)
+def run_positional_cached(force_source: str = "auto") -> dict[str, Any]:
+    _sync_streamlit_secrets_to_env()
+    return pos_scanner.run_positional_scan(force_source=force_source, save_json=False)
+
+
 def make_sparkline(points: list[float], is_pos: bool) -> go.Figure:
     color = "#22c55e" if is_pos else "#ef4444"
     fig = go.Figure(
@@ -183,8 +189,8 @@ def make_sparkline(points: list[float], is_pos: bool) -> go.Figure:
         )
     )
     fig.update_layout(
-        height=72,
-        margin=dict(l=0, r=0, t=4, b=4),
+        height=64,
+        margin=dict(l=0, r=0, t=2, b=2),
         paper_bgcolor="rgba(0,0,0,0)",
         plot_bgcolor="rgba(0,0,0,0)",
         xaxis=dict(visible=False),
@@ -193,13 +199,22 @@ def make_sparkline(points: list[float], is_pos: bool) -> go.Figure:
     return fig
 
 
-def render_setup_card(rank: int, item: dict[str, Any], side: str) -> None:
+def render_setup_card(rank: int, item: dict[str, Any], side: str, mode: str) -> None:
     s = item[side]
     sc = s["score"]
     bd = s["breakdown"]
     sc_cls = "hi" if sc >= 7 else ("mid" if sc >= 5 else "lo")
     chg_cls = "pos" if item["chg_pct"] >= 0 else "neg"
     tags_html = "".join(f'<span class="ms-tag">{t}</span>' for t in s["tags"]) or '<span class="ms-tag">Watchlist</span>'
+    if mode == "intraday":
+        rs_txt = f"RS {item['rs_vs_nifty']:+.2f}%"
+        foot_left = f"15m:{bd['struct']}/2 · RS:{bd['rs']}/2 · Loc:{bd['loc']}/2 · 5m:{bd['trig']}/2 · RR:{bd['rr']}/2"
+        foot_right = f"<strong>{item['htf_bias']}</strong> · Zone {item['zone_pct']:.0f}%"
+    else:
+        rs_txt = f"20D RS {item['rs20_vs_nifty']:+.2f}% · RSI {item['rsi14']:.1f}"
+        foot_left = f"1D:{bd['struct']}/2 · RS20:{bd['rs']}/2 · MA/Loc:{bd['loc']}/2 · 1H:{bd['trig']}/2 · RR:{bd['rr']}/2"
+        foot_right = f"<strong>1D {item['htf_bias']}</strong> · EMA20 ₹{item['ema20']:,.1f} · {item['horizon']}"
+
     st.markdown(
         f"""
         <div class="ms-card {side}">
@@ -211,7 +226,7 @@ def render_setup_card(rank: int, item: dict[str, Any], side: str) -> None:
               <div style="font-size:0.82rem;margin-top:2px;">
                 ₹{item['price']:,.2f} &nbsp;
                 <span class="{chg_cls}">{item['chg_pct']:+.2f}%</span> &nbsp;
-                <span style="color:#8ea0c0;">RS {item['rs_vs_nifty']:+.2f}%</span>
+                <span style="color:#8ea0c0;">{rs_txt}</span>
               </div>
             </div>
             <div style="text-align:right;">
@@ -227,10 +242,7 @@ def render_setup_card(rank: int, item: dict[str, Any], side: str) -> None:
             <div><span>TP2</span><strong style="color:#86efac;">₹{s['tp2']:,.2f}</strong></div>
             <div><span>R:R</span><strong>1:{s['rr']:.2f}</strong></div>
           </div>
-          <div class="ms-foot">
-            15m:{bd['struct']}/2 · RS:{bd['rs']}/2 · Loc:{bd['loc']}/2 · 5m:{bd['trig']}/2 · RR:{bd['rr']}/2
-            &nbsp;|&nbsp; <strong>{item['htf_bias']}</strong> · Zone {item['zone_pct']:.0f}% · {item['last_bar_ist']}
-          </div>
+          <div class="ms-foot">{foot_left} &nbsp;|&nbsp; {foot_right}</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -240,126 +252,212 @@ def render_setup_card(rank: int, item: dict[str, Any], side: str) -> None:
             make_sparkline(item["spark"], item["chg_pct"] >= 0),
             use_container_width=True,
             config={"displayModeBar": False},
-            key=f"spark_{side}_{rank}_{item['symbol']}",
+            key=f"spark_{mode}_{side}_{rank}_{item['symbol']}",
         )
 
 
 # ── Header Controls ───────────────────────────────────────────────────────────
 h_left, h_right = st.columns([3, 1.4])
 with h_left:
-    st.markdown("## 📈 NSE 5m / 15m Market Structure Dashboard")
-    st.caption("NIFTY, BANKNIFTY & Liquid F&O Stocks · 15m Bias + 5m Sweep / MSS / FVG · Auto-refreshes every 5 min")
+    st.markdown("## 📈 NSE Market Structure Dashboard")
+    st.caption("Intraday (5m / 15m) & Positional Swing Equity (1H / 1D) · NIFTY, BANKNIFTY & Liquid NSE F&O")
 with h_right:
     c_btn, c_src = st.columns([1.2, 1])
     with c_src:
         src_choice = st.selectbox("Feed", ["auto", "yfinance", "fyers"], label_visibility="collapsed")
     with c_btn:
-        if st.button("⟳ Refresh Now", use_container_width=True, type="primary"):
+        if st.button("⟳ Refresh All", use_container_width=True, type="primary"):
             st.cache_data.clear()
             st.rerun()
 
-with st.spinner("Scanning 36 NSE symbols on 5m / 15m..."):
-    try:
-        payload = run_market_scan(force_source=src_choice)
-    except Exception as exc:
-        st.error(f"Scan failed: {exc}")
-        st.stop()
+tab_intra, tab_pos = st.tabs(["⚡ Intraday (5m / 15m)", "📊 Positional Swing (1H / 1D)"])
 
-st.markdown(
-    f'<span class="pill">{payload["market_status"]}</span> &nbsp; '
-    f'<span style="color:#8ea0c0;font-size:0.83rem;">Source: <strong>{payload["data_source"]}</strong> · '
-    f'Updated {payload["generated_at"]}</span>',
-    unsafe_allow_html=True,
-)
-st.write("")
+# ── TAB 1: INTRADAY (5m / 15m) ───────────────────────────────────────────────
+with tab_intra:
+    with st.spinner("Scanning 36 NSE symbols on 5m / 15m..."):
+        try:
+            payload = run_intraday_scan(force_source=src_choice)
+        except Exception as exc:
+            st.error(f"Intraday scan failed: {exc}")
+            st.stop()
 
-# ── Index Summary Metrics ─────────────────────────────────────────────────────
-nifty = payload.get("nifty_summary")
-bn = payload.get("banknifty_summary")
-m1, m2, m3, m4 = st.columns(4)
-if nifty:
-    m1.metric("NIFTY 50", f"₹{nifty['price']:,.2f}", f"{nifty['chg_pct']:+.2f}%")
-    m2.metric("NIFTY 15m Bias", nifty["htf_bias"], f"VWAP ₹{nifty['vwap']:,.2f}")
-if bn:
-    m3.metric("BANKNIFTY", f"₹{bn['price']:,.2f}", f"{bn['chg_pct']:+.2f}%")
-    m4.metric("BANKNIFTY 15m Bias", bn["htf_bias"], f"VWAP ₹{bn['vwap']:,.2f}")
-
-st.divider()
-
-# ── Dual Top 5 BUY / SELL Columns ────────────────────────────────────────────
-col_buy, col_sell = st.columns(2)
-with col_buy:
-    st.markdown("### ▲ Top 5 High-Probability BUY Setups")
-    for idx, item in enumerate(payload["top_5_buy"], 1):
-        render_setup_card(idx, item, "buy")
-
-with col_sell:
-    st.markdown("### ▼ Top 5 High-Probability SELL Setups")
-    for idx, item in enumerate(payload["top_5_sell"], 1):
-        render_setup_card(idx, item, "sell")
-
-st.divider()
-
-# ── Full Searchable & Filterable Table ───────────────────────────────────────
-st.markdown(f"### Full F&O Market Structure Scanner ({len(payload['all_stocks'])})")
-f1, f2, f3 = st.columns([2, 1, 1])
-with f1:
-    q = st.text_input("Search symbol or sector", placeholder="e.g. RELIANCE, Banks, IT")
-with f2:
-    bias_f = st.selectbox("15m Bias", ["ALL", "BULLISH", "BEARISH", "RANGE"])
-with f3:
-    sort_f = st.selectbox("Sort by", ["Buy Score", "Sell Score", "Strongest RS", "Weakest RS", "% Change"])
-
-rows = []
-for r in payload["all_stocks"]:
-    if q and (q.lower() not in r["symbol"].lower() and q.lower() not in r["sector"].lower()):
-        continue
-    if bias_f != "ALL" and r["htf_bias"] != bias_f:
-        continue
-    rows.append(
-        {
-            "Symbol": r["symbol"],
-            "Sector": r["sector"],
-            "LTP (₹)": r["price"],
-            "% Chg": r["chg_pct"],
-            "RS vs NIFTY": r["rs_vs_nifty"],
-            "15m Bias": r["htf_bias"],
-            "Zone %": r["zone_pct"],
-            "VWAP (₹)": r["vwap"],
-            "Above VWAP": "Yes" if r["above_vwap"] else "No",
-            "PDH": r["pdh"],
-            "PDL": r["pdl"],
-            "Buy /10": r["buy"]["score"],
-            "Buy Entry": r["buy"]["entry"],
-            "Buy SL": r["buy"]["sl"],
-            "Buy R:R": r["buy"]["rr"],
-            "Sell /10": r["sell"]["score"],
-            "Sell Entry": r["sell"]["entry"],
-            "Sell SL": r["sell"]["sl"],
-            "Sell R:R": r["sell"]["rr"],
-            "Last Bar": r["last_bar_ist"],
-        }
+    st.markdown(
+        f'<span class="pill">{payload["market_status"]}</span> &nbsp; '
+        f'<span style="color:#8ea0c0;font-size:0.83rem;">Source: <strong>{payload["data_source"]}</strong> · '
+        f'Updated {payload["generated_at"]}</span>',
+        unsafe_allow_html=True,
     )
+    st.write("")
 
-df_tbl = pd.DataFrame(rows)
-if not df_tbl.empty:
-    sort_map = {
-        "Buy Score": ("Buy /10", False),
-        "Sell Score": ("Sell /10", False),
-        "Strongest RS": ("RS vs NIFTY", False),
-        "Weakest RS": ("RS vs NIFTY", True),
-        "% Change": ("% Chg", False),
-    }
-    col_name, asc = sort_map[sort_f]
-    df_tbl = df_tbl.sort_values(by=col_name, ascending=asc)
-    st.dataframe(df_tbl, use_container_width=True, hide_index=True, height=480)
-else:
-    st.info("No rows match the selected filters.")
+    nifty = payload.get("nifty_summary")
+    bn = payload.get("banknifty_summary")
+    m1, m2, m3, m4 = st.columns(4)
+    if nifty:
+        m1.metric("NIFTY 50", f"₹{nifty['price']:,.2f}", f"{nifty['chg_pct']:+.2f}%")
+        m2.metric("NIFTY 15m Bias", nifty["htf_bias"], f"VWAP ₹{nifty['vwap']:,.2f}")
+    if bn:
+        m3.metric("BANKNIFTY", f"₹{bn['price']:,.2f}", f"{bn['chg_pct']:+.2f}%")
+        m4.metric("BANKNIFTY 15m Bias", bn["htf_bias"], f"VWAP ₹{bn['vwap']:,.2f}")
 
-if payload["skipped_symbols"]:
-    st.caption(f"Skipped (no data): {', '.join(payload['skipped_symbols'])}")
+    st.divider()
+    col_buy, col_sell = st.columns(2)
+    with col_buy:
+        st.markdown("### ▲ Top 5 Intraday BUY (5m/15m)")
+        for idx, item in enumerate(payload["top_5_buy"], 1):
+            render_setup_card(idx, item, "buy", mode="intraday")
+    with col_sell:
+        st.markdown("### ▼ Top 5 Intraday SELL (5m/15m)")
+        for idx, item in enumerate(payload["top_5_sell"], 1):
+            render_setup_card(idx, item, "sell", mode="intraday")
+
+    st.divider()
+    st.markdown(f"### Full Intraday Scanner ({len(payload['all_stocks'])})")
+    f1, f2, f3 = st.columns([2, 1, 1])
+    with f1:
+        q = st.text_input("Search symbol or sector", placeholder="e.g. RELIANCE, Banks, IT", key="intra_q")
+    with f2:
+        bias_f = st.selectbox("15m Bias", ["ALL", "BULLISH", "BEARISH", "RANGE"], key="intra_b")
+    with f3:
+        sort_f = st.selectbox("Sort by", ["Buy Score", "Sell Score", "Strongest RS", "Weakest RS", "% Change"], key="intra_s")
+
+    rows = []
+    for r in payload["all_stocks"]:
+        if q and (q.lower() not in r["symbol"].lower() and q.lower() not in r["sector"].lower()):
+            continue
+        if bias_f != "ALL" and r["htf_bias"] != bias_f:
+            continue
+        rows.append(
+            {
+                "Symbol": r["symbol"],
+                "Sector": r["sector"],
+                "LTP (₹)": r["price"],
+                "% Chg": r["chg_pct"],
+                "RS vs NIFTY": r["rs_vs_nifty"],
+                "15m Bias": r["htf_bias"],
+                "Zone %": r["zone_pct"],
+                "VWAP (₹)": r["vwap"],
+                "Above VWAP": "Yes" if r["above_vwap"] else "No",
+                "PDH": r["pdh"],
+                "PDL": r["pdl"],
+                "Buy /10": r["buy"]["score"],
+                "Buy Entry": r["buy"]["entry"],
+                "Buy SL": r["buy"]["sl"],
+                "Buy R:R": r["buy"]["rr"],
+                "Sell /10": r["sell"]["score"],
+                "Sell Entry": r["sell"]["entry"],
+                "Sell SL": r["sell"]["sl"],
+                "Sell R:R": r["sell"]["rr"],
+                "Last Bar": r["last_bar_ist"],
+            }
+        )
+    df_tbl = pd.DataFrame(rows)
+    if not df_tbl.empty:
+        sort_map = {
+            "Buy Score": ("Buy /10", False),
+            "Sell Score": ("Sell /10", False),
+            "Strongest RS": ("RS vs NIFTY", False),
+            "Weakest RS": ("RS vs NIFTY", True),
+            "% Change": ("% Chg", False),
+        }
+        cn, asc = sort_map[sort_f]
+        st.dataframe(df_tbl.sort_values(by=cn, ascending=asc), use_container_width=True, hide_index=True, height=460)
+    if payload["skipped_symbols"]:
+        st.caption(f"Skipped: {', '.join(payload['skipped_symbols'])}")
+
+# ── TAB 2: POSITIONAL SWING (1H / 1D EQUITY) ─────────────────────────────────
+with tab_pos:
+    with st.spinner("Scanning 34 NSE equity stocks on 1H / 1D..."):
+        try:
+            pos_payload = run_positional_cached(force_source=src_choice)
+        except Exception as exc:
+            st.error(f"Positional scan failed: {exc}")
+            st.stop()
+
+    nb = pos_payload.get("nifty_benchmark") or {}
+    st.markdown(
+        f'<span class="pill-amber">SWING HORIZON: 3–10 TRADING DAYS (1H / 1D)</span> &nbsp; '
+        f'<span style="color:#8ea0c0;font-size:0.83rem;">Source: <strong>{pos_payload["data_source"]}</strong> · '
+        f'Updated {pos_payload["generated_at"]}</span>',
+        unsafe_allow_html=True,
+    )
+    st.write("")
+
+    p1, p2, p3, p4 = st.columns(4)
+    p1.metric("NIFTY Benchmark (1D)", f"₹{nb.get('price', 0):,.2f}" if nb.get("price") else "N/A", f"{nb.get('ret20_pct', 0):+.2f}% (20D)")
+    p2.metric("NIFTY 1D Structure", nb.get("htf_bias", "N/A"), "RS20 Reference")
+    p3.metric("Equity Universe", f"{len(pos_payload['all_stocks'])} stocks", "F&O Liquid Equities")
+    hi_buy = sum(1 for r in pos_payload["all_stocks"] if r["buy"]["score"] >= 7)
+    hi_sell = sum(1 for r in pos_payload["all_stocks"] if r["sell"]["score"] >= 7)
+    p4.metric("High-Prob (≥7/10)", f"{hi_buy} Buy / {hi_sell} Sell", "Min 1.2% SL Buffer")
+
+    st.divider()
+    pcol_buy, pcol_sell = st.columns(2)
+    with pcol_buy:
+        st.markdown("### ▲ Top 5 Positional Swing BUY (1H/1D)")
+        for idx, item in enumerate(pos_payload["top_5_buy"], 1):
+            render_setup_card(idx, item, "buy", mode="positional")
+    with pcol_sell:
+        st.markdown("### ▼ Top 5 Positional Swing SELL (1H/1D)")
+        for idx, item in enumerate(pos_payload["top_5_sell"], 1):
+            render_setup_card(idx, item, "sell", mode="positional")
+
+    st.divider()
+    st.markdown(f"### Full Equity Positional Scanner ({len(pos_payload['all_stocks'])})")
+    pf1, pf2, pf3 = st.columns([2, 1, 1])
+    with pf1:
+        pq = st.text_input("Search equity or sector", placeholder="e.g. TCS, Auto, Pharma", key="pos_q")
+    with pf2:
+        pbias_f = st.selectbox("1D Bias", ["ALL", "BULLISH", "BEARISH", "RANGE"], key="pos_b")
+    with pf3:
+        psort_f = st.selectbox("Sort by", ["Swing Buy Score", "Swing Sell Score", "20D RS High", "20D RS Low", "RSI 14"], key="pos_s")
+
+    prows = []
+    for r in pos_payload["all_stocks"]:
+        if pq and (pq.lower() not in r["symbol"].lower() and pq.lower() not in r["sector"].lower()):
+            continue
+        if pbias_f != "ALL" and r["htf_bias"] != pbias_f:
+            continue
+        prows.append(
+            {
+                "Symbol": r["symbol"],
+                "Sector": r["sector"],
+                "LTP (₹)": r["price"],
+                "1D %": r["chg_pct"],
+                "20D %": r["ret20_pct"],
+                "RS20 vs NIFTY": r["rs20_vs_nifty"],
+                "1D Bias": r["htf_bias"],
+                "EMA20": r["ema20"],
+                "EMA50": r["ema50"],
+                "RSI14": r["rsi14"],
+                "Zone %": r["zone_pct"],
+                "Buy /10": r["buy"]["score"],
+                "Buy Entry": r["buy"]["entry"],
+                "Buy SL": r["buy"]["sl"],
+                "Buy TP2": r["buy"]["tp2"],
+                "Buy R:R": r["buy"]["rr"],
+                "Sell /10": r["sell"]["score"],
+                "Sell Entry": r["sell"]["entry"],
+                "Sell SL": r["sell"]["sl"],
+                "Sell TP2": r["sell"]["tp2"],
+                "Sell R:R": r["sell"]["rr"],
+                "Last 1H Bar": r["last_bar_ist"],
+            }
+        )
+    df_ptbl = pd.DataFrame(prows)
+    if not df_ptbl.empty:
+        psort_map = {
+            "Swing Buy Score": ("Buy /10", False),
+            "Swing Sell Score": ("Sell /10", False),
+            "20D RS High": ("RS20 vs NIFTY", False),
+            "20D RS Low": ("RS20 vs NIFTY", True),
+            "RSI 14": ("RSI14", False),
+        }
+        pcn, pasc = psort_map[psort_f]
+        st.dataframe(df_ptbl.sort_values(by=pcn, ascending=pasc), use_container_width=True, hide_index=True, height=460)
+    if pos_payload["skipped_symbols"]:
+        st.caption(f"Skipped: {', '.join(pos_payload['skipped_symbols'])}")
+
 st.caption(
     "Educational & market-tracking dashboard only — not SEBI investment advice. "
-    "Verify execution prices on TradingView or your broker terminal. "
-    "Double-check the 09:15–09:30 IST opening range before intraday entries."
+    "Always verify execution levels, earnings dates, and corporate events on TradingView/broker chart."
 )

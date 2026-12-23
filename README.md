@@ -3,6 +3,9 @@
 Intraday market-structure scanner and dashboard for **NIFTY**, **BANKNIFTY**, and **34 liquid NSE F&O stocks**.
 
 ## Features
+- **Two Separate Tabs** (both Streamlit Cloud and local Flask dashboard):
+  - **⚡ Intraday (5m / 15m):** `NIFTY`, `BANKNIFTY`, and 34 liquid F&O stocks
+  - **📊 Positional Swing (1H / 1D):** 34 liquid NSE equity stocks (3–10 trading days, EMA20/50, RSI14, 20D RS vs NIFTY, min 1.2% SL buffer)
 - **10-Point High-Probability Scoring** for both **Top 5 BUY** and **Top 5 SELL** setups:
   1. 15m Market Structure (`HH/HL` or `LH/LL` + body-close BOS)
   2. Relative Strength / Weakness vs. `NIFTY`

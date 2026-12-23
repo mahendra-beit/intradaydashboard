@@ -1,5 +1,6 @@
 .env
 fyers_token.json
+pos_daily_cache.json
 .streamlit/secrets.toml
 __pycache__/
 *.pyc
@@ -7,3 +8,6 @@ __pycache__/
 fyersApi.log
 fyersRequests.log
 .venv/
+*.session
+*.session-journal
+telegram_forwarder/.env
