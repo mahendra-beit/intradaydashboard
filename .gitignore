@@ -1,0 +1,9 @@
+.env
+fyers_token.json
+.streamlit/secrets.toml
+__pycache__/
+*.pyc
+*.log
+fyersApi.log
+fyersRequests.log
+.venv/

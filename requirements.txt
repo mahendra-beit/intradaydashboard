@@ -1,0 +1,10 @@
+streamlit>=1.36
+pandas>=2.1
+numpy>=1.26
+yfinance>=0.2.40
+plotly>=5.20
+python-dotenv>=1.0
+requests>=2.31
+pyotp>=2.9
+# Optional: uncomment to enable FYERS API v3 live feed on Streamlit Cloud (with Secrets)
+# fyers-apiv3>=3.1

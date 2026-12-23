@@ -1,0 +1,389 @@
+//@version=6
+strategy(
+     title               = "NSE 5m/15m Market Structure (Sweep + MSS + FVG)",
+     shorttitle          = "NSE MS 5m/15m",
+     overlay             = true,
+     initial_capital     = 500000,
+     currency            = currency.INR,
+     default_qty_type    = strategy.fixed,
+     commission_type     = strategy.commission.percent,
+     commission_value    = 0.03,
+     slippage            = 1,
+     process_orders_on_close = false,
+     calc_on_every_tick  = false,
+     max_boxes_count     = 50,
+     max_labels_count    = 200,
+     max_lines_count     = 100
+ )
+
+// ============================================================================
+// 1. INPUTS
+// ============================================================================
+grpTF   = "Timeframes & Swings"
+htfTf        = input.timeframe("15", "Higher Timeframe (Bias)", group=grpTF)
+htfPivotLen  = input.int(3, "15m Pivot Left/Right Bars", minval=2, maxval=10, group=grpTF)
+ltfPivotLen  = input.int(2, "5m Pivot Left/Right Bars", minval=1, maxval=8, group=grpTF)
+
+grpSet  = "Setup & Entry Filters"
+dispAtrMult  = input.float(1.0, "Min MSS Displacement (x ATR14)", minval=0.3, maxval=3.0, step=0.1, group=grpSet)
+slAtrBuf     = input.float(0.15, "Stop-Loss Buffer (x ATR14)", minval=0.0, maxval=1.0, step=0.05, group=grpSet)
+minRR        = input.float(2.0, "Minimum R:R to 15m Target", minval=1.2, maxval=5.0, step=0.1, group=grpSet)
+maxSweepBars = input.int(12, "Max Bars: Sweep -> MSS", minval=3, maxval=30, group=grpSet)
+maxPullBars  = input.int(6, "Max Bars: MSS -> Pullback Fill", minval=2, maxval=20, group=grpSet)
+useVwap      = input.bool(true, "Require Intraday VWAP Alignment", group=grpSet)
+useDiscount  = input.bool(true, "Require 15m Discount/Premium (50%)", group=grpSet)
+useFvgFirst  = input.bool(true, "Prefer 5m FVG Entry (else 50% Retrace)", group=grpSet)
+
+grpRisk = "NSE Risk & Trade Management"
+riskInr        = input.float(5000, "Risk Per Trade (INR)", minval=100, step=500, group=grpRisk)
+tp1RR          = input.float(1.5, "TP1 Partial Exit (R)", minval=0.8, maxval=4.0, step=0.1, group=grpRisk)
+tp1Pct         = input.float(50.0, "TP1 Quantity (%)", minval=10.0, maxval=90.0, step=5.0, group=grpRisk)
+fallbackTp2RR  = input.float(2.5, "Fallback TP2 (R) if 15m Swing Missing", minval=1.5, maxval=6.0, step=0.1, group=grpRisk)
+moveBeOnTp1    = input.bool(true, "Move SL to Breakeven after TP1", group=grpRisk)
+maxTradesDay   = input.int(3, "Max Trades Per Day", minval=1, maxval=10, group=grpRisk)
+
+grpSess = "NSE Session Windows (IST)"
+useSessFilter  = input.bool(true, "Restrict New Entries to IST Windows", group=grpSess)
+avoidLunchChop = input.bool(true, "Skip Mid-Day Chop (11:30-13:15 IST)", group=grpSess)
+morningSess    = input.session("0930-1130", "Morning Entry Window", group=grpSess)
+afternoonSess  = input.session("1315-1445", "Afternoon Entry Window", group=grpSess)
+fullEntrySess  = input.session("0930-1445", "Full Entry Window (if no lunch skip)", group=grpSess)
+sqOffSess      = input.session("1510-1528", "Intraday Square-Off Window", group=grpSess)
+
+grpVis  = "Visuals"
+showTable      = input.bool(true, "Show Status Dashboard", group=grpVis)
+showHtfLevels  = input.bool(true, "Show 15m Equilibrium & Protected Levels", group=grpVis)
+
+// ============================================================================
+// 2. NON-REPAINTING 15m MARKET STRUCTURE (CONFIRMED BAR [1])
+// ============================================================================
+f_htf_structure(int pLen) =>
+    var int   hTrend    = 0
+    var float hLastSH   = na
+    var float hLastSL   = na
+    var float hProtHigh = na
+    var float hProtLow  = na
+    var float hLegHigh  = na
+    var float hLegLow   = na
+
+    float ph = ta.pivothigh(high, pLen, pLen)
+    float pl = ta.pivotlow(low, pLen, pLen)
+
+    if not na(ph)
+        hLastSH := ph
+        if hTrend <= 0 and (na(hProtHigh) or ph < hProtHigh)
+            hProtHigh := ph
+
+    if not na(pl)
+        hLastSL := pl
+        if hTrend >= 0 and (na(hProtLow) or pl > hProtLow)
+            hProtLow := pl
+
+    // Body-close BOS / CHoCH on HTF
+    if not na(hLastSH) and close > hLastSH and close[1] <= hLastSH
+        hTrend    := 1
+        hProtLow  := na(hLastSL) ? low : hLastSL
+        hLegLow   := hProtLow
+        hLegHigh  := high
+    else if not na(hLastSL) and close < hLastSL and close[1] >= hLastSL
+        hTrend    := -1
+        hProtHigh := na(hLastSH) ? high : hLastSH
+        hLegHigh  := hProtHigh
+        hLegLow   := low
+
+    // Extend active impulse leg while trend continues
+    if hTrend == 1
+        hLegHigh := na(hLegHigh) ? high : math.max(hLegHigh, high)
+    else if hTrend == -1
+        hLegLow  := na(hLegLow)  ? low  : math.min(hLegLow, low)
+
+    // Return previous CLOSED HTF bar values for strict non-repainting
+    [hTrend[1], hProtHigh[1], hProtLow[1], hLastSH[1], hLastSL[1], hLegHigh[1], hLegLow[1]]
+
+[htfTrend, htfProtHigh, htfProtLow, htfLastSH, htfLastSL, htfLegHigh, htfLegLow] =
+     request.security(syminfo.tickerid, htfTf, f_htf_structure(htfPivotLen),
+                      gaps=barmerge.gaps_off, lookahead=barmerge.lookahead_on)
+
+float htfEq = (not na(htfLegHigh) and not na(htfLegLow) and htfLegHigh > htfLegLow)
+     ? (htfLegHigh + htfLegLow) * 0.5 : na
+
+bool htfBull = htfTrend == 1 and not na(htfEq)
+bool htfBear = htfTrend == -1 and not na(htfEq)
+
+// ============================================================================
+// 3. 5m INDICATORS, SESSION & DAILY COUNTER
+// ============================================================================
+float atr      = ta.atr(14)
+float vwapVal  = ta.vwap(hlc3)
+bool  newDay   = ta.change(time("D", "Asia/Kolkata")) != 0
+
+var int tradesToday = 0
+if newDay
+    tradesToday := 0
+
+bool inMorning   = not na(time(timeframe.period, morningSess,   "Asia/Kolkata"))
+bool inAfternoon = not na(time(timeframe.period, afternoonSess, "Asia/Kolkata"))
+bool inFullSess  = not na(time(timeframe.period, fullEntrySess, "Asia/Kolkata"))
+bool inSqOff     = not na(time(timeframe.period, sqOffSess,     "Asia/Kolkata"))
+
+bool entryTimeOk = not useSessFilter or (avoidLunchChop ? (inMorning or inAfternoon) : inFullSess)
+bool canTrade    = entryTimeOk and not inSqOff and tradesToday < maxTradesDay
+
+// Track 5m confirmed swings
+var float ltfLastSH = na
+var float ltfLastSL = na
+var int   ltfTrend  = 0
+
+float ltfPH = ta.pivothigh(high, ltfPivotLen, ltfPivotLen)
+float ltfPL = ta.pivotlow(low,  ltfPivotLen, ltfPivotLen)
+
+if not na(ltfPH)
+    ltfLastSH := ltfPH
+if not na(ltfPL)
+    ltfLastSL := ltfPL
+
+if not na(ltfLastSH) and close > ltfLastSH and close[1] <= ltfLastSH
+    ltfTrend := 1
+else if not na(ltfLastSL) and close < ltfLastSL and close[1] >= ltfLastSL
+    ltfTrend := -1
+
+// ============================================================================
+// 4. 5m SWEEP -> DISPLACEMENT + MSS -> PULLBACK STATE MACHINE
+// ============================================================================
+// Sweep states
+var bool  bullSweepActive = false
+var float bullSweepLow    = na
+var float bullMssLevel    = na
+var int   bullSweepBar    = na
+
+var bool  bearSweepActive = false
+var float bearSweepHigh   = na
+var float bearMssLevel    = na
+var int   bearSweepBar    = na
+
+// Pending entry states
+var bool  pendLong        = false
+var float pendLongEntry   = na
+var float pendLongSL      = na
+var float pendLongTP1     = na
+var float pendLongTP2     = na
+var int   pendLongBar     = na
+var box   pendLongBox     = na
+
+var bool  pendShort       = false
+var float pendShortEntry  = na
+var float pendShortSL     = na
+var float pendShortTP1    = na
+var float pendShortTP2    = na
+var int   pendShortBar    = na
+var box   pendShortBox    = na
+
+// Active trade tracking
+var float activeEntry     = na
+var float activeSL        = na
+var float activeTP1       = na
+var float activeTP2       = na
+var bool  tp1Done         = false
+var float prevPosSize     = 0.0
+
+// Reset daily state cleanly
+if newDay
+    bullSweepActive := false
+    bearSweepActive := false
+    pendLong        := false
+    pendShort       := false
+    strategy.cancel_all()
+
+// Expire stale sweeps
+if bullSweepActive and (bar_index - bullSweepBar > maxSweepBars or close < bullSweepLow or not htfBull)
+    bullSweepActive := false
+if bearSweepActive and (bar_index - bearSweepBar > maxSweepBars or close > bearSweepHigh or not htfBear)
+    bearSweepActive := false
+
+// Detect 5m liquidity sweep inside 15m zone
+bool inBullZone = not useDiscount or (not na(htfEq) and low <= htfEq)
+bool inBearZone = not useDiscount or (not na(htfEq) and high >= htfEq)
+
+bool bullSweepTrig = htfBull and inBullZone and not na(ltfLastSL) and not na(ltfLastSH) and
+                     low < ltfLastSL and close > ltfLastSL and ltfLastSH > ltfLastSL
+bool bearSweepTrig = htfBear and inBearZone and not na(ltfLastSH) and not na(ltfLastSL) and
+                     high > ltfLastSH and close < ltfLastSH and ltfLastSH > ltfLastSL
+
+if bullSweepTrig and strategy.position_size == 0 and not pendLong
+    bullSweepActive := true
+    bullSweepLow    := low
+    bullMssLevel    := ltfLastSH
+    bullSweepBar    := bar_index
+
+if bearSweepTrig and strategy.position_size == 0 and not pendShort
+    bearSweepActive := true
+    bearSweepHigh   := high
+    bearMssLevel    := ltfLastSL
+    bearSweepBar    := bar_index
+
+// Displacement & FVG checks
+float bodySize  = math.abs(close - open)
+bool  bullDisp  = close > open and (bodySize >= atr * dispAtrMult or (close[1] > open[1] and math.abs(close[1] - open[1]) >= atr * dispAtrMult))
+bool  bearDisp  = close < open and (bodySize >= atr * dispAtrMult or (close[1] < open[1] and math.abs(close[1] - open[1]) >= atr * dispAtrMult))
+
+bool  bullFvg   = low > high[2]
+bool  bearFvg   = high < low[2]
+
+// Detect 5m MSS
+bool bullVwapOk = not useVwap or close >= vwapVal
+bool bearVwapOk = not useVwap or close <= vwapVal
+
+bool bullMssTrig = bullSweepActive and close > bullMssLevel and bullDisp and bullVwapOk and canTrade and strategy.position_size == 0 and not pendLong
+bool bearMssTrig = bearSweepActive and close < bearMssLevel and bearDisp and bearVwapOk and canTrade and strategy.position_size == 0 and not pendShort
+
+if bullMssTrig
+    float entryPx = (useFvgFirst and bullFvg) ? ((low + high[2]) * 0.5) : (bullSweepLow + (high - bullSweepLow) * 0.5)
+    float slPx    = bullSweepLow - atr * slAtrBuf
+    float riskPts = entryPx - slPx
+    float target2 = (not na(htfLastSH) and htfLastSH > entryPx + riskPts * minRR) ? htfLastSH : entryPx + riskPts * fallbackTp2RR
+    float rrAvail = riskPts > 0 ? (target2 - entryPx) / riskPts : 0.0
+
+    if riskPts > 0 and rrAvail >= minRR and entryPx < close
+        pendLong      := true
+        pendLongEntry := entryPx
+        pendLongSL    := slPx
+        pendLongTP1   := entryPx + riskPts * tp1RR
+        pendLongTP2   := target2
+        pendLongBar   := bar_index
+        float qtyLong  = math.max(1.0, math.floor(riskInr / riskPts))
+        strategy.entry("Long", strategy.long, qty=qtyLong, limit=entryPx, comment="L-MS")
+        strategy.exit("L-TP1", "Long", qty_percent=tp1Pct, limit=pendLongTP1, stop=pendLongSL)
+        strategy.exit("L-TP2", "Long", limit=pendLongTP2, stop=pendLongSL)
+        strategy.cancel("Short")
+        strategy.cancel("S-TP1")
+        strategy.cancel("S-TP2")
+        pendShort     := false
+        box.delete(pendLongBox)
+        pendLongBox   := box.new(bar_index, entryPx + atr * 0.1, bar_index + maxPullBars, entryPx - atr * 0.1,
+                                 border_color=color.new(color.teal, 20), bgcolor=color.new(color.teal, 80))
+        alert("NSE Long Setup: " + syminfo.ticker + " Limit @ " + str.tostring(entryPx, format.mintick) + " SL @ " + str.tostring(slPx, format.mintick), alert.freq_once_per_bar_close)
+    bullSweepActive := false
+
+if bearMssTrig
+    float entryPx = (useFvgFirst and bearFvg) ? ((high + low[2]) * 0.5) : (bearSweepHigh - (bearSweepHigh - low) * 0.5)
+    float slPx    = bearSweepHigh + atr * slAtrBuf
+    float riskPts = slPx - entryPx
+    float target2 = (not na(htfLastSL) and htfLastSL < entryPx - riskPts * minRR) ? htfLastSL : entryPx - riskPts * fallbackTp2RR
+    float rrAvail = riskPts > 0 ? (entryPx - target2) / riskPts : 0.0
+
+    if riskPts > 0 and rrAvail >= minRR and entryPx > close
+        pendShort      := true
+        pendShortEntry := entryPx
+        pendShortSL    := slPx
+        pendShortTP1   := entryPx - riskPts * tp1RR
+        pendShortTP2   := target2
+        pendShortBar   := bar_index
+        float qtyShort  = math.max(1.0, math.floor(riskInr / riskPts))
+        strategy.entry("Short", strategy.short, qty=qtyShort, limit=entryPx, comment="S-MS")
+        strategy.exit("S-TP1", "Short", qty_percent=tp1Pct, limit=pendShortTP1, stop=pendShortSL)
+        strategy.exit("S-TP2", "Short", limit=pendShortTP2, stop=pendShortSL)
+        strategy.cancel("Long")
+        strategy.cancel("L-TP1")
+        strategy.cancel("L-TP2")
+        pendLong       := false
+        box.delete(pendShortBox)
+        pendShortBox   := box.new(bar_index, entryPx + atr * 0.1, bar_index + maxPullBars, entryPx - atr * 0.1,
+                                  border_color=color.new(color.red, 20), bgcolor=color.new(color.red, 80))
+        alert("NSE Short Setup: " + syminfo.ticker + " Limit @ " + str.tostring(entryPx, format.mintick) + " SL @ " + str.tostring(slPx, format.mintick), alert.freq_once_per_bar_close)
+    bearSweepActive := false
+
+// Cancel expired / invalidated pending orders
+if pendLong and strategy.position_size == 0
+    if bar_index - pendLongBar > maxPullBars or low <= pendLongSL or high >= pendLongTP1 or inSqOff or not htfBull
+        strategy.cancel("Long")
+        strategy.cancel("L-TP1")
+        strategy.cancel("L-TP2")
+        pendLong := false
+
+if pendShort and strategy.position_size == 0
+    if bar_index - pendShortBar > maxPullBars or high >= pendShortSL or low <= pendShortTP1 or inSqOff or not htfBear
+        strategy.cancel("Short")
+        strategy.cancel("S-TP1")
+        strategy.cancel("S-TP2")
+        pendShort := false
+
+// ============================================================================
+// 5. FILL DETECTION, EXITS & INTRADAY SQUARE-OFF
+// ============================================================================
+if strategy.position_size > 0 and prevPosSize == 0
+    tradesToday += 1
+    activeEntry := strategy.position_avg_price
+    activeSL    := pendLongSL
+    activeTP1   := pendLongTP1
+    activeTP2   := pendLongTP2
+    tp1Done     := false
+    pendLong    := false
+
+if strategy.position_size < 0 and prevPosSize == 0
+    tradesToday += 1
+    activeEntry := strategy.position_avg_price
+    activeSL    := pendShortSL
+    activeTP1   := pendShortTP1
+    activeTP2   := pendShortTP2
+    tp1Done     := false
+    pendShort   := false
+
+// Detect partial TP1 fill
+if strategy.position_size > 0 and prevPosSize > 0 and strategy.position_size < prevPosSize
+    tp1Done := true
+if strategy.position_size < 0 and prevPosSize < 0 and strategy.position_size > prevPosSize
+    tp1Done := true
+
+// Place exits
+if strategy.position_size > 0
+    float slUse = (moveBeOnTp1 and tp1Done) ? activeEntry : activeSL
+    if not tp1Done
+        strategy.exit("L-TP1", "Long", qty_percent=tp1Pct, limit=activeTP1, stop=slUse)
+    strategy.exit("L-TP2", "Long", limit=activeTP2, stop=slUse)
+
+if strategy.position_size < 0
+    float slUse = (moveBeOnTp1 and tp1Done) ? activeEntry : activeSL
+    if not tp1Done
+        strategy.exit("S-TP1", "Short", qty_percent=tp1Pct, limit=activeTP1, stop=slUse)
+    strategy.exit("S-TP2", "Short", limit=activeTP2, stop=slUse)
+
+// Mandatory NSE intraday square-off
+if inSqOff
+    strategy.cancel_all()
+    if strategy.position_size != 0
+        strategy.close_all(comment="IST SqOff")
+
+prevPosSize := strategy.position_size
+
+// ============================================================================
+// 6. PLOTS & STATUS DASHBOARD
+// ============================================================================
+plot(useVwap ? vwapVal : na, "Intraday VWAP", color=color.new(color.orange, 25), linewidth=1)
+plot(showHtfLevels ? htfEq : na, "15m Equilibrium (50%)", color=color.new(color.gray, 35), style=plot.style_stepline, linewidth=1)
+plot(showHtfLevels and htfBull ? htfProtLow : na, "15m Protected HL", color=color.new(color.teal, 30), style=plot.style_stepline, linewidth=1)
+plot(showHtfLevels and htfBear ? htfProtHigh : na, "15m Protected LH", color=color.new(color.red, 30), style=plot.style_stepline, linewidth=1)
+
+plotshape(bullSweepTrig, "5m Bull Sweep", shape.triangleup,   location.belowbar, color.new(color.teal, 10), size=size.tiny, text="SW")
+plotshape(bearSweepTrig, "5m Bear Sweep", shape.triangledown, location.abovebar, color.new(color.red, 10),  size=size.tiny, text="SW")
+plotshape(bullMssTrig,   "5m Bull MSS",   shape.labelup,      location.belowbar, color.new(color.green, 0), textcolor=color.white, size=size.tiny, text="MSS")
+plotshape(bearMssTrig,   "5m Bear MSS",   shape.labeldown,    location.abovebar, color.new(color.maroon, 0), textcolor=color.white, size=size.tiny, text="MSS")
+
+if showTable and barstate.islast
+    var table dash = table.new(position.top_right, 2, 5, bgcolor=color.new(color.black, 20), border_color=color.gray, border_width=1)
+    string biasTxt = htfBull ? "BULLISH" : htfBear ? "BEARISH" : "RANGE/NA"
+    color  biasCol = htfBull ? color.teal : htfBear ? color.red : color.gray
+    string ltfTxt  = ltfTrend == 1 ? "BULLISH" : ltfTrend == -1 ? "BEARISH" : "NEUTRAL"
+    color  ltfCol  = ltfTrend == 1 ? color.teal : ltfTrend == -1 ? color.red : color.gray
+    string sessTxt = inSqOff ? "SQ-OFF" : entryTimeOk ? "ACTIVE" : "FILTERED"
+    string setTxt  = pendLong ? "PEND LONG" : pendShort ? "PEND SHORT" : strategy.position_size > 0 ? "IN LONG" : strategy.position_size < 0 ? "IN SHORT" : "FLAT"
+
+    table.cell(dash, 0, 0, "15m Bias",   text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 0, biasTxt,      text_color=color.white, bgcolor=biasCol, text_size=size.small)
+    table.cell(dash, 0, 1, "5m Struct",  text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 1, ltfTxt,       text_color=color.white, bgcolor=ltfCol, text_size=size.small)
+    table.cell(dash, 0, 2, "IST Window", text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 2, sessTxt,      text_color=color.white, text_size=size.small)
+    table.cell(dash, 0, 3, "Trades",     text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 3, str.tostring(tradesToday) + "/" + str.tostring(maxTradesDay), text_color=color.white, text_size=size.small)
+    table.cell(dash, 0, 4, "State",      text_color=color.white, text_size=size.small)
+    table.cell(dash, 1, 4, setTxt,       text_color=color.white, text_size=size.small)
