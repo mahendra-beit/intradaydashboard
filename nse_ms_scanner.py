@@ -646,13 +646,18 @@ def render_dashboard_html(payload: dict[str, Any]) -> str:
             return f'<div class="idx-pill"><span class="idx-name">{name}</span><span class="muted">N/A</span></div>'
         cls = "pos" if obj["chg_pct"] >= 0 else "neg"
         bcls = "bull" if obj["htf_bias"] == "BULLISH" else ("bear" if obj["htf_bias"] == "BEARISH" else "rng")
+        vdiff = float(obj["price"]) - float(obj["vwap"])
+        if vdiff >= 0:
+            vwap_html = f'<span class="pos">▲ Above VWAP ₹{obj["vwap"]:,.2f} (+{vdiff:,.2f})</span>'
+        else:
+            vwap_html = f'<span class="neg">▼ Below VWAP ₹{obj["vwap"]:,.2f} ({vdiff:,.2f})</span>'
         return (
             f'<div class="idx-pill">'
             f'<span class="idx-name">{name}</span>'
             f'<span class="idx-px">₹{obj["price"]:,.2f}</span>'
             f'<span class="{cls}">{obj["chg_pct"]:+.2f}%</span>'
             f'<span class="bias-chip {bcls}">15m {obj["htf_bias"]}</span>'
-            f'<span class="muted">VWAP ₹{obj["vwap"]:,.2f}</span>'
+            f'{vwap_html}'
             f'</div>'
         )
 
@@ -947,7 +952,10 @@ def render_dashboard_html(payload: dict[str, Any]) -> str:
       const cCls = r.chg_pct >= 0 ? "pos" : "neg";
       const rsCls = r.rs_vs_nifty >= 0 ? "pos" : "neg";
       const bCls = r.htf_bias === "BULLISH" ? "bull" : (r.htf_bias === "BEARISH" ? "bear" : "rng");
-      const vTxt = r.above_vwap ? `<span class="pos">₹${{r.vwap.toLocaleString('en-IN')}} ▲</span>` : `<span class="neg">₹${{r.vwap.toLocaleString('en-IN')}} ▼</span>`;
+      const vDiff = r.price - r.vwap;
+      const vTxt = vDiff >= 0
+        ? `<span class="pos">₹${{r.vwap.toLocaleString('en-IN')}} ▲ (+${{vDiff.toFixed(2)}})</span>`
+        : `<span class="neg">₹${{r.vwap.toLocaleString('en-IN')}} ▼ (${{vDiff.toFixed(2)}})</span>`;
       return `<tr>
         <td><strong>${{r.symbol}}</strong></td>
         <td class="muted">${{r.sector}}</td>
