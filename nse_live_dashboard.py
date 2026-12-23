@@ -144,7 +144,7 @@ def _inject_live_and_tabs(page_html: str) -> str:
         background:#0284c7;color:#fff;border:none;border-radius:8px;padding:6px 13px;
         font-size:0.8rem;font-weight:700;cursor:pointer;">⟳ Refresh Intraday</button>
       <label style="font-size:0.78rem;color:#8ea0c0;display:flex;align-items:center;gap:5px;cursor:pointer;">
-        <input id="autoRefresh" type="checkbox" checked /> Auto (5m)
+        <input id="autoRefresh" type="checkbox" checked /> Auto 5m (9–4 IST)
       </label>
       <span id="countdown" style="font-size:0.76rem;color:#8ea0c0;">Next: 05:00</span>
       <span id="liveMsg" style="font-size:0.76rem;color:#38bdf8;"></span>
@@ -392,9 +392,20 @@ def _inject_live_and_tabs(page_html: str) -> str:
         }
       }
 
+      function isIstAutoWindow() {
+        const parts = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Kolkata", weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
+        }).formatToParts(new Date());
+        const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+        if (map.weekday === "Sat" || map.weekday === "Sun") return false;
+        const mins = parseInt(map.hour, 10) * 60 + parseInt(map.minute, 10);
+        return mins >= 540 && mins <= 960; // 09:00 to 16:00 IST
+      }
+
       setInterval(() => {
         const auto = document.getElementById("autoRefresh")?.checked;
-        if (!auto) { cd().textContent = "Auto: Off"; return; }
+        if (!auto) { cd().textContent = "Manual (Paused)"; return; }
+        if (!isIstAutoWindow()) { cd().textContent = "Manual (Auto 9–4 IST)"; secLeft = 300; return; }
         secLeft -= 1;
         if (secLeft <= 0) { secLeft = 300; triggerRefresh(); return; }
         cd().textContent = "Next: " + String(Math.floor(secLeft / 60)).padStart(2, "0") + ":" + String(secLeft % 60).padStart(2, "0");

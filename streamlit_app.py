@@ -14,7 +14,7 @@ Data Priority:
 from __future__ import annotations
 
 import os
-from datetime import datetime
+from datetime import datetime, time as dtime
 from typing import Any
 from zoneinfo import ZoneInfo
 
@@ -101,7 +101,15 @@ def _sync_streamlit_secrets_to_env() -> None:
             break
 
 
-@st.cache_data(ttl=300, show_spinner=False)
+def is_auto_refresh_window(now_ist: datetime | None = None) -> bool:
+    """Auto-refresh only on NSE weekdays (Mon-Fri) between 09:00 and 16:00 IST."""
+    now = now_ist or datetime.now(IST)
+    if now.weekday() >= 5:
+        return False
+    return dtime(9, 0) <= now.time() <= dtime(16, 0)
+
+
+@st.cache_data(ttl=285, show_spinner=False)
 def run_intraday_scan(force_source: str = "auto") -> dict[str, Any]:
     _sync_streamlit_secrets_to_env()
     now = datetime.now(IST)
@@ -257,12 +265,14 @@ def render_setup_card(rank: int, item: dict[str, Any], side: str, mode: str) -> 
 
 
 # ── Header Controls ───────────────────────────────────────────────────────────
-h_left, h_right = st.columns([3, 1.4])
+h_left, h_right = st.columns([2.8, 1.8])
 with h_left:
     st.markdown("## 📈 NSE Market Structure Dashboard")
     st.caption("Intraday (5m / 15m) & Positional Swing Equity (1H / 1D) · NIFTY, BANKNIFTY & Liquid NSE F&O")
 with h_right:
-    c_btn, c_src = st.columns([1.2, 1])
+    c_auto, c_src, c_btn = st.columns([1.25, 0.9, 1.05])
+    with c_auto:
+        auto_enabled = st.toggle("Auto 5m (9–4)", value=True, help="Auto-refreshes every 5 minutes between 09:00–16:00 IST (Mon–Fri). Manual mode outside those hours.")
     with c_src:
         src_choice = st.selectbox("Feed", ["auto", "yfinance", "fyers"], label_visibility="collapsed")
     with c_btn:
@@ -270,16 +280,39 @@ with h_right:
             st.cache_data.clear()
             st.rerun()
 
-tab_intra, tab_pos = st.tabs(["⚡ Intraday (5m / 15m)", "📊 Positional Swing (1H / 1D)"])
+now_ist = datetime.now(IST)
+in_auto_hrs = is_auto_refresh_window(now_ist)
+auto_active = auto_enabled and in_auto_hrs
+if auto_active:
+    st.markdown(
+        '<span style="display:inline-block;background:rgba(34,197,94,0.15);color:#22c55e;'
+        'border:1px solid rgba(34,197,94,0.38);border-radius:999px;padding:3px 11px;'
+        'font-size:0.75rem;font-weight:700;">● Auto-Refresh ON · Every 5 min (09:00–16:00 IST)</span>',
+        unsafe_allow_html=True,
+    )
+elif not in_auto_hrs:
+    st.markdown(
+        '<span style="display:inline-block;background:rgba(148,163,184,0.15);color:#cbd5e1;'
+        'border:1px solid rgba(148,163,184,0.32);border-radius:999px;padding:3px 11px;'
+        'font-size:0.75rem;font-weight:600;">⏸ Manual Mode · Outside 09:00–16:00 IST (Auto resumes 09:00 IST Mon–Fri)</span>',
+        unsafe_allow_html=True,
+    )
+else:
+    st.markdown(
+        '<span style="display:inline-block;background:rgba(245,158,11,0.15);color:#f59e0b;'
+        'border:1px solid rgba(245,158,11,0.35);border-radius:999px;padding:3px 11px;'
+        'font-size:0.75rem;font-weight:600;">⏸ Auto-Refresh Paused (Manual)</span>',
+        unsafe_allow_html=True,
+    )
 
-# ── TAB 1: INTRADAY (5m / 15m) ───────────────────────────────────────────────
-with tab_intra:
+
+def _render_intraday_body(src: str) -> None:
     with st.spinner("Scanning 36 NSE symbols on 5m / 15m..."):
         try:
-            payload = run_intraday_scan(force_source=src_choice)
+            payload = run_intraday_scan(force_source=src)
         except Exception as exc:
             st.error(f"Intraday scan failed: {exc}")
-            st.stop()
+            return
 
     st.markdown(
         f'<span class="pill">{payload["market_status"]}</span> &nbsp; '
@@ -294,10 +327,10 @@ with tab_intra:
     m1, m2, m3, m4 = st.columns(4)
     if nifty:
         m1.metric("NIFTY 50", f"₹{nifty['price']:,.2f}", f"{nifty['chg_pct']:+.2f}%")
-        m2.metric("NIFTY 15m Bias", nifty["htf_bias"], f"VWAP ₹{nifty['vwap']:,.2f}")
+        m2.metric("NIFTY 15m Bias", nifty["htf_bias"], f"VWAP ₹{nifty['vwap']:,.2f}", delta_color="off")
     if bn:
         m3.metric("BANKNIFTY", f"₹{bn['price']:,.2f}", f"{bn['chg_pct']:+.2f}%")
-        m4.metric("BANKNIFTY 15m Bias", bn["htf_bias"], f"VWAP ₹{bn['vwap']:,.2f}")
+        m4.metric("BANKNIFTY 15m Bias", bn["htf_bias"], f"VWAP ₹{bn['vwap']:,.2f}", delta_color="off")
 
     st.divider()
     col_buy, col_sell = st.columns(2)
@@ -363,6 +396,24 @@ with tab_intra:
         st.dataframe(df_tbl.sort_values(by=cn, ascending=asc), use_container_width=True, hide_index=True, height=460)
     if payload["skipped_symbols"]:
         st.caption(f"Skipped: {', '.join(payload['skipped_symbols'])}")
+
+
+@st.fragment(run_every=300)
+def intraday_auto_fragment(src: str, enabled: bool) -> None:
+    if not (enabled and is_auto_refresh_window()):
+        # Exit auto-refresh fragment cleanly when outside 09:00-16:00 IST
+        st.rerun()
+    _render_intraday_body(src)
+
+
+tab_intra, tab_pos = st.tabs(["⚡ Intraday (5m / 15m)", "📊 Positional Swing (1H / 1D)"])
+
+# ── TAB 1: INTRADAY (5m / 15m) ───────────────────────────────────────────────
+with tab_intra:
+    if auto_active:
+        intraday_auto_fragment(src_choice, auto_enabled)
+    else:
+        _render_intraday_body(src_choice)
 
 # ── TAB 2: POSITIONAL SWING (1H / 1D EQUITY) ─────────────────────────────────
 with tab_pos:
