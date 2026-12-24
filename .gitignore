@@ -11,3 +11,5 @@ fyersRequests.log
 *.session
 *.session-journal
 telegram_forwarder/.env
+google_service_account.json
+fib_alert_cache.json

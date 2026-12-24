@@ -29,6 +29,9 @@ import positional_scanner as pos_scanner
 import nifty100_breakout_scanner as n100_scanner
 import pattern_scanner as pat_scanner
 import htf_bo_scanner as wm_scanner
+import fib_scanner as fib_scan
+import notify_sync as ns
+import commodity_scanner as comm_scan
 
 IST = ZoneInfo("Asia/Kolkata")
 
@@ -205,6 +208,13 @@ def _sync_streamlit_secrets_to_env() -> None:
         "FYERS_ID",
         "FYERS_TOTP_SECRET",
         "FYERS_PIN",
+        "GOOGLE_SHEET_WEBHOOK_URL",
+        "GOOGLE_SHEET_URL",
+        "GOOGLE_SHEET_ID",
+        "GOOGLE_SHEET_CREDS_PATH",
+        "GOOGLE_SHEET_CREDS_JSON",
+        "TELEGRAM_BOT_TOKEN",
+        "TELEGRAM_CHAT_ID",
     ):
         try:
             if key in st.secrets and not os.getenv(key):
@@ -303,6 +313,159 @@ def run_patterns_cached() -> dict[str, Any]:
 @st.cache_data(ttl=3600, show_spinner=False)
 def run_wm_cached() -> dict[str, Any]:
     return wm_scanner.run_htf_bo_scan(save_json=False)
+
+
+@st.cache_data(ttl=1800, show_spinner=False)
+def run_fib_cached() -> dict[str, Any]:
+    _sync_streamlit_secrets_to_env()
+    return fib_scan.run_fib_scan(save_json=True)
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def run_commodity_cached() -> dict[str, Any]:
+    return comm_scan.run_commodity_scan(save_json=True)
+
+
+def build_commodity_card_html(item: dict[str, Any]) -> str:
+    dec = item.get("decimals", 2)
+    side = item["side"]
+    bias = item["bias"]
+    sc = item["score"]
+    badge_cls = "high" if sc >= 6 else ("mid" if sc >= 3 else "low")
+    accent = "#22c55e" if bias == "BULLISH" else ("#ef4444" if bias == "BEARISH" else "#f59e0b")
+    c24_cls = "pos" if item["chg_24h"] >= 0 else "neg"
+    c1h_cls = "pos" if item["chg_1h"] >= 0 else "neg"
+    spark = inline_spark_svg(item.get("spark", []), item["chg_24h"] >= 0)
+
+    div_style = (
+        "background:rgba(34,197,94,0.18);color:#22c55e;border-color:rgba(34,197,94,0.4);"
+        if item["bull_div"]
+        else "background:rgba(239,68,68,0.18);color:#ef4444;border-color:rgba(239,68,68,0.4);"
+        if item["bear_div"]
+        else ""
+    )
+    bo_style = (
+        "background:rgba(34,197,94,0.18);color:#22c55e;border-color:rgba(34,197,94,0.4);"
+        if "BO" in item["bo_status"]
+        else "background:rgba(239,68,68,0.18);color:#ef4444;border-color:rgba(239,68,68,0.4);"
+        if "BD" in item["bo_status"]
+        else ""
+    )
+    pat_tags = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in item["patterns"]) or '<span class="tag muted">No candle pattern</span>'
+    cross_tag = '<span class="tag" style="color:#22c55e;">MACD Cross ↑</span>' if item["cross_up"] else ('<span class="tag" style="color:#ef4444;">MACD Cross ↓</span>' if item["cross_dn"] else "")
+
+    return (
+        f'<article class="setup-card {side}" style="margin-bottom:12px;">'
+        f'  <div class="card-top">'
+        f'    <div class="rank-sym">'
+        f'      <div>'
+        f'        <div class="sym-row"><span class="sym">{html.escape(item["name"])}</span><span class="sector">{html.escape(item["yf"])}</span></div>'
+        f'        <div class="sub-row">'
+        f'          <span class="ltp">{item["price"]:.{dec}f} <span class="muted">{html.escape(item["unit"])}</span></span>'
+        f'          <span class="{c1h_cls}">1H {item["chg_1h"]:+.2f}%</span>'
+        f'          <span class="{c24_cls}">24H {item["chg_24h"]:+.2f}%</span>'
+        f'          <span class="muted">RSI {item["rsi14"]:.1f}</span>'
+        f'        </div>'
+        f'      </div>'
+        f'    </div>'
+        f'    <div class="score-wrap">'
+        f'      <div class="score-badge {badge_cls}">{sc}<span>/10</span></div>'
+        f'      <div class="side-pill" style="color:{accent}">{html.escape(bias)}</div>'
+        f'    </div>'
+        f'  </div>'
+        f'  <div class="mid-row">'
+        f'    <div class="tags">'
+        f'      <span class="tag" style="{div_style}">MACD: {html.escape(item["div_label"])}</span>'
+        f'      <span class="tag" style="{bo_style}">{html.escape(item["bo_status"])}</span>'
+        f'      {cross_tag}{pat_tags}'
+        f'    </div>'
+        f'    <div class="spark">{spark}</div>'
+        f'  </div>'
+        f'  <div style="font-size:0.74rem;color:#cbd5e1;margin-bottom:7px;line-height:1.35;"><strong>Reason:</strong> {html.escape(item["reason"])}</div>'
+        f'  <div class="levels-grid">'
+        f'    <div><label>Entry</label><strong>{item["entry"]:.{dec}f}</strong></div>'
+        f'    <div><label>Stop-Loss</label><strong class="sl-txt">{item["sl"]:.{dec}f}</strong></div>'
+        f'    <div><label>TP1 (1.5R)</label><strong class="tp-txt">{item["tp1"]:.{dec}f}</strong></div>'
+        f'    <div><label>TP2 (2.5R)</label><strong class="tp-txt">{item["tp2"]:.{dec}f}</strong></div>'
+        f'    <div><label>20H H / L</label><strong style="font-size:0.72rem;">{item["h20"]:.{dec}f} / {item["l20"]:.{dec}f}</strong></div>'
+        f'  </div>'
+        f'  <div class="card-foot">'
+        f'    <div>MACD {item["macd"]:.4f} · Sig {item["macd_signal"]:.4f} · Hist {item["macd_hist"]:+.4f} · {html.escape(item["last_bar_ist"])}</div>'
+        f'    <div><span class="tv-code">{html.escape(item["tv"])}</span> <span class="tv-code">{html.escape(item["mcx_hint"])}</span></div>'
+        f'  </div>'
+        f'</article>'
+    )
+
+
+def build_fib_card_html(rank: int, item: dict[str, Any], side: str) -> str:
+    sc = item["score"]
+    badge_cls = "high" if sc >= 7 else ("mid" if sc >= 5 else "low")
+    accent = "#22c55e" if side == "buy" else "#ef4444"
+    label = f"{item['tf']} · {'BO UP' if side=='buy' else 'BD DOWN'}"
+    chg_cls = "pos" if item["chg1d"] >= 0 else "neg"
+    rs_cls = "pos" if item["rs20"] >= 0 else "neg"
+    tags = [item["status"], f"Ret {item['ret_pct']:.1f}%"] + item["patterns"][:3]
+    if item["bo_ready"]:
+        tags.append("READY TRIGGER")
+    tags_html = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in tags)
+    # Visual bar showing position within 55%-84% retracement zone (61.8-78.6 highlighted)
+    pct_pos = max(0.0, min(100.0, (item["ret_pct"] - 50.0) / 35.0 * 100.0))
+    zone_bar = (
+        '<div style="position:relative;height:6px;background:#1e293b;border-radius:999px;margin:6px 0 7px;">'
+        '  <div style="position:absolute;left:33.7%;width:48%;height:100%;background:rgba(245,158,11,0.42);border-radius:999px;"></div>'
+        f'  <div style="position:absolute;left:{pct_pos:.1f}%;top:-3px;width:12px;height:12px;border-radius:50%;'
+        f'background:{accent};border:2px solid #fff;transform:translateX(-50%);"></div>'
+        '</div>'
+    )
+    return (
+        f'<article class="setup-card {side}">'
+        f'  <div class="card-top">'
+        f'    <div class="rank-sym">'
+        f'      <span class="rank">#{rank}</span>'
+        f'      <div>'
+        f'        <div class="sym-row"><span class="sym">{html.escape(item["symbol"])}</span><span class="sector">{html.escape(item["sector"])}</span></div>'
+        f'        <div class="sub-row">'
+        f'          <span class="ltp">₹{item["price"]:,.2f}</span>'
+        f'          <span class="{chg_cls}">{item["chg1d"]:+.2f}%</span>'
+        f'          <span class="{rs_cls}">RS20 {item["rs20"]:+.1f}%</span>'
+        f'          <span class="muted">RSI {item["rsi14"]:.1f}</span>'
+        f'        </div>'
+        f'      </div>'
+        f'    </div>'
+        f'    <div class="score-wrap">'
+        f'      <div class="score-badge {badge_cls}">{sc}<span>/10</span></div>'
+        f'      <div class="side-pill" style="color:{accent}">{html.escape(label)}</div>'
+        f'    </div>'
+        f'  </div>'
+        f'  <div class="mid-row"><div class="tags">{tags_html}</div></div>'
+        f'  {zone_bar}'
+        f'  <div style="font-size:0.74rem;color:#cbd5e1;margin-bottom:7px;line-height:1.35;"><strong>Reason:</strong> {html.escape(item["reason"])}</div>'
+        f'  <div class="levels-grid">'
+        f'    <div><label>Fib 61.8 / 78.6</label><strong style="font-size:0.74rem;">₹{item["fib_618"]:,.1f} / ₹{item["fib_786"]:,.1f}</strong></div>'
+        f'    <div><label>Stop-Loss</label><strong class="sl-txt">₹{item["sl"]:,.2f}</strong></div>'
+        f'    <div><label>TP1 (Fib 38.2)</label><strong class="tp-txt">₹{item["tp1"]:,.2f}</strong></div>'
+        f'    <div><label>TP2</label><strong class="tp-txt">₹{item["tp2"]:,.2f}</strong></div>'
+        f'    <div><label>R:R</label><strong>1:{item["rr"]:.2f}</strong></div>'
+        f'  </div>'
+        f'  <div class="card-foot">'
+        f'    <div>{html.escape(item["trigger_label"])} · {html.escape(item["last_bar"])}</div>'
+        f'    <div><span class="tv-code">NSE:{html.escape(item["symbol"])}</span></div>'
+        f'  </div>'
+        f'</article>'
+    )
+
+
+def render_fib_panel(title: str, subtitle: str, items: list[dict[str, Any]], side: str) -> None:
+    cards = "".join(build_fib_card_html(i, it, side) for i, it in enumerate(items, 1))
+    if not cards:
+        cards = '<div class="muted" style="padding:8px 2px;">No qualifying Fib 61.8–78.6 setups match this filter.</div>'
+    st.markdown(
+        f'<div class="col-panel">'
+        f'  <div class="col-head {side}"><h3>{html.escape(title)}</h3><span class="col-sub">{html.escape(subtitle)}</span></div>'
+        f'  {cards}'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
 
 
 def build_wm_card_html(rank: int, item: dict[str, Any], side: str) -> str:
@@ -718,12 +881,14 @@ def intraday_auto_fragment(src: str, enabled: bool) -> None:
     _render_intraday_body(src)
 
 
-tab_intra, tab_pos, tab_n100, tab_pat, tab_wm = st.tabs([
+tab_intra, tab_pos, tab_n100, tab_pat, tab_wm, tab_fib, tab_comm = st.tabs([
     "⚡ Intraday (5m / 15m)",
     "📊 Positional Swing (1H / 1D)",
     "🗓 NIFTY 100 Monthly (15–30D)",
     "🕯 Patterns (1D / 1H)",
     "🚀 Weekly/Monthly BO-BD",
+    "📐 Fib 61–78 (1H / 1D)",
+    "🛢 Commodity (1H)",
 ])
 
 # ── TAB 1: INTRADAY (5m / 15m) ───────────────────────────────────────────────
@@ -1138,6 +1303,178 @@ with tab_wm:
             st.info("No other DOWN possibilities.")
     if wm["skipped"]:
         st.caption(f"Skipped: {', '.join(wm['skipped'])}")
+
+# ── TAB 6: FIBONACCI 61.8% - 78.6% GOLDEN POCKET (1H / 1D) ───────────────────
+with tab_fib:
+    with st.spinner("Scanning NIFTY 100 for Fib 61.8%–78.6% Golden Pocket setups (1H/1D)..."):
+        try:
+            fib = run_fib_cached()
+        except Exception as exc:
+            st.error(f"Fib 61–78 scan failed: {exc}")
+            st.stop()
+
+    sync_st = ns.status_summary()
+    top_l, top_r = st.columns([2.2, 2.0], vertical_alignment="center")
+    with top_l:
+        tf_filt = st.radio("Timeframe filter", ["All (1D + 1H)", "1D only", "1H only"], horizontal=True, label_visibility="collapsed", key="fib_tf")
+    with top_r:
+        b_gs, b_tg = st.columns(2)
+        with b_gs:
+            if st.button("📤 Sync Google Sheet", use_container_width=True, key="fib_gs_btn"):
+                try:
+                    res = ns.sync_fib_to_google_sheet(fib)
+                    st.success(f"Synced {res['rows_written']} rows → {res['sheet_title']} ({res['worksheet']})")
+                except Exception as exc:
+                    st.warning(f"Google Sheet setup needed: {exc}")
+        with b_tg:
+            if st.button("📲 Send Telegram Alert", use_container_width=True, key="fib_tg_btn"):
+                try:
+                    res = ns.send_telegram_fib_alert(fib, force=True)
+                    st.success("Telegram alert sent!" if not res.get("skipped") else res.get("reason", "Skipped"))
+                except Exception as exc:
+                    st.warning(f"Telegram setup needed: {exc}")
+
+    gs_badge = '<span class="pill-green">● Sheet Ready</span>' if sync_st["google_sheets_ready"] else '<span class="pill-muted">Sheet: Add .env keys</span>'
+    tg_badge = '<span class="pill-green">● Telegram Ready</span>' if sync_st["telegram_ready"] else '<span class="pill-muted">Telegram: Add .env keys</span>'
+
+    def _flt(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        if tf_filt == "1D only":
+            return [x for x in items if x["tf"] == "1D"]
+        if tf_filt == "1H only":
+            return [x for x in items if x["tf"] == "1H"]
+        return items
+
+    hp_up_f = _flt(fib["high_prob_up"])
+    hp_dn_f = _flt(fib["high_prob_down"])
+    ot_up_f = _flt(fib["other_up"])
+    ot_dn_f = _flt(fib["other_down"])
+
+    st.markdown(
+        f'<div class="idx-bar">'
+        f'  <div class="idx-pill"><span class="idx-name">Golden Pocket 61.8%–78.6%</span>'
+        f'    <span class="pos">{len(hp_up_f)} UP (BO)</span> · <span class="neg">{len(hp_dn_f)} DOWN (BD)</span>'
+        f'    <span class="muted">{fib["analyzed"]} stocks · {html.escape(fib["generated_at"])}</span>'
+        f'  </div>'
+        f'  <div class="idx-pill">{gs_badge} {tg_badge}</div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+    fc1, fc2 = st.columns(2)
+    with fc1:
+        render_fib_panel(
+            f"▲ Top {len(hp_up_f)} Fib 61–78 BUY (Ready for BO)",
+            "Amber bar = 61.8%–78.6% zone · Candle + Trigger",
+            hp_up_f,
+            "buy",
+        )
+    with fc2:
+        render_fib_panel(
+            f"▼ Top {len(hp_dn_f)} Fib 61–78 SELL (Ready for BD)",
+            "Amber bar = 61.8%–78.6% zone · Candle + Trigger",
+            hp_dn_f,
+            "sell",
+        )
+
+    st.divider()
+    st.markdown("#### 👀 Other Fib 61–78 Watchlist Possibilities (Separate Tables)")
+    fo1, fo2 = st.columns(2)
+    with fo1:
+        st.markdown(f"##### ▲ Other UP Watchlist ({len(ot_up_f)})")
+        if ot_up_f:
+            st.dataframe(
+                pd.DataFrame([
+                    {
+                        "Symbol": r["symbol"], "TF": r["tf"], "Score": f"{r['score']}/10",
+                        "Status": r["status"], "Ret %": r["ret_pct"], "Fib61.8": r["fib_618"],
+                        "Fib78.6": r["fib_786"], "LTP": r["price"], "Candles": ", ".join(r["patterns"][:2]),
+                        "Reason": r["reason"],
+                    }
+                    for r in ot_up_f
+                ]),
+                use_container_width=True, hide_index=True, height=340,
+            )
+        else:
+            st.info("No other UP Fib setups for this filter.")
+    with fo2:
+        st.markdown(f"##### ▼ Other DOWN Watchlist ({len(ot_dn_f)})")
+        if ot_dn_f:
+            st.dataframe(
+                pd.DataFrame([
+                    {
+                        "Symbol": r["symbol"], "TF": r["tf"], "Score": f"{r['score']}/10",
+                        "Status": r["status"], "Ret %": r["ret_pct"], "Fib61.8": r["fib_618"],
+                        "Fib78.6": r["fib_786"], "LTP": r["price"], "Candles": ", ".join(r["patterns"][:2]),
+                        "Reason": r["reason"],
+                    }
+                    for r in ot_dn_f
+                ]),
+                use_container_width=True, hide_index=True, height=340,
+            )
+        else:
+            st.info("No other DOWN Fib setups for this filter.")
+    if fib["skipped"]:
+        st.caption(f"Skipped: {', '.join(fib['skipped'])}")
+
+# ── TAB 7: COMMODITY (GOLD, SILVER, CRUDE OIL, NATURAL GAS — 1H) ─────────────
+with tab_comm:
+    with st.spinner("Scanning Gold, Silver, Crude Oil & Natural Gas on 1H..."):
+        try:
+            comm = run_commodity_cached()
+        except Exception as exc:
+            st.error(f"Commodity 1H scan failed: {exc}")
+            st.stop()
+
+    st.markdown(
+        f'<div class="idx-bar">'
+        f'  <div class="idx-pill"><span class="idx-name">Commodities (1H)</span>'
+        f'    <span>Gold · Silver · Crude Oil · Natural Gas</span>'
+        f'    <span class="muted">MACD(12,26,9) Divergence + 20H BO/BD + Patterns</span>'
+        f'  </div>'
+        f'  <div class="idx-pill"><span class="muted">{html.escape(comm["data_source"])} · Updated {html.escape(comm["generated_at"])}</span></div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+    items = comm.get("items", [])
+    if len(items) >= 2:
+        cc1, cc2 = st.columns(2)
+        for i, item in enumerate(items):
+            with (cc1 if i % 2 == 0 else cc2):
+                st.markdown(build_commodity_card_html(item), unsafe_allow_html=True)
+    else:
+        for item in items:
+            st.markdown(build_commodity_card_html(item), unsafe_allow_html=True)
+
+    st.markdown("#### Side-by-Side Commodity Summary (1H)")
+    st.dataframe(
+        pd.DataFrame([
+            {
+                "Commodity": r["name"],
+                "Ticker": r["yf"],
+                "Price": f"{r['price']:.{r['decimals']}f} {r['unit']}",
+                "1H %": r["chg_1h"],
+                "24H %": r["chg_24h"],
+                "Bias": r["bias"],
+                "Score": f"{r['score']}/10",
+                "MACD Div": r["div_label"],
+                "BO / BD": r["bo_status"],
+                "RSI14": r["rsi14"],
+                "MACD Hist": r["macd_hist"],
+                "Patterns": ", ".join(r["patterns"]) or "None",
+                "SL": r["sl"],
+                "TP2": r["tp2"],
+                "MCX Ref": r["mcx_hint"],
+            }
+            for r in items
+        ]),
+        use_container_width=True,
+        hide_index=True,
+    )
+    st.caption(
+        "Global COMEX / NYMEX futures benchmarks in USD for direction, MACD divergence & patterns — "
+        "always verify exact INR execution price & contract expiry on your MCX chart."
+    )
 
 st.caption(
     "Educational & market-tracking dashboard only — not SEBI investment advice. "
