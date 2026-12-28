@@ -122,6 +122,8 @@ def sync_fib_to_google_sheet(payload: dict[str, Any], worksheet_name: str = "Fib
     ]
     if creds_json:
         info = json.loads(creds_json)
+        if isinstance(info.get("private_key"), str):
+            info["private_key"] = info["private_key"].replace("\\n", "\n")
         creds = Credentials.from_service_account_info(info, scopes=scopes)
     else:
         creds = Credentials.from_service_account_file(creds_path, scopes=scopes)

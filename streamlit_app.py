@@ -16,6 +16,7 @@ Data Priority:
 from __future__ import annotations
 
 import html
+import json
 import os
 from datetime import datetime, time as dtime
 from typing import Any
@@ -208,7 +209,9 @@ def _sync_streamlit_secrets_to_env() -> None:
         "FYERS_SECRET_KEY",
         "FYERS_REDIRECT_URI",
         "FYERS_ID",
+        "FYERS_CLIENT_ID",
         "FYERS_TOTP_SECRET",
+        "TOTP_KEY",
         "FYERS_PIN",
         "GOOGLE_SHEET_WEBHOOK_URL",
         "GOOGLE_SHEET_URL",
@@ -223,6 +226,26 @@ def _sync_streamlit_secrets_to_env() -> None:
                 os.environ[key] = str(st.secrets[key])
         except Exception:
             break
+
+    # Support common alternate secret names without forcing users to rename keys
+    if not os.getenv("FYERS_ID") and os.getenv("FYERS_CLIENT_ID"):
+        os.environ["FYERS_ID"] = os.environ["FYERS_CLIENT_ID"]
+    if not os.getenv("FYERS_TOTP_SECRET") and os.getenv("TOTP_KEY"):
+        os.environ["FYERS_TOTP_SECRET"] = os.environ["TOTP_KEY"]
+
+    # Support Streamlit's standard [gcp_service_account] TOML table in st.secrets
+    if not os.getenv("GOOGLE_SHEET_CREDS_JSON"):
+        try:
+            if "gcp_service_account" in st.secrets:
+                sa_dict = dict(st.secrets["gcp_service_account"])
+                if "private_key" in sa_dict and isinstance(sa_dict["private_key"], str):
+                    sa_dict["private_key"] = sa_dict["private_key"].replace("\\n", "\n")
+                os.environ["GOOGLE_SHEET_CREDS_JSON"] = json.dumps(sa_dict)
+        except Exception:
+            pass
+
+
+_sync_streamlit_secrets_to_env()
 
 
 @st.cache_data(ttl=285, show_spinner=False)
@@ -1317,6 +1340,7 @@ with tab_wm:
 
 # ── TAB 6: FIBONACCI 61.8% - 78.6% GOLDEN POCKET (1H / 1D) ───────────────────
 with tab_fib:
+    _sync_streamlit_secrets_to_env()
     with st.spinner("Scanning NIFTY 100 for Fib 61.8%–78.6% Golden Pocket setups (1H/1D)..."):
         try:
             fib = run_fib_cached()
