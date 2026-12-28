@@ -32,6 +32,8 @@ import htf_bo_scanner as wm_scanner
 import fib_scanner as fib_scan
 import notify_sync as ns
 import commodity_scanner as comm_scan
+import paper_trader as pt
+import bulk_block_scanner as bb_scan
 
 IST = ZoneInfo("Asia/Kolkata")
 
@@ -322,20 +324,24 @@ def run_fib_cached() -> dict[str, Any]:
 
 
 @st.cache_data(ttl=300, show_spinner=False)
-def run_commodity_cached() -> dict[str, Any]:
-    return comm_scan.run_commodity_scan(save_json=True)
+def run_commodity_cached(force_source: str = "auto") -> dict[str, Any]:
+    _sync_streamlit_secrets_to_env()
+    return comm_scan.run_commodity_scan(force_source=force_source, save_json=True)
 
 
 def build_commodity_card_html(item: dict[str, Any]) -> str:
-    dec = item.get("decimals", 2)
+    dec = item.get("decimals", 0)
     side = item["side"]
     bias = item["bias"]
     sc = item["score"]
     badge_cls = "high" if sc >= 6 else ("mid" if sc >= 3 else "low")
     accent = "#22c55e" if bias == "BULLISH" else ("#ef4444" if bias == "BEARISH" else "#f59e0b")
-    c24_cls = "pos" if item["chg_24h"] >= 0 else "neg"
+    cd_cls = "pos" if item["chg_day"] >= 0 else "neg"
     c1h_cls = "pos" if item["chg_1h"] >= 0 else "neg"
-    spark = inline_spark_svg(item.get("spark", []), item["chg_24h"] >= 0)
+    v_cls = "pos" if item["vwap_diff"] >= 0 else "neg"
+    v_arr = "▲ Above" if item["vwap_diff"] >= 0 else "▼ Below"
+    spark = inline_spark_svg(item.get("spark", []), item["chg_day"] >= 0)
+    src_badge = '<span class="pill-green" style="font-size:0.65rem;padding:1px 7px;">EXACT MCX</span>' if item.get("exact_mcx") else '<span class="pill-amber" style="font-size:0.65rem;padding:1px 7px;">INR PARITY</span>'
 
     div_style = (
         "background:rgba(34,197,94,0.18);color:#22c55e;border-color:rgba(34,197,94,0.4);"
@@ -353,19 +359,22 @@ def build_commodity_card_html(item: dict[str, Any]) -> str:
     )
     pat_tags = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in item["patterns"]) or '<span class="tag muted">No candle pattern</span>'
     cross_tag = '<span class="tag" style="color:#22c55e;">MACD Cross ↑</span>' if item["cross_up"] else ('<span class="tag" style="color:#ef4444;">MACD Cross ↓</span>' if item["cross_dn"] else "")
+    fib_tag = f'<span class="tag">Fib: {html.escape(item["fib_label"])}</span>' if item.get("fib_info") else ""
 
     return (
         f'<article class="setup-card {side}" style="margin-bottom:12px;">'
         f'  <div class="card-top">'
         f'    <div class="rank-sym">'
         f'      <div>'
-        f'        <div class="sym-row"><span class="sym">{html.escape(item["name"])}</span><span class="sector">{html.escape(item["yf"])}</span></div>'
+        f'        <div class="sym-row"><span class="sym">{html.escape(item["name"])}</span><span class="sector">{html.escape(item["contract"])}</span> {src_badge}</div>'
         f'        <div class="sub-row">'
-        f'          <span class="ltp">{item["price"]:.{dec}f} <span class="muted">{html.escape(item["unit"])}</span></span>'
+        f'          <span class="ltp">₹{item["price"]:,.{dec}f} <span class="muted">({html.escape(item["unit"])})</span></span>'
         f'          <span class="{c1h_cls}">1H {item["chg_1h"]:+.2f}%</span>'
-        f'          <span class="{c24_cls}">24H {item["chg_24h"]:+.2f}%</span>'
+        f'          <span class="{cd_cls}">Day {item["chg_day"]:+.2f}%</span>'
         f'          <span class="muted">RSI {item["rsi14"]:.1f}</span>'
+        f'          <span class="muted">1D: <strong>{html.escape(item["d_bias"])}</strong></span>'
         f'        </div>'
+        f'        <div style="font-size:0.75rem;margin-top:2px;"><span class="{v_cls}">{v_arr} VWAP ₹{item["vwap"]:,.{dec}f} ({item["vwap_diff"]:+,.{dec}f})</span> · <span class="muted">{html.escape(item["lot_note"])}</span></div>'
         f'      </div>'
         f'    </div>'
         f'    <div class="score-wrap">'
@@ -377,21 +386,21 @@ def build_commodity_card_html(item: dict[str, Any]) -> str:
         f'    <div class="tags">'
         f'      <span class="tag" style="{div_style}">MACD: {html.escape(item["div_label"])}</span>'
         f'      <span class="tag" style="{bo_style}">{html.escape(item["bo_status"])}</span>'
-        f'      {cross_tag}{pat_tags}'
+        f'      {cross_tag}{fib_tag}{pat_tags}'
         f'    </div>'
         f'    <div class="spark">{spark}</div>'
         f'  </div>'
         f'  <div style="font-size:0.74rem;color:#cbd5e1;margin-bottom:7px;line-height:1.35;"><strong>Reason:</strong> {html.escape(item["reason"])}</div>'
         f'  <div class="levels-grid">'
-        f'    <div><label>Entry</label><strong>{item["entry"]:.{dec}f}</strong></div>'
-        f'    <div><label>Stop-Loss</label><strong class="sl-txt">{item["sl"]:.{dec}f}</strong></div>'
-        f'    <div><label>TP1 (1.5R)</label><strong class="tp-txt">{item["tp1"]:.{dec}f}</strong></div>'
-        f'    <div><label>TP2 (2.5R)</label><strong class="tp-txt">{item["tp2"]:.{dec}f}</strong></div>'
-        f'    <div><label>20H H / L</label><strong style="font-size:0.72rem;">{item["h20"]:.{dec}f} / {item["l20"]:.{dec}f}</strong></div>'
+        f'    <div><label>Entry</label><strong>₹{item["entry"]:,.{dec}f}</strong></div>'
+        f'    <div><label>Stop-Loss</label><strong class="sl-txt">₹{item["sl"]:,.{dec}f}</strong></div>'
+        f'    <div><label>TP1 (1.5R)</label><strong class="tp-txt">₹{item["tp1"]:,.{dec}f}</strong></div>'
+        f'    <div><label>TP2 (2.5R)</label><strong class="tp-txt">₹{item["tp2"]:,.{dec}f}</strong></div>'
+        f'    <div><label>20H H / L</label><strong style="font-size:0.72rem;">₹{item["h20"]:,.{dec}f} / ₹{item["l20"]:,.{dec}f}</strong></div>'
         f'  </div>'
         f'  <div class="card-foot">'
-        f'    <div>MACD {item["macd"]:.4f} · Sig {item["macd_signal"]:.4f} · Hist {item["macd_hist"]:+.4f} · {html.escape(item["last_bar_ist"])}</div>'
-        f'    <div><span class="tv-code">{html.escape(item["tv"])}</span> <span class="tv-code">{html.escape(item["mcx_hint"])}</span></div>'
+        f'    <div>MACD {item["macd"]:.1f} · Sig {item["macd_signal"]:.1f} · Hist {item["macd_hist"]:+.1f} · {html.escape(item["last_bar_ist"])}</div>'
+        f'    <div><span class="tv-code">{html.escape(item["tv"])}</span></div>'
         f'  </div>'
         f'</article>'
     )
@@ -881,14 +890,16 @@ def intraday_auto_fragment(src: str, enabled: bool) -> None:
     _render_intraday_body(src)
 
 
-tab_intra, tab_pos, tab_n100, tab_pat, tab_wm, tab_fib, tab_comm = st.tabs([
+tab_intra, tab_pos, tab_n100, tab_pat, tab_wm, tab_fib, tab_comm, tab_paper, tab_deals = st.tabs([
     "⚡ Intraday (5m / 15m)",
     "📊 Positional Swing (1H / 1D)",
     "🗓 NIFTY 100 Monthly (15–30D)",
     "🕯 Patterns (1D / 1H)",
     "🚀 Weekly/Monthly BO-BD",
     "📐 Fib 61–78 (1H / 1D)",
-    "🛢 Commodity (1H)",
+    "🛢 MCX Commodity (INR)",
+    "📝 Paper Trade & Report",
+    "🏦 Bulk & Block Deals",
 ])
 
 # ── TAB 1: INTRADAY (5m / 15m) ───────────────────────────────────────────────
@@ -1416,27 +1427,51 @@ with tab_fib:
     if fib["skipped"]:
         st.caption(f"Skipped: {', '.join(fib['skipped'])}")
 
-# ── TAB 7: COMMODITY (GOLD, SILVER, CRUDE OIL, NATURAL GAS — 1H) ─────────────
+# ── TAB 7: INDIAN MCX COMMODITY (GOLD, SILVER, CRUDEOIL, NATURALGAS — INR ₹) ──
 with tab_comm:
-    with st.spinner("Scanning Gold, Silver, Crude Oil & Natural Gas on 1H..."):
+    with st.spinner("Scanning Indian MCX Gold, Silver, Crude Oil & Natural Gas (1H / 1D)..."):
         try:
-            comm = run_commodity_cached()
+            comm = run_commodity_cached(force_source=src_choice)
         except Exception as exc:
-            st.error(f"Commodity 1H scan failed: {exc}")
+            st.error(f"MCX Commodity scan failed: {exc}")
             st.stop()
 
-    st.markdown(
-        f'<div class="idx-bar">'
-        f'  <div class="idx-pill"><span class="idx-name">Commodities (1H)</span>'
-        f'    <span>Gold · Silver · Crude Oil · Natural Gas</span>'
-        f'    <span class="muted">MACD(12,26,9) Divergence + 20H BO/BD + Patterns</span>'
-        f'  </div>'
-        f'  <div class="idx-pill"><span class="muted">{html.escape(comm["data_source"])} · Updated {html.escape(comm["generated_at"])}</span></div>'
-        f'</div>',
-        unsafe_allow_html=True,
-    )
+    cm_l, cm_r = st.columns([2.4, 1.8], vertical_alignment="center")
+    with cm_l:
+        st.markdown(
+            f'<div class="idx-bar" style="margin:0;">'
+            f'  <div class="idx-pill"><span class="idx-name">🇮🇳 {html.escape(comm["market"])}</span>'
+            f'    <span class="muted">{html.escape(comm["data_source"])} · {html.escape(comm["generated_at"])}</span>'
+            f'  </div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+    with cm_r:
+        mb1, mb2 = st.columns(2)
+        with mb1:
+            if st.button("🤖 Paper-Trade MCX", use_container_width=True, key="mcx_pt_btn"):
+                cnt = 0
+                for r in comm.get("items", []):
+                    if r["bias"] != "NEUTRAL":
+                        tid = pt.add_paper_trade(
+                            "INTRADAY", "Tab 7: MCX Commodity", r["symbol"],
+                            "BUY" if r["side"] == "buy" else "SELL",
+                            r["entry"], r["sl"], r["tp1"], r["tp2"], r["rr"], r["score"],
+                            f"MCX 1H | {r['reason']}",
+                        )
+                        if tid:
+                            cnt += 1
+                st.success(f"Added {cnt} MCX paper trade(s) to Tab 8!")
+        with mb2:
+            if st.button("📲 Telegram MCX", use_container_width=True, key="mcx_tg_btn"):
+                try:
+                    ns.send_telegram_commodity_alert(comm)
+                    st.success("MCX Telegram alert sent!")
+                except Exception as exc:
+                    st.warning(f"Telegram error: {exc}")
 
     items = comm.get("items", [])
+    st.write("")
     if len(items) >= 2:
         cc1, cc2 = st.columns(2)
         for i, item in enumerate(items):
@@ -1446,35 +1481,404 @@ with tab_comm:
         for item in items:
             st.markdown(build_commodity_card_html(item), unsafe_allow_html=True)
 
-    st.markdown("#### Side-by-Side Commodity Summary (1H)")
+    st.markdown("#### Side-by-Side MCX India Commodity Summary (INR ₹)")
     st.dataframe(
         pd.DataFrame([
             {
                 "Commodity": r["name"],
-                "Ticker": r["yf"],
-                "Price": f"{r['price']:.{r['decimals']}f} {r['unit']}",
+                "Contract": r["contract"],
+                "LTP (INR)": f"₹{r['price']:,.{r['decimals']}f} ({r['unit']})",
                 "1H %": r["chg_1h"],
-                "24H %": r["chg_24h"],
-                "Bias": r["bias"],
+                "Day %": r["chg_day"],
+                "1D Bias": r["d_bias"],
+                "1H Bias": r["bias"],
                 "Score": f"{r['score']}/10",
+                "VWAP": f"{'▲' if r['vwap_diff']>=0 else '▼'} ₹{r['vwap']:,.{r['decimals']}f}",
                 "MACD Div": r["div_label"],
                 "BO / BD": r["bo_status"],
-                "RSI14": r["rsi14"],
-                "MACD Hist": r["macd_hist"],
+                "Fib 61-78": r["fib_label"],
                 "Patterns": ", ".join(r["patterns"]) or "None",
-                "SL": r["sl"],
-                "TP2": r["tp2"],
-                "MCX Ref": r["mcx_hint"],
+                "SL": f"₹{r['sl']:,.{r['decimals']}f}",
+                "TP2": f"₹{r['tp2']:,.{r['decimals']}f}",
             }
             for r in items
         ]),
         use_container_width=True,
         hide_index=True,
     )
-    st.caption(
-        "Global COMEX / NYMEX futures benchmarks in USD for direction, MACD divergence & patterns — "
-        "always verify exact INR execution price & contract expiry on your MCX chart."
+    if not comm.get("exact_mcx"):
+        st.info(
+            "Currently showing **Est. MCX INR Parity** (converted from live global futures × USD/INR) because today's FYERS token isn't active yet. "
+            "Log into **FYERS API v3** (`fyers_token.json`) for **100% exact MCX futures INR candles** (`MCX:GOLD27FEBFUT`, `SILVER`, `CRUDEOIL`, `NATURALGAS`) — free!"
+        )
+
+# ── TAB 8: AUTO PAPER TRADE (BTST/STBT, INTRADAY, POSITIONAL) & GENERAL REPORT ─
+with tab_paper:
+    st.markdown(
+        '<div class="idx-bar">'
+        '  <div class="idx-pill"><span class="idx-name">Auto Paper Trading (Simulated)</span>'
+        '    <span>BTST/STBT · Intraday · Positional</span>'
+        '    <span class="muted">Zero real broker orders · Auto SL / TP1 (50% + BE) / TP2 / 15:10 SqOff</span>'
+        '  </div>'
+        '</div>',
+        unsafe_allow_html=True,
     )
+
+    a1, a2, a3, a4 = st.columns([1.1, 1.5, 1.5, 1.2], vertical_alignment="center")
+    with a1:
+        risk_inr = st.number_input("Risk / Trade (₹)", min_value=500, max_value=100000, value=5000, step=500, key="pt_risk")
+    with a2:
+        if st.button("🤖 Auto-Log All Suggestions", use_container_width=True, type="primary", key="pt_log_btn"):
+            added = pt.auto_log_all_suggestions(risk_inr=float(risk_inr))
+            pt.generate_general_report(export_files=True)
+            st.success(f"Logged — BTST/STBT: {added['BTST/STBT']} · Intraday: {added['INTRADAY']} · Positional: {added['POSITIONAL']}")
+    with a3:
+        if st.button("🔄 Check Live Prices & SL/TP", use_container_width=True, key="pt_upd_btn"):
+            with st.spinner("Checking live prices for all open paper trades..."):
+                st_upd = pt.update_live_prices()
+                pt.generate_general_report(export_files=True)
+            st.success(f"Checked {st_upd['checked']} · TP1: {st_upd['tp1_hits']} · TP2: {st_upd['tp2_hits']} · SL: {st_upd['sl_hits']} · SqOff: {st_upd['sqoff']}")
+    with a4:
+        rep_dl = pt.generate_general_report(export_files=True)
+        csv_bytes = pt.CSV_REPORT.read_bytes() if pt.CSV_REPORT.exists() else b""
+        st.download_button("📥 Download CSV", data=csv_bytes, file_name="paper_trade_report.csv", mime="text/csv", use_container_width=True)
+
+    rep = pt.generate_general_report(export_files=False)
+    ov = rep["overall"]
+    k1, k2, k3, k4, k5, k6 = st.columns(6)
+    k1.metric("Total Trades", ov["total"], f"{ov['open']} Open / {ov['closed']} Closed", delta_color="off")
+    k2.metric("Win Rate", f"{ov['win_rate']:.1f}%", f"{ov['wins']}W / {ov['losses']}L", delta_color="off")
+    k3.metric("Realized P&L", f"₹{ov['realized_pnl']:+,.0f}")
+    k4.metric("Unrealized MTM", f"₹{ov['unrealized_pnl']:+,.0f}")
+    k5.metric("Net Total P&L", f"₹{ov['net_pnl']:+,.0f}")
+    k6.metric("Profit Factor", f"{ov['profit_factor']:.2f}", f"Best: {ov['best_trade']}", delta_color="off")
+
+    st.markdown("#### General Report — Breakdown by Strategy Book")
+    cat_df = pd.DataFrame([
+        {
+            "Book": cat,
+            "Total": s["total"],
+            "Open": s["open"],
+            "Closed": s["closed"],
+            "Wins": s["wins"],
+            "Losses": s["losses"],
+            "Win %": s["win_rate"],
+            "Realized (₹)": s["realized_pnl"],
+            "MTM (₹)": s["unrealized_pnl"],
+            "Net P&L (₹)": s["net_pnl"],
+            "PF": s["profit_factor"],
+            "Best Trade": s["best_trade"],
+            "Worst Trade": s["worst_trade"],
+        }
+        for cat, s in rep["by_category"].items()
+    ])
+    st.dataframe(cat_df, use_container_width=True, hide_index=True)
+
+    pf1, pf2 = st.columns([1.2, 1.2])
+    with pf1:
+        cat_filt = st.selectbox("Filter Book", ["ALL", "BTST/STBT", "INTRADAY", "POSITIONAL"], key="pt_cat_f")
+    with pf2:
+        stat_filt = st.selectbox("Filter Status", ["ALL", "OPEN", "TP1_HIT", "TP2_HIT", "SL_HIT", "SQOFF", "CLOSED"], key="pt_st_f")
+
+    all_t = pt.list_trades(category=cat_filt, status=stat_filt)
+    open_t = [t for t in all_t if t["status"] in ("OPEN", "TP1_HIT")]
+    closed_t = [t for t in all_t if t["status"] not in ("OPEN", "TP1_HIT")]
+
+    st.markdown(f"#### 🟢 Active Open Paper Trades ({len(open_t)})")
+    if open_t:
+        st.dataframe(
+            pd.DataFrame([
+                {
+                    "ID": f"#{t['id']}",
+                    "Book": t["category"],
+                    "Symbol": t["symbol"],
+                    "Side": t["side"],
+                    "Qty (Rem)": f"{t['qty']} ({t['rem_qty']})",
+                    "Entry": t["entry_price"],
+                    "LTP": t["last_ltp"],
+                    "SL": t["current_sl"],
+                    "TP1": t["tp1"],
+                    "TP2": t["tp2"],
+                    "R:R": f"1:{t['rr']:.2f}",
+                    "Status": t["status"],
+                    "MTM (₹)": t["unrealized_pnl"],
+                    "Trade Time": t["entry_time_ist"],
+                    "Comment / Reason": t["comment"],
+                }
+                for t in open_t
+            ]),
+            use_container_width=True,
+            hide_index=True,
+            height=300,
+        )
+        with st.expander("Manual Close an Open Trade"):
+            mc1, mc2, mc3 = st.columns([1.2, 1, 2])
+            with mc1:
+                close_id = st.selectbox("Trade ID", [t["id"] for t in open_t], format_func=lambda x: f"#{x}", key="pt_cid")
+            with mc2:
+                close_px = st.number_input("Exit Px (0=LTP)", min_value=0.0, value=0.0, key="pt_cpx")
+            with mc3:
+                close_note = st.text_input("Optional comment", placeholder="e.g. Profit booked early", key="pt_cnote")
+            if st.button("Close Selected Trade", key="pt_cbtn"):
+                if pt.close_trade_manual(int(close_id), exit_price=close_px if close_px > 0 else None, note=close_note):
+                    pt.generate_general_report(export_files=True)
+                    st.success(f"Closed trade #{close_id}")
+                    st.rerun()
+    else:
+        st.info("No open paper trades yet — click **🤖 Auto-Log All Suggestions** above to populate BTST/STBT, Intraday & Positional trades.")
+
+    st.markdown(f"#### 📘 Closed Trade Journal ({len(closed_t)})")
+    if closed_t:
+        st.dataframe(
+            pd.DataFrame([
+                {
+                    "ID": f"#{t['id']}",
+                    "Book": t["category"],
+                    "Symbol": t["symbol"],
+                    "Side": t["side"],
+                    "Qty": t["qty"],
+                    "Entry": t["entry_price"],
+                    "Exit": t["exit_price"],
+                    "SL": t["orig_sl"],
+                    "TP1": t["tp1"],
+                    "TP2": t["tp2"],
+                    "Status": t["status"],
+                    "Realized (₹)": t["realized_pnl"],
+                    "Entry Time": t["entry_time_ist"],
+                    "Exit Time": t["exit_time_ist"],
+                    "Comment / Reason": t["comment"],
+                }
+                for t in closed_t
+            ]),
+            use_container_width=True,
+            hide_index=True,
+            height=280,
+        )
+    else:
+        st.caption("No closed trades yet — trades auto-close when SL, TP2, or 15:10 IST Intraday square-off hits.")
+
+    with st.expander("Danger Zone — Reset Paper Trade Journal"):
+        if st.button("🗑 Clear All Paper Trades", key="pt_reset_btn"):
+            pt.reset_all_trades()
+            pt.generate_general_report(export_files=True)
+            st.warning("All paper trades cleared.")
+            st.rerun()
+
+# ── TAB 9: PURE OFFICIAL NSE BULK & BLOCK DEALS (DAILY UPDATE ONCE) ──────────
+with tab_deals:
+    st.markdown(
+        '<div class="idx-bar">'
+        '  <div class="idx-pill"><span class="idx-name">Pure NSE Bulk &amp; Block Deals</span>'
+        '    <span>100% Verbatim Exchange Disclosures</span>'
+        '    <span class="muted">Zero edited/mocked rows · Auto-updates once daily (re-checks after 18:30 IST)</span>'
+        '  </div>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+
+    dc1, dc2, dc3, dc4, dc5 = st.columns([1.6, 0.9, 1.0, 1.25, 1.15], vertical_alignment="bottom")
+    with dc1:
+        deal_q = st.text_input("Search Symbol / Security / Client", placeholder="e.g. DIVISLAB, SBI, VALIANT", key="bb_q")
+    with dc2:
+        deal_bs = st.selectbox("Buy / Sell", ["ALL", "BUY", "SELL"], key="bb_bs")
+    with dc3:
+        deal_uni = st.selectbox("Universe", ["ALL", "NIFTY 100 Only"], key="bb_uni")
+    with dc4:
+        force_bb = st.button("🔄 Refresh from NSE", use_container_width=True, type="primary", key="bb_refresh_btn")
+    with dc5:
+        st.link_button("Official NSE Page ↗", bb_scan.NSE_REPORT_URL, use_container_width=True)
+
+    with st.spinner("Loading official NSE Bulk & Block Deals..."):
+        bb_data = bb_scan.fetch_bulk_block_deals(force_refresh=force_bb, save_json=True)
+
+    status_badge_map = {
+        "DAILY_CACHE_HIT": ("pill-green", "Daily Cache (Updated Today)"),
+        "FETCHED_LIVE": ("pill-green", "Fetched Live from NSE"),
+        "FRESH_UPDATE": ("pill-blue", "New Exchange Update Detected"),
+        "STALE_FALLBACK_AFTER_ERROR": ("pill-amber", "Stale Cache — NSE Unreachable Now"),
+        "ERROR": ("pill-amber", "NSE Fetch Failed"),
+    }
+    b_cls, b_lbl = status_badge_map.get(bb_data.get("cache_status", ""), ("pill-muted", bb_data.get("cache_status", "Unknown")))
+    st.markdown(
+        f'<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 12px;">'
+        f'  <span class="{b_cls}">● {html.escape(b_lbl)}</span>'
+        f'  <span class="pill-blue">Source: {html.escape(bb_data.get("source", "N/A"))}</span>'
+        f'  <span class="pill-muted">Block Date: {html.escape(bb_data.get("block_as_on_date") or "N/A")}</span>'
+        f'  <span class="pill-muted">Bulk Date: {html.escape(bb_data.get("bulk_as_on_date") or "N/A")}</span>'
+        f'  <span class="pill-muted">Short Date: {html.escape(bb_data.get("short_as_on_date") or "N/A")}</span>'
+        f'  <span class="muted" style="font-size:0.78rem;">Fetched: {html.escape(bb_data.get("fetched_at_ist") or "N/A")}</span>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
+    if not bb_data.get("ok"):
+        st.error(
+            "Unable to fetch official NSE Bulk/Block Deals right now. **No fabricated or fallback rows are shown.** "
+            f"Please check the [Official NSE Report Page]({bb_scan.NSE_REPORT_URL}) or retry later."
+        )
+        if bb_data.get("fetch_errors"):
+            st.caption("Errors: " + " | ".join(bb_data["fetch_errors"]))
+    else:
+        if bb_data.get("cache_status") == "STALE_FALLBACK_AFTER_ERROR":
+            st.warning(
+                f"Live NSE refresh failed ({' | '.join(bb_data.get('fetch_errors', []))}). "
+                f"Showing last verified official snapshot from **{bb_data.get('fetched_at_ist')}**."
+            )
+
+        st_bb = bb_data["stats"]
+        bk1, bk2, bk3, bk4, bk5, bk6 = st.columns(6)
+        bk1.metric("Block Deals", st_bb["block_count"], f"₹{st_bb['block_val_cr']:,.2f} Cr", delta_color="off")
+        bk2.metric("Bulk Deals", st_bb["bulk_count"], f"₹{st_bb['bulk_val_cr']:,.2f} Cr", delta_color="off")
+        bk3.metric("Total Value", f"₹{st_bb['total_val_cr']:,.2f} Cr", f"Bulk B: ₹{st_bb['bulk_buy_cr']:,.0f} Cr", delta_color="off")
+        bk4.metric("Bulk Sell", f"₹{st_bb['bulk_sell_cr']:,.2f} Cr", f"Block B/S: ₹{st_bb['block_buy_cr']:,.0f} Cr", delta_color="off")
+        bk5.metric("NIFTY 100 Deals", st_bb["nifty100_deals"], "Tagged from raw rows", delta_color="off")
+        bk6.metric("Short Disclosures", st_bb["short_count"], bb_data.get("short_as_on_date") or "Archive N/A", delta_color="off")
+
+        def _filter_deals(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+            ql = deal_q.strip().lower()
+            out = []
+            for r in rows:
+                if deal_bs != "ALL" and r["buy_sell"] != deal_bs:
+                    continue
+                if deal_uni == "NIFTY 100 Only" and not r["is_nifty100"]:
+                    continue
+                if ql and not (
+                    ql in r["symbol"].lower()
+                    or ql in r["security_name"].lower()
+                    or ql in r["client_name"].lower()
+                ):
+                    continue
+                out.append(r)
+            return out
+
+        def _deals_to_df(rows: list[dict[str, Any]]) -> pd.DataFrame:
+            return pd.DataFrame([
+                {
+                    "Date": r["date"],
+                    "Symbol": r["symbol"],
+                    "Security Name": r["security_name"],
+                    "Client Name": r["client_name"],
+                    "Buy/Sell": r["buy_sell"],
+                    "Quantity Traded": r["qty"],
+                    "Trade Price / WATP (₹)": r["price"],
+                    "Derived Value (₹ Cr)": r["value_cr"],
+                    "Remarks": r["remarks"],
+                    "Universe": "NIFTY 100" if r["is_nifty100"] else "EQ/SME",
+                }
+                for r in rows
+            ])
+
+        f_block = _filter_deals(bb_data.get("block_deals", []))
+        f_bulk = _filter_deals(bb_data.get("bulk_deals", []))
+
+        dl_all = _deals_to_df(
+            bb_data.get("block_deals", []) + bb_data.get("bulk_deals", [])
+        )
+        if not dl_all.empty:
+            dl_all.insert(0, "Deal Type", (["BLOCK"] * len(bb_data.get("block_deals", []))) + (["BULK"] * len(bb_data.get("bulk_deals", []))))
+            csv_bb = dl_all.to_csv(index=False).encode("utf-8")
+            st.download_button(
+                "📥 Download Pure NSE Block + Bulk CSV",
+                data=csv_bb,
+                file_name=f"nse_bulk_block_{bb_data.get('as_on_date') or 'latest'}.csv",
+                mime="text/csv",
+            )
+
+        # 1. Pure Block Deals Table
+        st.markdown(f"#### 🏛 Block Deals — Pure Official NSE Data ({len(f_block)} rows · {bb_data.get('block_as_on_date') or 'N/A'})")
+        if f_block:
+            st.dataframe(_deals_to_df(f_block), use_container_width=True, hide_index=True, height=300)
+        else:
+            st.info("No matching Block Deal rows for the current filter/date.")
+
+        # 2. Pure Bulk Deals Table
+        st.markdown(f"#### 📦 Bulk Deals — Pure Official NSE Data ({len(f_bulk)} rows · {bb_data.get('bulk_as_on_date') or 'N/A'})")
+        if f_bulk:
+            st.dataframe(_deals_to_df(f_bulk), use_container_width=True, hide_index=True, height=420)
+        else:
+            st.info("No matching Bulk Deal rows for the current filter/date.")
+
+        # 3. Pure Aggregation Summary by Symbol
+        sym_sum = bb_data.get("symbol_summary", [])
+        if deal_uni == "NIFTY 100 Only":
+            sym_sum = [s for s in sym_sum if s["is_nifty100"]]
+        if deal_q.strip():
+            ql = deal_q.strip().lower()
+            sym_sum = [s for s in sym_sum if ql in s["symbol"].lower() or ql in s["security_name"].lower()]
+        st.markdown(f"#### 📊 Net Activity by Symbol — Pure Sum of Raw Exchange Rows ({len(sym_sum)} symbols)")
+        if sym_sum:
+            st.dataframe(
+                pd.DataFrame([
+                    {
+                        "Symbol": s["symbol"],
+                        "Security Name": s["security_name"],
+                        "Universe": "NIFTY 100" if s["is_nifty100"] else "EQ/SME",
+                        "Block #": s["block_count"],
+                        "Bulk #": s["bulk_count"],
+                        "Buy Qty": s["buy_qty"],
+                        "Sell Qty": s["sell_qty"],
+                        "Net Qty": s["net_qty"],
+                        "Buy (₹ Cr)": s["buy_val_cr"],
+                        "Sell (₹ Cr)": s["sell_val_cr"],
+                        "Net (₹ Cr)": s["net_val_cr"],
+                        "Total (₹ Cr)": s["total_val_cr"],
+                        "Unique Clients": s["unique_clients"],
+                    }
+                    for s in sym_sum
+                ]),
+                use_container_width=True,
+                hide_index=True,
+                height=340,
+            )
+
+        # 4. Short Selling Disclosures (Live NSE API only)
+        short_rows = bb_data.get("short_deals", [])
+        if short_rows:
+            with st.expander(f"📉 NSE Short Selling Disclosures ({len(short_rows)} rows · Date: {bb_data.get('short_as_on_date') or 'N/A'})"):
+                ql = deal_q.strip().lower()
+                s_filt = [
+                    r for r in short_rows
+                    if (deal_uni != "NIFTY 100 Only" or r["is_nifty100"])
+                    and (not ql or ql in r["symbol"].lower() or ql in r["security_name"].lower())
+                ]
+                st.dataframe(
+                    pd.DataFrame([
+                        {
+                            "Date": r["date"],
+                            "Symbol": r["symbol"],
+                            "Security Name": r["security_name"],
+                            "Quantity": r["qty"],
+                            "Universe": "NIFTY 100" if r["is_nifty100"] else "EQ/SME",
+                        }
+                        for r in s_filt
+                    ]),
+                    use_container_width=True,
+                    hide_index=True,
+                    height=260,
+                )
+
+        # 5. Optional Related News (Strictly separate from pure exchange data)
+        st.markdown("#### 📰 Related Stock News (Optional Context — Separate from Exchange Data)")
+        st.caption("Headlines are pulled separately from Yahoo Finance for top Block/Bulk deal symbols and never alter exchange deal records.")
+        if st.button("Load News for Top 8 Deal Symbols", key="bb_news_btn"):
+            top_syms = []
+            name_map = {}
+            for r in bb_data.get("block_deals", []) + bb_data.get("bulk_deals", []):
+                sym_u = r["symbol"]
+                if sym_u not in top_syms:
+                    top_syms.append(sym_u)
+                    name_map[sym_u] = r.get("security_name", "")
+                if len(top_syms) >= 8:
+                    break
+            with st.spinner("Fetching headlines for top deal symbols..."):
+                news_items = bb_scan.fetch_related_news(top_syms, name_map=name_map, max_per_symbol=2)
+            if news_items:
+                for n in news_items:
+                    title_esc = html.escape(n["title"])
+                    link_md = f"[{title_esc}]({n['url']})" if n.get("url") else title_esc
+                    st.markdown(f"- **`{n['symbol']}`** · {link_md} — *{html.escape(n['publisher'])}* ({html.escape(n['published'])})")
+            else:
+                st.info("No recent headlines found for those symbols.")
 
 st.caption(
     "Educational & market-tracking dashboard only — not SEBI investment advice. "

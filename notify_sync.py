@@ -93,9 +93,6 @@ def sync_fib_to_google_sheet(payload: dict[str, Any], worksheet_name: str = "Fib
         return {"ok": True, "rows_written": len(rows) - 1, "worksheet": worksheet_name, "sheet_title": "Google Sheet (Webhook)"}
 
     # Option 2: Direct gspread Service Account
-    import gspread
-    from google.oauth2.service_account import Credentials
-
     sheet_url = os.getenv("GOOGLE_SHEET_URL", "").strip()
     sheet_id = os.getenv("GOOGLE_SHEET_ID", "").strip()
     creds_json = os.getenv("GOOGLE_SHEET_CREDS_JSON", "").strip()
@@ -103,8 +100,21 @@ def sync_fib_to_google_sheet(payload: dict[str, Any], worksheet_name: str = "Fib
 
     if not (sheet_url or sheet_id):
         raise RuntimeError(
-            "Add either GOOGLE_SHEET_WEBHOOK_URL (easiest Apps Script option) OR GOOGLE_SHEET_URL + Service Account JSON in local .env."
+            "Add either GOOGLE_SHEET_WEBHOOK_URL (easiest Apps Script option) OR GOOGLE_SHEET_URL + Service Account JSON in local .env / Streamlit Secrets."
         )
+
+    if not creds_json and not (creds_path and Path(creds_path).exists()):
+        raise RuntimeError(
+            "Missing Google Service Account credentials. Set GOOGLE_SHEET_CREDS_PATH or GOOGLE_SHEET_CREDS_JSON in .env / Streamlit Secrets."
+        )
+
+    try:
+        import gspread
+        from google.oauth2.service_account import Credentials
+    except ImportError as exc:
+        raise RuntimeError(
+            "Missing Python packages for Service Account sync. Install with: pip install gspread google-auth (or use GOOGLE_SHEET_WEBHOOK_URL instead)."
+        ) from exc
 
     scopes = [
         "https://www.googleapis.com/auth/spreadsheets",
@@ -113,12 +123,8 @@ def sync_fib_to_google_sheet(payload: dict[str, Any], worksheet_name: str = "Fib
     if creds_json:
         info = json.loads(creds_json)
         creds = Credentials.from_service_account_info(info, scopes=scopes)
-    elif creds_path and Path(creds_path).exists():
-        creds = Credentials.from_service_account_file(creds_path, scopes=scopes)
     else:
-        raise RuntimeError(
-            "Missing Google Service Account credentials. Set GOOGLE_SHEET_CREDS_PATH or GOOGLE_SHEET_CREDS_JSON in .env / Secrets."
-        )
+        creds = Credentials.from_service_account_file(creds_path, scopes=scopes)
 
     gc = gspread.authorize(creds)
     sh = gc.open_by_url(sheet_url) if sheet_url else gc.open_by_key(sheet_id)
@@ -209,3 +215,38 @@ def send_telegram_fib_alert(payload: dict[str, Any], force: bool = False) -> dic
         encoding="utf-8",
     )
     return {"ok": True, "skipped": False, "message_id": data.get("result", {}).get("message_id")}
+
+
+def send_telegram_commodity_alert(payload: dict[str, Any]) -> dict[str, Any]:
+    """Send Indian MCX Commodity (INR ₹) summary alert via Telegram Bot API."""
+    _load_env()
+    token = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.getenv("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        raise RuntimeError("Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID in local .env / Streamlit Secrets.")
+
+    lines = [
+        "🛢 *MCX INDIA COMMODITY (1H / 1D — INR ₹)*",
+        f"_{payload.get('generated_at', '')}_ | {payload.get('data_source', '')}",
+        "",
+    ]
+    for r in payload.get("items", []):
+        d = r.get("decimals", 0)
+        arrow = "▲" if r["vwap_diff"] >= 0 else "▼"
+        pats = ", ".join(r.get("patterns", [])[:2]) or "—"
+        lines.append(
+            f"*{r['name']}* (`{r['contract']}`) — *{r['bias']} {r['score']}/10*\n"
+            f"  LTP ₹{r['price']:,.{d}f} ({r['unit']}) | 1D {r['d_bias']} | {arrow} VWAP ₹{r['vwap']:,.{d}f}\n"
+            f"  MACD Div: `{r['div_label']}` | `{r['bo_status']}` | Fib: {r['fib_label']}\n"
+            f"  Pats: {pats} | SL ₹{r['sl']:,.{d}f} | TP2 ₹{r['tp2']:,.{d}f}"
+        )
+    lines.append("\n_Educational MCX alert only — verify exact contract price before trading._")
+    resp = requests.post(
+        f"https://api.telegram.org/bot{token}/sendMessage",
+        json={"chat_id": chat_id, "text": "\n".join(lines), "parse_mode": "Markdown", "disable_web_page_preview": True},
+        timeout=15,
+    )
+    data = resp.json() if resp.content else {}
+    if not resp.ok or not data.get("ok"):
+        raise RuntimeError(f"Telegram API error ({resp.status_code}): {data.get('description', resp.text[:200])}")
+    return {"ok": True, "message_id": data.get("result", {}).get("message_id")}

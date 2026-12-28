@@ -13,3 +13,6 @@ fyersRequests.log
 telegram_forwarder/.env
 google_service_account.json
 fib_alert_cache.json
+paper_trades.db
+paper_trade_report.csv
+paper_trade_general_report.html

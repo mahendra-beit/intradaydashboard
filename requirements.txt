@@ -6,5 +6,7 @@ plotly>=5.20
 python-dotenv>=1.0
 requests>=2.31
 pyotp>=2.9
+gspread>=6.0
+google-auth>=2.29
 # Optional: uncomment to enable FYERS API v3 live feed on Streamlit Cloud (with Secrets)
 # fyers-apiv3>=3.1
