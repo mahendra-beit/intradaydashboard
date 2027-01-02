@@ -16,3 +16,6 @@ fib_alert_cache.json
 paper_trades.db
 paper_trade_report.csv
 paper_trade_general_report.html
+auto_logs/
+auto_alert_state.json
+*.pid

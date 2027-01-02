@@ -54,7 +54,8 @@ def _find_best_fib_leg(
     Find latest meaningful Bullish (Low->High) and Bearish (High->Low) swing impulse
     legs where current price sits near/inside the 61.8%-78.6% retracement pocket.
     """
-    look = df.tail(120 if is_daily else 110).reset_index(drop=True)
+    is_15m = tf_label == "15m"
+    look = df.tail(120 if (is_daily or is_15m) else 110).reset_index(drop=True)
     if len(look) < 30:
         return None, None
 
@@ -62,14 +63,14 @@ def _find_best_fib_leg(
     lows = look["Low"].to_numpy(dtype=float)
     closes = look["Close"].to_numpy(dtype=float)
     price = float(closes[-1])
-    min_imp_pct = 0.075 if is_daily else 0.025
+    min_imp_pct = 0.075 if is_daily else (0.012 if is_15m else 0.025)
 
     # Search recent major swing extremes (exclude last 2 bars so pullback exists)
     bull_leg: dict[str, Any] | None = None
     bear_leg: dict[str, Any] | None = None
 
     search_end = len(look) - 2
-    for win in ((65, 35) if is_daily else (60, 30)):
+    for win in ((65, 35) if is_daily else ((70, 35) if is_15m else (60, 30))):
         start = max(0, search_end - win)
         seg_h = highs[start:search_end]
         seg_l = lows[start:search_end]
@@ -181,11 +182,13 @@ def _build_side_setup(
         score += 1 if rs20 <= 0.0 else 0
     score = min(10, score)
 
-    # Risk / Reward anchored to Fib 78.6% invalidation
+    # Risk / Reward anchored to Fib 78.6% invalidation (tighter intraday bands for 15m)
+    min_risk_pct = 0.006 if tf == "15m" else 0.015
+    max_risk_pct = 0.025 if tf == "15m" else 0.075
     if is_up:
         trigger = round(prev_h, 2)
-        sl_anchor = min(leg["fib_786"] * 0.992, float(df["Low"].tail(3).min()) * 0.995)
-        risk = max(price * 0.015, min(price * 0.075, price - sl_anchor))
+        sl_anchor = min(leg["fib_786"] * (0.996 if tf == "15m" else 0.992), float(df["Low"].tail(3).min()) * 0.997)
+        risk = max(price * min_risk_pct, min(price * max_risk_pct, price - sl_anchor))
         sl = round(price - risk, 2)
         tp1 = round(max(leg["fib_382"], price + 1.5 * risk), 2)
         tp2 = round(max(leg["swing_high"], price + 2.5 * risk), 2)
@@ -193,8 +196,8 @@ def _build_side_setup(
         trig_lbl = f"BO above ₹{trigger:,.2f}"
     else:
         trigger = round(prev_l, 2)
-        sl_anchor = max(leg["fib_786"] * 1.008, float(df["High"].tail(3).max()) * 1.005)
-        risk = max(price * 0.015, min(price * 0.075, sl_anchor - price))
+        sl_anchor = max(leg["fib_786"] * (1.004 if tf == "15m" else 1.008), float(df["High"].tail(3).max()) * 1.003)
+        risk = max(price * min_risk_pct, min(price * max_risk_pct, sl_anchor - price))
         sl = round(price + risk, 2)
         tp1 = round(min(leg["fib_382"], price - 1.5 * risk), 2)
         tp2 = round(min(leg["swing_low"], price - 2.5 * risk), 2)
@@ -218,6 +221,7 @@ def _build_side_setup(
         "sector": sector,
         "side": side,
         "tf": tf,
+        "fib_label": f"{tf} FIB",
         "score": int(score),
         "price": round(price, 2),
         "chg1d": round(chg1d, 2),
@@ -246,7 +250,81 @@ def _build_side_setup(
     }
 
 
-def run_fib_scan(save_json: bool = True) -> dict[str, Any]:
+def _pick_top(items: list[dict[str, Any]], min_score: int, limit: int = 10) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    top: list[dict[str, Any]] = []
+    used: set[str] = set()
+    for r in items:
+        if r["score"] >= min_score and r["symbol"] not in used and len(top) < limit:
+            top.append(r)
+            used.add(r["symbol"])
+    top_keys = {(r["symbol"], r["tf"]) for r in top}
+    rest = [r for r in items if (r["symbol"], r["tf"]) not in top_keys][:30]
+    return top, rest
+
+
+def run_fib_15m_scan(raw_15m: pd.DataFrame | None = None, nifty_ret20: float = 0.0) -> dict[str, Any]:
+    """Scan NIFTY 100 on 15m timeframe for intraday Fibonacci 61.8%-78.6% Golden Pocket setups."""
+    now = datetime.now(IST)
+    tickers = ["^NSEI"] + [f"{s}.NS" for s, _ in n100.NIFTY_100]
+    if raw_15m is None:
+        raw_15m = yf.download(tickers, period="10d", interval="15m", group_by="ticker", auto_adjust=False, progress=False, threads=True)
+
+    n15 = _extract_df(raw_15m, "^NSEI", is_daily=False)
+    nifty_day_chg = 0.0
+    if not n15.empty:
+        nd = n15[n15.index.date == n15.index[-1].date()]
+        if not nd.empty and float(nd["Open"].iloc[0]) > 0:
+            nifty_day_chg = (float(nd["Close"].iloc[-1]) - float(nd["Open"].iloc[0])) / float(nd["Open"].iloc[0]) * 100.0
+
+    up_15: list[dict[str, Any]] = []
+    dn_15: list[dict[str, Any]] = []
+    skipped: list[str] = []
+
+    for sym, sec in n100.NIFTY_100:
+        t = f"{sym}.NS"
+        df15 = _extract_df(raw_15m, t, is_daily=False)
+        if df15.empty or len(df15) < 35:
+            skipped.append(sym)
+            continue
+        c15 = df15["Close"]
+        price = float(c15.iloc[-1])
+        today_bars = df15[df15.index.date == df15.index[-1].date()]
+        o_today = float(today_bars["Open"].iloc[0]) if not today_bars.empty else float(c15.iloc[-2])
+        chg_day = ((price - o_today) / o_today * 100.0) if o_today > 0 else 0.0
+        rs_day = chg_day - nifty_day_chg if nifty_ret20 == 0.0 else (chg_day - nifty_day_chg)
+        rsi = float(n100.compute_rsi(c15, 14).iloc[-1])
+        last15 = df15.tail(15)
+        up_v = float(last15.loc[last15["Close"] >= last15["Open"], "Volume"].sum())
+        dn_v = float(last15.loc[last15["Close"] < last15["Open"], "Volume"].sum())
+        up_dn = (up_v / dn_v) if dn_v > 0 else 2.0
+
+        bull_leg, bear_leg = _find_best_fib_leg(df15, "15m", is_daily=False)
+        cp_bull, cp_bear = pat.detect_candlesticks(df15, "15m")
+        last_bar = df15.index[-1].strftime("%d-%b %H:%M IST")
+        if bull_leg:
+            up_15.append(_build_side_setup(sym, sec, price, chg_day, rs_day, rsi, up_dn, df15, bull_leg, cp_bull, "UP", last_bar))
+        if bear_leg:
+            dn_15.append(_build_side_setup(sym, sec, price, chg_day, rs_day, rsi, up_dn, df15, bear_leg, cp_bear, "DOWN", last_bar))
+
+    up_sorted = sorted(up_15, key=lambda x: (x["score"], x["in_zone"], x["bo_ready"], len(x["patterns"]), x["rs20"]), reverse=True)
+    dn_sorted = sorted(dn_15, key=lambda x: (x["score"], x["in_zone"], x["bo_ready"], len(x["patterns"]), -x["rs20"]), reverse=True)
+    hp_up, ot_up = _pick_top(up_sorted, min_score=5, limit=10)
+    hp_dn, ot_dn = _pick_top(dn_sorted, min_score=5, limit=10)
+    return {
+        "generated_at": now.strftime("%d-%b-%Y %H:%M IST"),
+        "tf": "15m",
+        "fib_label": "15m FIB",
+        "nifty_day_chg": round(nifty_day_chg, 2),
+        "analyzed": len(n100.NIFTY_100) - len(skipped),
+        "skipped": skipped,
+        "high_prob_up": hp_up,
+        "high_prob_down": hp_dn,
+        "other_up": ot_up,
+        "other_down": ot_dn,
+    }
+
+
+def run_fib_scan(save_json: bool = True, include_15m: bool = True) -> dict[str, Any]:
     now = datetime.now(IST)
     tickers = ["^NSEI"] + [f"{s}.NS" for s, _ in n100.NIFTY_100]
     raw_d = yf.download(tickers, period="14mo", interval="1d", group_by="ticker", auto_adjust=False, progress=False, threads=True)
@@ -306,20 +384,15 @@ def run_fib_scan(save_json: bool = True) -> dict[str, Any]:
     up_sorted = sorted(up_all, key=lambda x: (x["score"], x["in_zone"], x["bo_ready"], len(x["patterns"]), x["rs20"]), reverse=True)
     dn_sorted = sorted(dn_all, key=lambda x: (x["score"], x["in_zone"], x["bo_ready"], len(x["patterns"]), -x["rs20"]), reverse=True)
 
-    # Deduplicate Top 10 by symbol (keep best TF per stock in Tier 1)
-    def pick_top(items: list[dict[str, Any]], min_score: int, limit: int = 10) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
-        top: list[dict[str, Any]] = []
-        used: set[str] = set()
-        for r in items:
-            if r["score"] >= min_score and r["symbol"] not in used and len(top) < limit:
-                top.append(r)
-                used.add(r["symbol"])
-        top_keys = {(r["symbol"], r["tf"]) for r in top}
-        rest = [r for r in items if (r["symbol"], r["tf"]) not in top_keys][:30]
-        return top, rest
+    hp_up, other_up = _pick_top(up_sorted, min_score=5, limit=10)
+    hp_dn, other_dn = _pick_top(dn_sorted, min_score=5, limit=10)
 
-    hp_up, other_up = pick_top(up_sorted, min_score=5, limit=10)
-    hp_dn, other_dn = pick_top(dn_sorted, min_score=5, limit=10)
+    fib_15m_data: dict[str, Any] = {}
+    if include_15m:
+        try:
+            fib_15m_data = run_fib_15m_scan(nifty_ret20=nifty_ret20)
+        except Exception:
+            fib_15m_data = {}
 
     payload: dict[str, Any] = {
         "generated_at": now.strftime("%d-%b-%Y %H:%M IST"),
@@ -330,6 +403,7 @@ def run_fib_scan(save_json: bool = True) -> dict[str, Any]:
         "high_prob_down": hp_dn,
         "other_up": other_up,
         "other_down": other_dn,
+        "fib_15m": fib_15m_data,
     }
     if save_json:
         OUT_JSON.write_text(json.dumps(payload, indent=2), encoding="utf-8")

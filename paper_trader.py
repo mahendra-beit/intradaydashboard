@@ -174,9 +174,63 @@ def _load_json(name: str) -> dict[str, Any]:
         return {}
 
 
+def auto_log_fib_paper_trades(
+    fib_payload: dict[str, Any] | None = None,
+    timeframes: tuple[str, ...] = ("1D", "1H", "15m"),
+    risk_inr: float = DEFAULT_RISK_INR,
+    min_score_swing: int = 6,
+    min_score_15m: int = 5,
+    db_path: Path | None = None,
+) -> dict[str, int]:
+    """Auto-log Fibonacci 61.8%-78.6% paper trades separately into FIB_1D, FIB_1H, and FIB_15M books."""
+    payload = fib_payload if fib_payload is not None else _load_json("fib_data.json")
+    counts = {"FIB_1D": 0, "FIB_1H": 0, "FIB_15M": 0}
+    now_ts = datetime.now(IST).strftime("%d-%b-%Y %H:%M IST")
+
+    # 1D & 1H setups from high_prob_up / high_prob_down (plus other watchlist if high enough score)
+    if "1D" in timeframes or "1H" in timeframes:
+        for side_key, side_lbl in (("high_prob_up", "BUY"), ("high_prob_down", "SELL")):
+            for r in payload.get(side_key, []):
+                tf = str(r.get("tf", "")).upper()
+                if tf not in ("1D", "1H"):
+                    continue
+                if tf not in [t.upper() for t in timeframes]:
+                    continue
+                if int(r.get("score", 0)) < min_score_swing:
+                    continue
+                cat = f"FIB_{tf}"
+                src_tab = f"Tab 6: Fib {tf}"
+                comment = f"{tf} FIB 61.8-78.6 | {r.get('reason', '')}"
+                tid = add_paper_trade(
+                    cat, src_tab, r["symbol"], side_lbl,
+                    r["entry"], r["sl"], r["tp1"], r["tp2"], r["rr"], r["score"],
+                    comment, risk_inr=risk_inr, entry_time=now_ts, db_path=db_path,
+                )
+                if tid:
+                    counts[cat] += 1
+
+    # 15m intraday Fib setups
+    if any(t.lower() == "15m" for t in timeframes):
+        f15 = payload.get("fib_15m") or (payload if str(payload.get("tf", "")).lower() == "15m" else {})
+        for side_key, side_lbl in (("high_prob_up", "BUY"), ("high_prob_down", "SELL")):
+            for r in f15.get(side_key, []):
+                if int(r.get("score", 0)) < min_score_15m:
+                    continue
+                comment = f"15m FIB 61.8-78.6 (Intraday SqOff 15:10) | {r.get('reason', '')}"
+                tid = add_paper_trade(
+                    "FIB_15M", "Tab 10: Fib 15m", r["symbol"], side_lbl,
+                    r["entry"], r["sl"], r["tp1"], r["tp2"], r["rr"], r["score"],
+                    comment, risk_inr=risk_inr, entry_time=now_ts, db_path=db_path,
+                )
+                if tid:
+                    counts["FIB_15M"] += 1
+
+    return counts
+
+
 def auto_log_all_suggestions(risk_inr: float = DEFAULT_RISK_INR, db_path: Path | None = None) -> dict[str, int]:
-    """Read latest scanner JSON files and auto-log qualifying BTST/STBT, Intraday & Positional trades."""
-    added = {"BTST/STBT": 0, "INTRADAY": 0, "POSITIONAL": 0}
+    """Read latest scanner JSON files and auto-log qualifying BTST/STBT, Intraday, Positional & Fib (1D/1H/15m) trades."""
+    added = {"BTST/STBT": 0, "INTRADAY": 0, "POSITIONAL": 0, "FIB_1D": 0, "FIB_1H": 0, "FIB_15M": 0}
     now_ts = datetime.now(IST).strftime("%d-%b-%Y %H:%M IST")
 
     # 1) INTRADAY (from Tab 1 dashboard_data.json — Score >= 7)
@@ -252,6 +306,10 @@ def auto_log_all_suggestions(risk_inr: float = DEFAULT_RISK_INR, db_path: Path |
                 )
                 if tid:
                     added["BTST/STBT"] += 1
+
+    fib_added = auto_log_fib_paper_trades(fib_payload=fib, risk_inr=risk_inr, db_path=db_path)
+    for k, v in fib_added.items():
+        added[k] = added.get(k, 0) + v
 
     return added
 
@@ -357,8 +415,8 @@ def apply_price_update(
                     comment = (comment + f" [TP1 Booked @ {tp1:.2f}, SL→BE {entry:.2f}]")[:500]
                     stats["tp1_hits"] += 1
 
-                # Mandatory intraday square-off after 15:10 IST
-                if auto_sqoff_intraday and row["category"] == "INTRADAY" and rem > 0 and now.time() >= dtime(15, 10):
+                # Mandatory intraday square-off after 15:10 IST (INTRADAY & FIB_15M)
+                if auto_sqoff_intraday and row["category"] in ("INTRADAY", "FIB_15M") and rem > 0 and now.time() >= dtime(15, 10):
                     realized += (ltp - entry) * dir_mult * rem
                     rem = 0
                     status = "SQOFF"
@@ -482,7 +540,7 @@ def generate_general_report(db_path: Path | None = None, export_files: bool = Tr
     overall = summarize(trades)
     by_cat = {
         cat: summarize([t for t in trades if t["category"] == cat])
-        for cat in ("BTST/STBT", "INTRADAY", "POSITIONAL")
+        for cat in ("BTST/STBT", "INTRADAY", "POSITIONAL", "FIB_1D", "FIB_1H", "FIB_15M")
     }
 
     report = {

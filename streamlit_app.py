@@ -343,7 +343,13 @@ def run_wm_cached() -> dict[str, Any]:
 @st.cache_data(ttl=1800, show_spinner=False)
 def run_fib_cached() -> dict[str, Any]:
     _sync_streamlit_secrets_to_env()
-    return fib_scan.run_fib_scan(save_json=True)
+    return fib_scan.run_fib_scan(save_json=True, include_15m=True)
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def run_fib_15m_cached() -> dict[str, Any]:
+    _sync_streamlit_secrets_to_env()
+    return fib_scan.run_fib_15m_scan()
 
 
 @st.cache_data(ttl=300, show_spinner=False)
@@ -431,12 +437,16 @@ def build_commodity_card_html(item: dict[str, Any]) -> str:
 
 def build_fib_card_html(rank: int, item: dict[str, Any], side: str) -> str:
     sc = item["score"]
+    tf_str = str(item.get("tf", "1D"))
+    fib_lbl = str(item.get("fib_label") or f"{tf_str} FIB")
+    tf_pill_cls = "pill-amber" if tf_str == "15m" else ("pill-blue" if tf_str == "1H" else "pill-green")
     badge_cls = "high" if sc >= 7 else ("mid" if sc >= 5 else "low")
     accent = "#22c55e" if side == "buy" else "#ef4444"
-    label = f"{item['tf']} · {'BO UP' if side=='buy' else 'BD DOWN'}"
+    label = f"{fib_lbl} · {'BO UP' if side=='buy' else 'BD DOWN'}"
     chg_cls = "pos" if item["chg1d"] >= 0 else "neg"
     rs_cls = "pos" if item["rs20"] >= 0 else "neg"
-    tags = [item["status"], f"Ret {item['ret_pct']:.1f}%"] + item["patterns"][:3]
+    rs_lbl = f"RS Day {item['rs20']:+.2f}%" if tf_str == "15m" else f"RS20 {item['rs20']:+.1f}%"
+    tags = [fib_lbl, item["status"], f"Ret {item['ret_pct']:.1f}%"] + item["patterns"][:3]
     if item["bo_ready"]:
         tags.append("READY TRIGGER")
     tags_html = "".join(f'<span class="tag">{html.escape(t)}</span>' for t in tags)
@@ -455,11 +465,11 @@ def build_fib_card_html(rank: int, item: dict[str, Any], side: str) -> str:
         f'    <div class="rank-sym">'
         f'      <span class="rank">#{rank}</span>'
         f'      <div>'
-        f'        <div class="sym-row"><span class="sym">{html.escape(item["symbol"])}</span><span class="sector">{html.escape(item["sector"])}</span></div>'
+        f'        <div class="sym-row"><span class="sym">{html.escape(item["symbol"])}</span><span class="sector">{html.escape(item["sector"])}</span> <span class="{tf_pill_cls}" style="font-size:0.64rem;padding:1px 7px;">{html.escape(fib_lbl)}</span></div>'
         f'        <div class="sub-row">'
         f'          <span class="ltp">₹{item["price"]:,.2f}</span>'
         f'          <span class="{chg_cls}">{item["chg1d"]:+.2f}%</span>'
-        f'          <span class="{rs_cls}">RS20 {item["rs20"]:+.1f}%</span>'
+        f'          <span class="{rs_cls}">{rs_lbl}</span>'
         f'          <span class="muted">RSI {item["rsi14"]:.1f}</span>'
         f'        </div>'
         f'      </div>'
@@ -913,13 +923,14 @@ def intraday_auto_fragment(src: str, enabled: bool) -> None:
     _render_intraday_body(src)
 
 
-tab_intra, tab_pos, tab_n100, tab_pat, tab_wm, tab_fib, tab_comm, tab_paper, tab_deals = st.tabs([
+tab_intra, tab_pos, tab_n100, tab_pat, tab_wm, tab_fib, tab_fib15, tab_comm, tab_paper, tab_deals = st.tabs([
     "⚡ Intraday (5m / 15m)",
     "📊 Positional Swing (1H / 1D)",
     "🗓 NIFTY 100 Monthly (15–30D)",
     "🕯 Patterns (1D / 1H)",
     "🚀 Weekly/Monthly BO-BD",
     "📐 Fib 61–78 (1H / 1D)",
+    "⏱ Fib 15m (Intraday)",
     "🛢 MCX Commodity (INR)",
     "📝 Paper Trade & Report",
     "🏦 Bulk & Block Deals",
@@ -1349,11 +1360,11 @@ with tab_fib:
             st.stop()
 
     sync_st = ns.status_summary()
-    top_l, top_r = st.columns([2.2, 2.0], vertical_alignment="center")
+    top_l, top_r = st.columns([1.8, 2.7], vertical_alignment="center")
     with top_l:
         tf_filt = st.radio("Timeframe filter", ["All (1D + 1H)", "1D only", "1H only"], horizontal=True, label_visibility="collapsed", key="fib_tf")
     with top_r:
-        b_gs, b_tg = st.columns(2)
+        b_gs, b_tg, b_pt = st.columns(3)
         with b_gs:
             if st.button("📤 Sync Google Sheet", use_container_width=True, key="fib_gs_btn"):
                 try:
@@ -1368,6 +1379,11 @@ with tab_fib:
                     st.success("Telegram alert sent!" if not res.get("skipped") else res.get("reason", "Skipped"))
                 except Exception as exc:
                     st.warning(f"Telegram setup needed: {exc}")
+        with b_pt:
+            if st.button("🤖 Paper-Trade Fib (1D/1H/15m)", use_container_width=True, key="fib_pt_all_btn"):
+                cnts = pt.auto_log_fib_paper_trades(fib_payload=fib, timeframes=("1D", "1H", "15m"))
+                pt.generate_general_report(export_files=True)
+                st.success(f"Logged — FIB_1D: {cnts['FIB_1D']} · FIB_1H: {cnts['FIB_1H']} · FIB_15M: {cnts['FIB_15M']}")
 
     gs_badge = '<span class="pill-green">● Sheet Ready</span>' if sync_st["google_sheets_ready"] else '<span class="pill-muted">Sheet: Add .env keys</span>'
     tg_badge = '<span class="pill-green">● Telegram Ready</span>' if sync_st["telegram_ready"] else '<span class="pill-muted">Telegram: Add .env keys</span>'
@@ -1450,6 +1466,105 @@ with tab_fib:
             st.info("No other DOWN Fib setups for this filter.")
     if fib["skipped"]:
         st.caption(f"Skipped: {', '.join(fib['skipped'])}")
+
+# ── TAB 6B: FIBONACCI 61.8% - 78.6% — 15m INTRADAY GOLDEN POCKET ──────────────
+with tab_fib15:
+    with st.spinner("Scanning NIFTY 100 on 15m for Golden Pocket 61.8%–78.6% setups..."):
+        try:
+            f15 = run_fib_15m_cached()
+        except Exception as exc:
+            st.error(f"Fib 15m scan failed: {exc}")
+            f15 = {"high_prob_up": [], "high_prob_down": [], "other_up": [], "other_down": [], "analyzed": 0, "skipped": [], "nifty_day_chg": 0.0, "generated_at": ""}
+
+    f15_l, f15_r = st.columns([2.0, 2.5], vertical_alignment="center")
+    with f15_l:
+        nd_cls = "pos" if f15.get("nifty_day_chg", 0) >= 0 else "neg"
+        st.markdown(
+            f'<div class="idx-bar" style="margin:0;">'
+            f'  <div class="idx-pill"><span class="pill-amber">15m FIB</span>'
+            f'    <span class="pos">{len(f15.get("high_prob_up", []))} UP (BO)</span> · <span class="neg">{len(f15.get("high_prob_down", []))} DOWN (BD)</span>'
+            f'    <span class="{nd_cls}">NIFTY {f15.get("nifty_day_chg", 0):+.2f}%</span>'
+            f'    <span class="muted">{f15.get("analyzed", 0)} stocks · {html.escape(f15.get("generated_at", ""))}</span>'
+            f'  </div>'
+            f'</div>',
+            unsafe_allow_html=True,
+        )
+    with f15_r:
+        fb1, fb2, fb3 = st.columns(3)
+        with fb1:
+            if st.button("🤖 Paper-Trade 15m Fib", use_container_width=True, type="primary", key="f15_pt_btn"):
+                cnts = pt.auto_log_fib_paper_trades(fib_payload=f15, timeframes=("15m",))
+                pt.generate_general_report(export_files=True)
+                st.success(f"Logged {cnts['FIB_15M']} trade(s) → FIB_15M (Tab 8)!")
+        with fb2:
+            if st.button("🤖 Paper-Trade 1D/1H/15m", use_container_width=True, key="f15_pt_all_btn"):
+                fib_full = run_fib_cached()
+                cnts = pt.auto_log_fib_paper_trades(fib_payload=fib_full, timeframes=("1D", "1H", "15m"))
+                pt.generate_general_report(export_files=True)
+                st.success(f"FIB_1D: {cnts['FIB_1D']} · FIB_1H: {cnts['FIB_1H']} · FIB_15M: {cnts['FIB_15M']}")
+        with fb3:
+            if st.button("🔄 Refresh 15m", use_container_width=True, key="f15_ref_btn"):
+                run_fib_15m_cached.clear()
+                st.rerun()
+
+    st.write("")
+    fc15_1, fc15_2 = st.columns(2)
+    with fc15_1:
+        render_fib_panel(
+            f"▲ Top {len(f15.get('high_prob_up', []))} 15m FIB BUY (Ready for BO)",
+            "15m Intraday 61.8%–78.6% zone · Auto SqOff 15:10 IST",
+            f15.get("high_prob_up", []),
+            "buy",
+        )
+    with fc15_2:
+        render_fib_panel(
+            f"▼ Top {len(f15.get('high_prob_down', []))} 15m FIB SELL (Ready for BD)",
+            "15m Intraday 61.8%–78.6% zone · Auto SqOff 15:10 IST",
+            f15.get("high_prob_down", []),
+            "sell",
+        )
+
+    st.divider()
+    st.markdown("#### 👀 Other 15m FIB Watchlist Possibilities")
+    f15o1, f15o2 = st.columns(2)
+    with f15o1:
+        ou15 = f15.get("other_up", [])
+        st.markdown(f"##### ▲ Other 15m UP ({len(ou15)})")
+        if ou15:
+            st.dataframe(
+                pd.DataFrame([
+                    {
+                        "Label": r.get("fib_label", "15m FIB"), "Symbol": r["symbol"], "Score": f"{r['score']}/10",
+                        "Status": r["status"], "Ret %": r["ret_pct"], "Fib61.8": r["fib_618"],
+                        "Fib78.6": r["fib_786"], "LTP": r["price"], "Candles": ", ".join(r["patterns"][:2]),
+                        "Trigger": r["trigger_label"], "Last Bar": r["last_bar"],
+                    }
+                    for r in ou15
+                ]),
+                use_container_width=True, hide_index=True, height=320,
+            )
+        else:
+            st.info("No other 15m UP Fib setups right now.")
+    with f15o2:
+        od15 = f15.get("other_down", [])
+        st.markdown(f"##### ▼ Other 15m DOWN ({len(od15)})")
+        if od15:
+            st.dataframe(
+                pd.DataFrame([
+                    {
+                        "Label": r.get("fib_label", "15m FIB"), "Symbol": r["symbol"], "Score": f"{r['score']}/10",
+                        "Status": r["status"], "Ret %": r["ret_pct"], "Fib61.8": r["fib_618"],
+                        "Fib78.6": r["fib_786"], "LTP": r["price"], "Candles": ", ".join(r["patterns"][:2]),
+                        "Trigger": r["trigger_label"], "Last Bar": r["last_bar"],
+                    }
+                    for r in od15
+                ]),
+                use_container_width=True, hide_index=True, height=320,
+            )
+        else:
+            st.info("No other 15m DOWN Fib setups right now.")
+    if f15.get("skipped"):
+        st.caption(f"Skipped: {', '.join(f15['skipped'])}")
 
 # ── TAB 7: INDIAN MCX COMMODITY (GOLD, SILVER, CRUDEOIL, NATURALGAS — INR ₹) ──
 with tab_comm:
@@ -1600,7 +1715,7 @@ with tab_paper:
 
     pf1, pf2 = st.columns([1.2, 1.2])
     with pf1:
-        cat_filt = st.selectbox("Filter Book", ["ALL", "BTST/STBT", "INTRADAY", "POSITIONAL"], key="pt_cat_f")
+        cat_filt = st.selectbox("Filter Book", ["ALL", "BTST/STBT", "INTRADAY", "POSITIONAL", "FIB_1D", "FIB_1H", "FIB_15M"], key="pt_cat_f")
     with pf2:
         stat_filt = st.selectbox("Filter Status", ["ALL", "OPEN", "TP1_HIT", "TP2_HIT", "SL_HIT", "SQOFF", "CLOSED"], key="pt_st_f")
 
